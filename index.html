@@ -438,7 +438,7 @@ thead th.sortable:hover{background:#DDEFE6}
 </details>
 
 <details class="filesbox" id="ordbox">
-  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— Onboard ID / INVP Start / INVP End (XML) เทียบกับ ON_BOARD_ID / Start / END (ตาราง)</span></summary>
+  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— Onboard ID + Orbit Download + INVP Start/End (XML) เทียบกับ ON_BOARD_ID + Orbit Download + Start/END (ตาราง)</span></summary>
   <div id="ordList" style="padding:8px 12px;font-size:12px"></div>
 </details>
 
@@ -3153,11 +3153,12 @@ function render(){
    กรอกให้เฉพาะแถวที่ Onboard ID = ON_BOARD_ID และ INVP Start = Start และ INVP End = END ตรงกันทั้งสามค่า
    - ยังไม่มี ON_BOARD_ID นี้ในตาราง -> รอ (เก็บไว้ในเครื่อง กรอกให้เองเมื่อนำเข้าไฟล์ INVP ภายหลัง)
    - ON_BOARD_ID ตรงแต่ Start/END ไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders"
-   - ช่องที่มีค่าอยู่แล้วและต่างจาก XML -> ไม่ทับ (มีปุ่มทับด้วยค่าจาก XML)
+   - Area: ใช้ค่าจาก XML ใหม่ทับค่าเดิมเสมอ · Cloud Cover / Incidence Angle: ช่องที่มีค่าอยู่แล้วและต่างจาก XML -> ไม่ทับ (มีปุ่มทับด้วยค่าจาก XML)
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
 const ORD_KEY="theos2_orders_v1", ORD_DONE_KEY="theos2_orders_done_v1";
 let LAST_ORD=null;
-const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&/Onboard ID/i.test(t)&&!/<MISSION_PLAN_ID>/.test(t);
+const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
+const ordKey=o=>o.orbit?o.id+"|"+o.orbit+"|"+o.start+"|"+o.end:o.id+"|"+o.start+"|"+o.end;
 const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
 const cleanNum=v=>{const x=parseFloat(v);return isFinite(x)?String(+x.toPrecision(15)):"";};
@@ -3174,27 +3175,32 @@ function parseOrders(xml,fileName){
     return row;});
   if(!grid.length)throw new Error("ไม่พบข้อมูลในไฟล์ "+fileName);
   const H=grid[0].map(s=>s.toLowerCase());
+  const hasHeader=H.includes("onboard id");
+  /* ไฟล์ที่ไม่มีแถวหัวคอลัมน์ใช้ตำแหน่งมาตรฐาน: 0 Mission Plan ID · 3 Onboard ID · 4 INVP Start · 5 INVP End · 8 Orbit Number · 9 Area · 14 Cloud Cover · 15 Incident Angle */
   const col=f=>H.findIndex(f);
-  const c={id:col(s=>s==="onboard id"),st:col(s=>s==="invp start"),en:col(s=>s==="invp end"),
-    ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
-    mp:col(s=>s==="mission plan id")};
-  if([c.id,c.st,c.en].some(i=>i<0))throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ Onboard ID / INVP Start / INVP End");
+  const c=hasHeader?{id:col(s=>s==="onboard id"),st:col(s=>s==="invp start"),en:col(s=>s==="invp end"),
+      orb:col(s=>s==="orbit number"||s==="orbit"),
+      ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
+      mp:col(s=>s==="mission plan id")}
+    :{id:3,st:4,en:5,orb:8,ar:9,cl:14,inc:15,mp:0};
+  if([c.id,c.st,c.en,c.orb].some(i=>i<0))throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ Onboard ID / INVP Start / INVP End / Orbit Number");
   const out=[];
-  grid.slice(1).forEach(r=>{
-    const id=(r[c.id]||"").trim();if(!id)return;
+  grid.slice(hasHeader?1:0).forEach(r=>{
+    const id=(r[c.id]||"").trim();if(!/^\d+$/.test(id))return;
     const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]),inc=parseFloat(r[c.inc]);
-    out.push({id,start:(r[c.st]||"").trim(),end:(r[c.en]||"").trim(),plan:c.mp>=0?(r[c.mp]||"").trim():"",src:fileName,
+    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),start:(r[c.st]||"").trim(),end:(r[c.en]||"").trim(),plan:c.mp>=0?(r[c.mp]||"").trim():"",src:fileName,
       area:isFinite(area)?area.toFixed(2):"",
       cloud:isFinite(cloud)?String(Math.min(100,Math.max(0,cloud))):"",
       inc:cleanNum(r[c.inc])});});
+  if(!out.length)throw new Error("ไม่พบแถวข้อมูลในไฟล์ "+fileName);
   return out;
 }
 function importOrders(xml,fileName){
   const rows=parseOrders(xml,fileName),list=ordLoad(),ix={};
-  list.forEach((o,i)=>ix[o.id+"|"+o.start+"|"+o.end]=i);
-  rows.forEach(o=>{const k=o.id+"|"+o.start+"|"+o.end;if(k in ix)list[ix[k]]=o;else{ix[k]=list.length;list.push(o);}});
+  list.forEach((o,i)=>ix[ordKey(o)]=i);
+  rows.forEach(o=>{const k=ordKey(o);if(k in ix)list[ix[k]]=o;else{ix[k]=list.length;list.push(o);}});
   try{localStorage.setItem(ORD_KEY,JSON.stringify(list));}catch(e){console.error(e);}
-  const dn=ordDone();rows.forEach(o=>{delete dn[o.id+"|"+o.start+"|"+o.end];});
+  const dn=ordDone();rows.forEach(o=>{delete dn[ordKey(o)];});
   try{localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){}
   return fileName+" ("+rows.length+" แถว)";
 }
@@ -3205,39 +3211,50 @@ function applyOrders(force){
   const dn=ordDone(),byId={},planKeys=new Set(PLANS.map(p=>p.key));
   /* ค้นจากทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) */
   PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
-    (byId[r.id]=byId[r.id]||[]).push({start:ps.start,end:ps.end});}))));
+    (byId[r.id]=byId[r.id]||[]).push({orbit:String(parseInt(ps.orbit,10)||""),start:ps.start,end:ps.end});}))));
   let changed=false;
   list.forEach(o=>{
-    const key=o.id+"|"+o.start+"|"+o.end,it={o,status:""};rep.items.push(it);
+    const key=ordKey(o),it={o,status:""};rep.items.push(it);
     const cur=k=>META[k][o.id];
-    if(dn[key]&&(cur("area")!==undefined||cur("cloud")!==undefined||cur("inc")!==undefined)){it.status="ok";rep.filled++;return;}
     const cand=byId[o.id];
-    if(!cand){it.status="pending";
+    if(!cand){
+      if(dn[key]&&(cur("area")!==undefined||cur("cloud")!==undefined||cur("inc")!==undefined)){it.status="ok";rep.filled++;return;}
+      it.status="pending";
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
       it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง";rep.pending++;return;}
-    if(!cand.some(c=>c.start===o.start&&c.end===o.end)){it.status="mismatch";
-      it.note="HTML: "+cand.map(c=>fmt(c.start)+" → "+fmt(c.end)).join(" | ");rep.mismatch++;return;}
-    const f={area:o.area,cloud:o.cloud,inc:o.inc};
-    const diff=Object.keys(f).filter(k=>f[k]!==""&&cur(k)!==undefined&&(k==="area"?area2(cur(k))!==f[k]:parseFloat(cur(k))!==parseFloat(f[k])));
-    if(diff.length&&!force){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.map(k=>k+"="+cur(k)).join(", ");rep.conflict++;return;}
-    Object.keys(f).forEach(k=>{if(f[k]!==""&&(cur(k)===undefined||force)){META[k][o.id]=f[k];changed=true;}});
-    dn[key]=1;it.status="ok";rep.filled++;rep.newFilled++;
+    const okOrb=c=>!o.orbit||c.orbit===o.orbit;
+    if(!cand.some(c=>okOrb(c)&&c.start===o.start&&c.end===o.end)){it.status="mismatch";
+      const why=!cand.some(c=>c.start===o.start&&c.end===o.end)?"INVP Start/End ไม่ตรง":"Orbit Download ไม่ตรง";
+      it.note=why+" · ตาราง: "+cand.map(c=>"Orbit "+(c.orbit||"-")+" "+fmt(c.start)+" → "+fmt(c.end)).join(" | ");rep.mismatch++;return;}
+    /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ทำครั้งเดียวต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
+    const fresh=!dn[key];
+    if(fresh&&o.area!==""&&META.area[o.id]!==o.area){META.area[o.id]=o.area;changed=true;}
+    /* Cloud Cover / Incidence Angle: กรอกเมื่อว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
+    const diff=[];
+    ["cloud","inc"].forEach(k=>{
+      if(o[k]==="")return;
+      if(cur(k)===undefined||force){if(cur(k)!==o[k]){META[k][o.id]=o[k];changed=true;}}
+      else if(parseFloat(cur(k))!==parseFloat(o[k]))diff.push(k);});
+    if(fresh)rep.newFilled++;
+    dn[key]=1;
+    if(diff.length){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.map(k=>k+"="+cur(k)+" (XML "+o[k]+")").join(", ")+" · Area ใช้ค่าจาก XML แล้ว";rep.conflict++;return;}
+    it.status="ok";rep.filled++;
   });
   if(changed)saveMeta();
   try{localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){}
   renderOrdBox(rep);
   return rep;
 }
-const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · เวลาไม่ตรง "+r.mismatch+" · ค่าชนกัน "+r.conflict;
+const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง (Orbit/เวลา) "+r.mismatch+" · ค่าชนกัน "+r.conflict;
 function renderOrdBox(rep){
   const box=document.getElementById("ordbox"),el=document.getElementById("ordList");if(!box||!el)return;
   document.getElementById("cOrd").textContent=rep.filled+"/"+rep.total;
-  const bad=rep.items.filter(i=>i.status!=="ok"),lab={pending:"รอ INVP",mismatch:"เวลาไม่ตรง",conflict:"ค่าชนกัน"};
+  const bad=rep.items.filter(i=>i.status!=="ok"),lab={pending:"รอ INVP",mismatch:"ไม่ตรง (Orbit/เวลา)",conflict:"ค่าชนกัน"};
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
-    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · เวลาไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
+    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง (Orbit/เวลา) <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
-    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">INVP Start → End (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
-      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(fmt(i.o.start)+" → "+fmt(i.o.end))+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
+    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Download (XML)</th><th align="left">INVP Start → End (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
+      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(fmt(i.o.start)+" → "+fmt(i.o.end))+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
   const fb=document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
 }
 function refresh(){rebuild();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
