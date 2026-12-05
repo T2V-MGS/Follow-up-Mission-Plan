@@ -1274,11 +1274,17 @@ function render(){
    - ON_BOARD_ID ตรงแต่ช่องใดช่องหนึ่งไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders" ว่าช่องไหนต่างกัน
    - Area: ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ครั้งเดียวต่อการนำเข้า) · Cloud Cover / Incidence Angle / Data Strip (= Strip ID): กรอกเมื่อว่าง ถ้ามีค่าต่างจาก XML ไม่ทับ (มีปุ่มทับ)
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
-const ORD_KEY="theos2_orders_v2", ORD_DONE_KEY="theos2_orders_done_v2";
+/* v3: รองรับ Planning Orders export ที่ใช้ Acq Start/End และ Request Name */
+const ORD_KEY="theos2_orders_v3", ORD_DONE_KEY="theos2_orders_done_v3";
 let LAST_ORD=null;
-const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
-const ordNorm=o=>({plan:String(o.plan||"").trim().toUpperCase(),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:String(o.req||"").trim(),b:nT(o.b),e:nT(o.e)});
-const ORD_FIELDS=[["plan","Mission Plan"],["orbit","Orbit Download"],["req","Downlink REQUEST_NAME"],["b","DWL_BEGIN"],["e","DWL_END"]];
+const isOrderXml=t=>/<Workbook[\\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\\s*MPLN_/.test(t));
+const normOrderPlan=v=>{
+  const p=String(v||"").trim().toUpperCase().split("_");
+  if(p.length>=4&&p[0]==="MPLN")return planIdOfKey(p.slice(1,4).join("_")).toUpperCase();
+  return String(v||"").trim().toUpperCase();
+};
+const ordNorm=o=>({plan:normOrderPlan(o.plan),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:stripNSDC(String(o.req||"").trim()),b:nT(o.b),e:nT(o.e)});
+const ORD_FIELDS=[["plan","Mission Plan"],["orbit","Orbit Download"],["req","Downlink REQUEST_NAME"],["b","Acq Start / DWL_BEGIN"],["e","Acq End / DWL_END"]];
 const ordKey=o=>{const n=ordNorm(o);return [n.plan,n.orbit,n.id,n.req,n.b,n.e].join("|");};
 const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
@@ -1301,16 +1307,16 @@ function parseOrders(xml,fileName){
   const H=grid[hi].map(hsq);
   const col=f=>H.findIndex(f);
   const c={id:col(s=>s==="onboardid"),orb:col(s=>s==="orbitnumber"||s==="orbit"),mp:col(s=>s==="missionplanid"),
-    req:col(s=>s==="requestname"),b:col(s=>s==="dwlbegin"),e:col(s=>s==="dwlend"),
+    req:col(s=>s==="requestname"),b:col(s=>s==="dwlbegin"||s==="acqstart"),e:col(s=>s==="dwlend"||s==="acqend"),
     ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
     ds:col(s=>s==="stripid"||s==="strip")};
-  const need=[["id","Onboard ID"],["orb","Orbit Number"],["mp","Mission Plan ID"],["req","REQUEST_NAME"],["b","DWL_BEGIN"],["e","DWL_END"]].filter(([k])=>c[k]<0).map(x=>x[1]);
+  const need=[["id","Onboard ID"],["orb","Orbit Number"],["mp","Mission Plan ID"],["req","Request Name"],["b","Acq Start / DWL_BEGIN"],["e","Acq End / DWL_END"]].filter(([k])=>c[k]<0).map(x=>x[1]);
   if(need.length)throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ "+need.join(" / ")+" · คอลัมน์ที่พบ: "+grid[hi].filter(Boolean).join(", "));
   const out=[];
   grid.slice(hi+1).forEach(r=>{
     const id=(r[c.id]||"").trim();if(!/^\d+$/.test(id))return;
     const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]);
-    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),plan:(r[c.mp]||"").trim(),req:(r[c.req]||"").trim(),
+    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),plan:(r[c.mp]||"").trim(),req:stripNSDC((r[c.req]||"").trim()),
       b:(r[c.b]||"").trim(),e:(r[c.e]||"").trim(),src:fileName,
       area:isFinite(area)?area.toFixed(2):"",
       cloud:isFinite(cloud)?String(Math.min(100,Math.max(0,cloud))):"",
@@ -1737,7 +1743,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxkJwf9Ekfkfa-QqfzjcLPUC0dcBlAPw115VX5JdkhGCObdHuK__asDimy5eCC_IBAs/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="วาง_WEB_APP_URL_ใหม่_ตรงนี้", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
