@@ -7,7 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("theos2_theme_v1")==="space")document.documentElement.setAttribute("data-theme","space");}catch(e){}</script>
+<script>
+/* ตัวเลขแสดงผล: ใส่คอมม่าคั่นหลักพัน */
+const fN=v=>{const x=Number(v);return isFinite(x)?x.toLocaleString("en-US"):String(v);};try{if(localStorage.getItem("theos2_theme_v1")==="space")document.documentElement.setAttribute("data-theme","space");}catch(e){}</script>
 <style>
 :root{
   /* palette: white · green · blue · orange */
@@ -420,6 +422,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
     <div class="dcard c6"><h3>Request Name — ACQ</h3><div class="cap">สัดส่วน datastrip ที่ถ่ายภาพ (Acquisition) แยกตามประเภท Request</div><div id="dashAcq"></div></div>
     <div class="dcard c6"><h3>Cloud Cover (%)</h3><div class="cap">จำนวน datastrip ตามช่วงเมฆปกคลุม (จากค่าที่กรอก)</div><div id="dashCloud"></div></div>
 <div class="dcard c6"><h3>Area (km²) ตาม Request</h3><div class="cap">ผลรวมพื้นที่ภาพ Downlink แยกตามประเภท Request (จากค่าที่กรอก)</div><div id="dashArea"></div></div>
+    <div class="dcard c12"><h3>จำนวน Downlink และ Acquisitions รายวัน</h3><div class="cap">เลือกนับจำนวน Data Strip หรือรวม Area (km², จากค่าที่กรอก) · แยกตามวันที่ DWL_BEGIN (Downlink) และ ACQ_BEGIN (Acquisitions) · ตามคำค้นหาและช่วงวันที่ที่เลือก</div><div id="dashLine"></div></div>
   </div>
 </section>
 <details class="oldm"><summary>ดูแบบการ์ดตัวเลขเดิม (รวมช่วง Cloud Cover กำหนดเอง และ Request Name — ACQ)</summary>
@@ -1049,7 +1052,7 @@ function chrome(){
   $("#srcline").textContent=[latest.sat?"SAT "+latest.sat:"","แผนล่าสุด "+latest.mpRaw,PLANS.length+" ไฟล์"].filter(Boolean).join("  ·  ");
   const starts=PLANS.map(p=>p.period.start).filter(Boolean).sort(),ends=PLANS.map(p=>p.period.end).filter(Boolean).sort();
   $("#mPeriod").textContent=fmt(starts[0])+"  →  "+fmt(ends[ends.length-1]);
-  $("#cFiles").textContent=PLANS.length;
+  $("#cFiles").textContent=fN(PLANS.length);
 
   const chip=p=>{
     const owns=MERGED.empList.filter(e=>MERGED.owner[e].plan===p).length;
@@ -1070,7 +1073,7 @@ function chrome(){
   $("#foot").textContent=PLANS.map(p=>p.file||p.planId).join("  |  ");
 }
 function renderRepPanel(){
-  $("#cRep").textContent=MERGED.reps.length;
+  $("#cRep").textContent=fN(MERGED.reps.length);
   $("#repList").innerHTML = MERGED.reps.length ? MERGED.reps.map(r=>`
     <div class="repcard">
       <div class="t"><span style="color:var(--ink)">${esc(r.by.planId)}</span><span class="arrow">→ แทนที่ EMP (${esc(r.emp)}) ใน →</span><span style="color:var(--ink)">${esc(r.from.planId)}</span>
@@ -1093,8 +1096,8 @@ function fillFilters(){
   $("#mDwl").innerHTML=ROWS.dwl.length+' <small>datastrip</small>';
   $("#mAcq").innerHTML=ROWS.acq.length+' <small>datastrip</small>';
   $("#mRep").textContent=new Set(MERGED.reps.map(r=>r.emp)).size;
-  $("#cDwl").textContent=ROWS.dwl.length;
-  $("#cAcq").textContent=ROWS.acq.length;
+  $("#cDwl").textContent=fN(ROWS.dwl.length);
+  $("#cAcq").textContent=fN(ROWS.acq.length);
   renderReqMeters();
   renderCloudMeters();
   renderAreaMeters();
@@ -1136,7 +1139,7 @@ function renderReqMeters(){
   const paint=(id,counts)=>{
     const cats=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
     $(id).innerHTML=cats.length?cats.map(c=>
-      `<div class="meter"><div class="k">${esc(c)}</div><div class="v">${counts[c]}</div></div>`).join(""):
+      `<div class="meter"><div class="k">${esc(c)}</div><div class="v">${fN(counts[c])}</div></div>`).join(""):
       '<div class="meter"><div class="k">Request Name</div><div class="v" style="font-size:13px">—</div></div>';
   };
   paint("#reqMetersDwl",countCats(ROWS.dwl));
@@ -1169,10 +1172,10 @@ function updateTabTitle(){
 function render(){
   MPC={};
   const cfg=VIEWS[TAB];
-  $("#cRmk").textContent=rmkRows().length;
-  $("#cProd").textContent=prodRows().length;
-  $("#cNodl").textContent=nodlRows().length;
-  $("#cWait").textContent=waitRows().length;
+  $("#cRmk").textContent=fN(rmkRows().length);
+  $("#cProd").textContent=fN(prodRows().length);
+  $("#cNodl").textContent=fN(nodlRows().length);
+  $("#cWait").textContent=fN(waitRows().length);
   updateTabTitle();
   $("#thead").innerHTML="<tr>"+cfg.cols.map((c,i)=>{
     const sk=SORTKEYS[colName(c)],ss=SORT[TAB],on=!!(sk&&ss&&ss.key===sk);
@@ -1193,7 +1196,7 @@ function render(){
     tb.innerHTML=VIEW.map(r=>`<tr><td class="m">${esc(r.pdate)||dash}</td><td class="num">${esc(r.orbit)||dash}</td>`+
       `<td class="m">${esc(r.emp)||dash}</td><td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):dash}</td>`+
       `<td class="m">${esc(fmt(r.b))||dash}</td><td class="m">${esc(fmt(r.e))||dash}</td><td class="num"><span class="pill no">ยังไม่ดาวน์โหลด</span></td></tr>`).join("");
-    $("#rowcount").textContent=VIEW.length+" แถว (ยังไม่ดาวน์โหลด)";return;
+    $("#rowcount").textContent=fN(VIEW.length)+" แถว (ยังไม่ดาวน์โหลด)";return;
   }
   if(TAB==="wait"){
     const dash='<span class="dash">—</span>';
@@ -1201,14 +1204,14 @@ function render(){
       `<td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):dash}</td>`+
       `<td class="m">${esc(fmt(r.b))||dash}</td><td class="m">${esc(fmt(r.e))||dash}</td>`+
       `<td class="num">${numIn("cloud",r)}</td><td class="num">${numIn("inc",r)}</td><td class="num">${numIn("area",r)}</td></tr>`).join("");
-    $("#rowcount").textContent=VIEW.length+" แถว (Waiting)";return;
+    $("#rowcount").textContent=fN(VIEW.length)+" แถว (Waiting)";return;
   }
   if(TAB==="prod"){
     const dash='<span class="dash">—</span>';
     tb.innerHTML=VIEW.map(r=>`<tr><td class="m">${esc(r.pdate)||dash}</td><td class="num">${r.pOrbit?esc(r.pOrbit):dash}</td>`+
       `<td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):dash}</td>`+
       `<td class="m">${esc(fmt(r.b))||dash}</td><td class="m">${esc(fmt(r.e))||dash}</td><td class="rmk">${dstripIn(r)}</td></tr>`).join("");
-    $("#rowcount").textContent=VIEW.length+" แถว (Production)";return;
+    $("#rowcount").textContent=fN(VIEW.length)+" แถว (Production)";return;
   }
   if(TAB==="rmk"){
     const dash='<span class="dash">—</span>';
@@ -1216,7 +1219,7 @@ function render(){
       `<td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):dash}</td>`+
       `<td class="m">${esc(fmt(r.b))||dash}</td><td class="m">${esc(fmt(r.e))||dash}</td><td class="rmk">${remarkIn(r)}</td></tr>`).join("");
     autosizeRemarks();
-    $("#rowcount").textContent=VIEW.length+" แถว (มี Remark)";return;
+    $("#rowcount").textContent=fN(VIEW.length)+" แถว (มี Remark)";return;
   }
 
   let html="";
@@ -1575,7 +1578,7 @@ $("#tbody").addEventListener("change",e=>{
     saveMeta();
     document.querySelectorAll("#tbody input[data-igs]").forEach(x=>{if(x.dataset.id===id)x.checked=t.checked;});
     refreshStatusCells();
-    $("#cProd").textContent=prodRows().length;$("#cWait").textContent=waitRows().length;
+    $("#cProd").textContent=fN(prodRows().length);$("#cWait").textContent=fN(waitRows().length);
   }else if(t.matches("select[data-mp]")){
     if(t.value==="Expired")META.mp[t.dataset.mp]="Expired"; else delete META.mp[t.dataset.mp];
     saveMeta();render();
@@ -1645,15 +1648,15 @@ $("#tbody").addEventListener("input",e=>{
   const t=e.target;
   if(t.matches("textarea[data-remark]")){           /* Remark: any text, any length */
     setMeta("remark",t.dataset.id,t.value.trim()===""?null:t.value);
-    $("#cRmk").textContent=rmkRows().length;
+    $("#cRmk").textContent=fN(rmkRows().length);
     t.style.height="auto";t.style.height=t.scrollHeight+"px";
     return;
   }
   if(t.matches("input[data-dstrip]")){               /* Data Strip: free text, kept per ON_BOARD_ID */
     setMeta("dstrip",t.dataset.id,t.value.trim()===""?null:t.value);
-    $("#cProd").textContent=prodRows().length;
+    $("#cProd").textContent=fN(prodRows().length);
     refreshStatusCells();                           /* Data Strip is one of the 4 fields required for Status CUF = OK */
-    $("#cWait").textContent=waitRows().length;
+    $("#cWait").textContent=fN(waitRows().length);
     return;
   }
   if(!t.matches("input[data-num]"))return;
@@ -1665,7 +1668,7 @@ $("#tbody").addEventListener("input",e=>{
   const v=parseFloat(t.value);
   setMeta(t.dataset.num,t.dataset.id,isFinite(v)?t.value.trim():null);
   if(t.dataset.num==="cloud")renderCloudMeters();
-  $("#cWait").textContent=waitRows().length;
+  $("#cWait").textContent=fN(waitRows().length);
   if(t.dataset.num==="area")renderAreaMeters();
   refreshStatusCells();
 });
@@ -1806,7 +1809,7 @@ $("#colreset").addEventListener("click",()=>{
 const safeNoteOf=v=>typeof v==="string"?v:"";
 function renderSafe(){
   const ds=Object.keys(META.safe||{}).sort();
-  $("#cSafe").textContent=ds.length;
+  $("#cSafe").textContent=fN(ds.length);
   const a=document.activeElement;
   if(a&&a.classList&&a.classList.contains("sd-note"))return;     /* อย่าเขียนทับขณะกำลังพิมพ์ */
   $("#safeList").innerHTML=ds.length?ds.map(d=>{
@@ -2095,32 +2098,32 @@ function renderDash(){
     /* ---- KPIs ---- */
     const kpi=(k,v,s,c)=>`<div class="kpi" style="--c:${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
     $("#dashKpis").innerHTML=
-      kpi("Download ทั้งหมด",n+' <small>datastrip</small>',cats.length+" ประเภท Request","var(--green)")+
-      kpi("Area รวม",f2(areaAll)+' <small>km²</small>',"กรอกแล้ว "+areaN+" / "+n,"var(--night)")+
-      kpi("Cloud Cover เฉลี่ย",ccN?f2(ccSum/ccN)+' <small>%</small>':"—","กรอกแล้ว "+ccN+" / "+n,"var(--orange)")+
-      kpi("Request มากที่สุด",cats[0]?esc(cats[0]):"—",cats[0]?cnt[cats[0]]+" datastrip ("+Math.round(cnt[cats[0]]/n*100)+"%)":"ยังไม่มีข้อมูล","#8A6FDF");
-    $("#dashHint").textContent=q?("กำลังแสดงเฉพาะที่ค้นหา “"+$("#q").value.trim()+"” · Download "+n+" / "+ROWS.dwl.length+" · ACQ "+dashFilter("acq").length+" / "+ROWS.acq.length):(ROWS.dwl.length?"อัปเดตอัตโนมัติเมื่อกรอกหรือแก้ค่า":"");
+      kpi("Download ทั้งหมด",fN(n)+' <small>datastrip</small>',fN(cats.length)+" ประเภท Request","var(--green)")+
+      kpi("Area รวม",f2(areaAll)+' <small>km²</small>',"กรอกแล้ว "+fN(areaN)+" / "+fN(n),"var(--night)")+
+      kpi("Cloud Cover เฉลี่ย",ccN?f2(ccSum/ccN)+' <small>%</small>':"—","กรอกแล้ว "+fN(ccN)+" / "+fN(n),"var(--orange)")+
+      kpi("Request มากที่สุด",cats[0]?esc(cats[0]):"—",cats[0]?fN(cnt[cats[0]])+" datastrip ("+Math.round(cnt[cats[0]]/n*100)+"%)":"ยังไม่มีข้อมูล","#8A6FDF");
+    $("#dashHint").textContent=q?("กำลังแสดงเฉพาะที่ค้นหา “"+$("#q").value.trim()+"” · Download "+fN(n)+" / "+fN(ROWS.dwl.length)+" · ACQ "+fN(dashFilter("acq").length)+" / "+fN(ROWS.acq.length)):(ROWS.dwl.length?"อัปเดตอัตโนมัติเมื่อกรอกหรือแก้ค่า":"");
     /* ---- Donut ---- */
     if(!n){$("#dashDonut").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล Download — เพิ่มไฟล์ INVP (XML)')+'</div>';}
     else{
       const R=70,C=2*Math.PI*R;let off=0;
-      const segs=cats.map(c=>{const len=cnt[c]/n*C;const s=`<circle cx="95" cy="95" r="${R}" stroke="${col[c]}" stroke-dasharray="${Math.max(len-1.5,0.5)} ${C-Math.max(len-1.5,0.5)}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${cnt[c]}</title></circle>`;off+=len;return s;}).join("");
-      $("#dashDonut").innerHTML=`<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="${R}" stroke="#E8F0EC"/>${segs}</svg><div class="mid"><b>${n}</b><span>datastrip</span></div></div>
-        <div class="legend">${cats.map(c=>`<div class="lg" style="--c:${col[c]}"><i></i><span class="n" title="${esc(c)}">${esc(c)}</span><span class="q">${cnt[c]}</span><span class="p">${(cnt[c]/n*100).toFixed(1)}%</span></div>`).join("")}</div></div>`;
+      const segs=cats.map(c=>{const len=cnt[c]/n*C;const s=`<circle cx="95" cy="95" r="${R}" stroke="${col[c]}" stroke-dasharray="${Math.max(len-1.5,0.5)} ${C-Math.max(len-1.5,0.5)}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${fN(cnt[c])}</title></circle>`;off+=len;return s;}).join("");
+      $("#dashDonut").innerHTML=`<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="${R}" stroke="#E8F0EC"/>${segs}</svg><div class="mid"><b>${fN(n)}</b><span>datastrip</span></div></div>
+        <div class="legend">${cats.map(c=>`<div class="lg" style="--c:${col[c]}"><i></i><span class="n" title="${esc(c)}">${esc(c)}</span><span class="q">${fN(cnt[c])}</span><span class="p">${(cnt[c]/n*100).toFixed(1)}%</span></div>`).join("")}</div></div>`;
     }
     /* ---- Cloud cover bands ---- */
     const bands=[["0–10",-1,10,"#12A874"],["10–20",10,20,"#2BC4A0"],["20–30",20,30,"#5B8DEF"],["30–40",30,40,"#1A63D6"],["40–50",40,50,"#F2A65A"],[">50",50,Infinity,"#F58220"]];
     const bc=bands.map(()=>0);
     rows.forEach(r=>{const v=parseFloat(META.cloud[r.k]);if(!isFinite(v))return;for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){bc[i]++;break;}}});
     const mx=Math.max(1,...bc);
-    $("#dashCloud").innerHTML=`<div class="cols">${bands.map((b,i)=>`<div class="col"><div class="val">${bc[i]}</div><div class="bar" style="--c:${b[3]};height:${bc[i]?Math.max(bc[i]/mx*100*0.82,3):0}%"></div></div>`).join("")}</div>
+    $("#dashCloud").innerHTML=`<div class="cols">${bands.map((b,i)=>`<div class="col"><div class="val">${fN(bc[i])}</div><div class="bar" style="--c:${b[3]};height:${bc[i]?Math.max(bc[i]/mx*100*0.82,3):0}%"></div></div>`).join("")}</div>
       <div class="collbl">${bands.map(b=>`<div>${b[0]} %</div>`).join("")}</div>
-      <div class="prog"><div class="t"><span>กรอก Cloud Cover แล้ว</span><span><b>${ccN}</b> / ${n} datastrip (${n?Math.round(ccN/n*100):0}%)</span></div><div class="track"><i style="width:${n?ccN/n*100:0}%"></i></div></div>`;
+      <div class="prog"><div class="t"><span>กรอก Cloud Cover แล้ว</span><span><b>${fN(ccN)}</b> / ${fN(n)} datastrip (${n?Math.round(ccN/n*100):0}%)</span></div><div class="track"><i style="width:${n?ccN/n*100:0}%"></i></div></div>`;
     /* ---- Area per request ---- */
     const aCats=cats.slice().sort((a,b)=>(areaSum[b]||0)-(areaSum[a]||0));
     const am=Math.max(1e-9,...aCats.map(c=>areaSum[c]||0));
-    $("#dashArea").innerHTML=n?aCats.map(c=>`<div class="hrow" style="--c:${col[c]}"><div class="nm" title="${esc(c)}">${esc(c)}<small>กรอกแล้ว ${areaFill[c]||0}/${cnt[c]}</small></div><div class="tr"><i style="width:${(areaSum[c]||0)/am*100}%"></i></div><div class="vv">${f2(areaSum[c]||0)} <small>km²</small></div></div>`).join("")+
-      `<div class="hrow" style="--c:var(--night);border-top:2px solid var(--line);margin-top:4px"><div class="nm">รวมทุก Request<small>กรอกแล้ว ${areaN}/${n}</small></div><div></div><div class="vv">${f2(areaAll)} <small>km²</small></div></div>`
+    $("#dashArea").innerHTML=n?aCats.map(c=>`<div class="hrow" style="--c:${col[c]}"><div class="nm" title="${esc(c)}">${esc(c)}<small>กรอกแล้ว ${fN(areaFill[c]||0)}/${fN(cnt[c])}</small></div><div class="tr"><i style="width:${(areaSum[c]||0)/am*100}%"></i></div><div class="vv">${f2(areaSum[c]||0)} <small>km²</small></div></div>`).join("")+
+      `<div class="hrow" style="--c:var(--night);border-top:2px solid var(--line);margin-top:4px"><div class="nm">รวมทุก Request<small>กรอกแล้ว ${fN(areaN)}/${fN(n)}</small></div><div></div><div class="vv">${f2(areaAll)} <small>km²</small></div></div>`
       :'<div class="dempty">'+(q?'ไม่พบข้อมูลตามคำค้นหา':'ยังไม่มีข้อมูล')+'</div>';
   }catch(err){console.error("Dashboard error",err);}
 }
@@ -2143,14 +2146,58 @@ function renderDashAcq(){
     if(!n){$("#dashAcq").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล ACQ')+'</div>';return;}
     const R=70,C=2*Math.PI*R;let off=0;
     const order=dashColorOrder("acq"),col=c=>DASH_COLORS[Math.max(0,order.indexOf(c))%DASH_COLORS.length];
-    const segs=cats.map(c=>{const len=tot[c]/n*C,l=Math.max(len-1.5,0.5);const x=`<circle cx="95" cy="95" r="${R}" stroke="${col(c)}" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${tot[c]}</title></circle>`;off+=len;return x;}).join("");
-    $("#dashAcq").innerHTML=`<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="${R}" stroke="#E8F0EC"/>${segs}</svg><div class="mid"><b>${n}</b><span>datastrip</span></div></div>
-      <div class="legend">${cats.map(c=>`<div class="lg" style="--c:${col(c)}"><i></i><span class="n" title="${esc(c)}">${esc(c)}</span><span class="q">${tot[c]}</span><span class="p">${(tot[c]/n*100).toFixed(1)}%</span></div>`).join("")}</div></div>`;
+    const segs=cats.map(c=>{const len=tot[c]/n*C,l=Math.max(len-1.5,0.5);const x=`<circle cx="95" cy="95" r="${R}" stroke="${col(c)}" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${fN(tot[c])}</title></circle>`;off+=len;return x;}).join("");
+    $("#dashAcq").innerHTML=`<div class="donut-wrap"><div class="donut"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="${R}" stroke="#E8F0EC"/>${segs}</svg><div class="mid"><b>${fN(n)}</b><span>datastrip</span></div></div>
+      <div class="legend">${cats.map(c=>`<div class="lg" style="--c:${col(c)}"><i></i><span class="n" title="${esc(c)}">${esc(c)}</span><span class="q">${fN(tot[c])}</span><span class="p">${(tot[c]/n*100).toFixed(1)}%</span></div>`).join("")}</div></div>`;
 }catch(err){console.error("Dashboard ACQ error",err);}
 }
+/* ---- กราฟเส้น: Downlink / Acquisitions รายวัน (นับ datastrip หรือรวม Area) ---- */
+let LINE_MODE="count";
+function renderDashLine(){
+  try{
+    const el=$("#dashLine");if(!el||typeof ROWS==="undefined"||!ROWS||!ROWS.dwl)return;
+    const area=LINE_MODE==="area";
+    const day=s=>{const m=/(\d{4}-\d{2}-\d{2})/.exec(String(s||""));return m?m[1]:"";};
+    const D={},A={};let dFill=0,aFill=0,dN=0,aN=0;
+    const val=r=>{if(!area)return 1;const x=parseFloat(META.area[r.k]);return isFinite(x)?x:0;};
+    dashFilter("dwl").forEach(r=>{const d=day(r.b)||day(r.pStart);if(!d)return;D[d]=(D[d]||0)+val(r);dN++;if(isFinite(parseFloat(META.area[r.k])))dFill++;});
+    dashFilter("acq").forEach(r=>{const d=day(r.b);if(!d)return;A[d]=(A[d]||0)+val(r);aN++;if(isFinite(parseFloat(META.area[r.k])))aFill++;});
+    const fmt=v=>area?(Math.round(v*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(v).toLocaleString("en-US");
+    const fmtAx=v=>area?(Math.round(v*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}):Math.round(v).toLocaleString("en-US");
+    const unit=area?" km²":"";
+    const btn=(m,t)=>`<button type="button" data-lm="${m}" class="${LINE_MODE===m?"pri":""}" aria-pressed="${LINE_MODE===m}">${t}</button>`;
+    const head=`<div style="display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap">${btn("count","นับ Data Strip")}${btn("area","นับ Area (km²)")}</div>`;
+    const days=[...new Set([...Object.keys(D),...Object.keys(A)])].sort();
+    if(!days.length){el.innerHTML=head+'<div class="dempty">ยังไม่มีข้อมูล Downlink / Acquisitions</div>';return;}
+    const W=900,H=320,L=60,R=24,T=26,B=52,pw=W-L-R,ph=H-T-B;
+    const mx=Math.max(1e-9,...days.map(d=>Math.max(D[d]||0,A[d]||0)));
+    const raw=mx/5,pow=Math.pow(10,Math.floor(Math.log10(raw))),step=([1,2,5,10].find(m=>m*pow>=raw)||10)*pow;
+    const top=Math.ceil(mx/step-1e-9)*step||step;
+    const X=i=>L+(days.length===1?pw/2:i*pw/(days.length-1)),Y=v=>T+ph-v/top*ph;
+    const series=[["Downlink",D,"var(--green)",dN,dFill],["Acquisitions",A,"var(--night)",aN,aFill]];
+    let g="";
+    for(let v=0;v<=top+step/1e6;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" style="fill:var(--ink-3)">${fmtAx(v)}</text>`;
+    const every=Math.ceil(days.length/14);
+    days.forEach((d,i)=>{if(i%every===0||i===days.length-1)g+=`<text x="${X(i)}" y="${H-B+18}" text-anchor="end" font-size="11" transform="rotate(-40 ${X(i)} ${H-B+18})" style="fill:var(--ink-3)">${d.slice(5)}</text>`;});
+    const tot=M=>Object.values(M).reduce((a,b)=>a+b,0),avg=M=>tot(M)/days.length;
+    series.forEach(([nm,M,c])=>{
+      const pts=days.map((d,i)=>[X(i),Y(M[d]||0),M[d]||0,d]);
+      g+=`<polyline fill="none" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" style="stroke:${c}"/>`;
+      pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" style="fill:${c}"><title>${nm} ${p[3]}: ${fmt(p[2])}${unit}</title></circle>`;});
+    });
+    /* ตัวเลขบนจุด: เส้นที่ค่าสูงกว่าในวันนั้นวางป้ายไว้ด้านบน อีกเส้นไว้ด้านล่าง เพื่อไม่ให้ซ้อนกัน */
+    const fs=days.length>24?9:11;
+    days.forEach((d,i)=>series.forEach(([nm,M,c],si)=>{
+      const v=M[d]||0,o=series[1-si][1][d]||0,above=v>o||(v===o&&si===0);
+      g+=`<text x="${X(i)}" y="${Y(v)+(above?-8:15)}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:${c}">${fmt(v)}</text>`;}));
+    el.innerHTML=head+`<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;margin:0 0 6px">${series.map(([nm,M,c,n,f])=>`<span><i style="display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:${c}"></i>${nm} · รวม <b>${fmt(tot(M))}</b>${unit} · เฉลี่ย/วัน <b>${fmt(avg(M))}</b>${unit}${area?` <small style="color:var(--ink-3)">(กรอก Area แล้ว ${fN(f)}/${fN(n)})</small>`:""}</span>`).join("")}<span style="color:var(--ink-3)">เฉลี่ย/วัน = รวม ÷ ${fN(days.length)} วันที่มีข้อมูล</span></div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="กราฟเส้น Downlink และ Acquisitions รายวัน">${g}</svg>`;
+  }catch(err){console.error("Dashboard line error",err);}
+}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#dashLine button[data-lm]");if(!t)return;LINE_MODE=t.dataset.lm;renderDashLine();});
 (function(){
   const base=renderDash;
-  window.renderDash=function(){base();renderDashAcq();};
+  window.renderDash=function(){base();renderDashAcq();renderDashLine();};
   renderDash();
 })();
 
