@@ -1267,25 +1267,25 @@ function render(){
 /* ============ Planning Orders (SpreadsheetML .xml) -> Cloud Cover / Incidence Angle / Area / Data Strip ============
    นำเข้าด้วยปุ่ม "เพิ่มไฟล์ XML" เดียวกับไฟล์ INVP (เลือกพร้อมกันหรือแยกครั้งก็ได้)
    นำเข้า INVP อย่างเดียว -> Cloud Cover / Incidence Angle / Area / Data Strip ว่าง และ Status CUF = Waiting
-   ค่าจะถูกกรอกให้ก็ต่อเมื่อแถวใน Planning Orders ตรงกับแถวใน Downlink (INVP) ครบทั้ง 6 ช่อง:
-     Mission Plan = Mission Plan ID · Orbit Download = Orbit Number · ON_BOARD_ID = Onboard ID
-     Downlink REQUEST_NAME = REQUEST_NAME · DWL_BEGIN = DWL_BEGIN · DWL_END = DWL_END
+   จับคู่แถว Planning Orders กับ Downlink (INVP) ด้วย 4 ช่องเท่านั้น:
+     Mission Plan = Mission Plan ID · Orbit Download = Orbit Number
+     ON_BOARD_ID = Onboard ID · Downlink REQUEST_NAME = REQUEST_NAME
+   ไม่ใช้ DWL_BEGIN / DWL_END เป็นเงื่อนไขจับคู่
    - ยังไม่มีแถวที่ ON_BOARD_ID นี้ในตาราง -> รอ (เก็บไว้ในเครื่อง กรอกให้เองเมื่อนำเข้า INVP ภายหลัง)
    - ON_BOARD_ID ตรงแต่ช่องใดช่องหนึ่งไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders" ว่าช่องไหนต่างกัน
    - Area: ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ครั้งเดียวต่อการนำเข้า) · Cloud Cover / Incidence Angle / Data Strip (= Strip ID): กรอกเมื่อว่าง ถ้ามีค่าต่างจาก XML ไม่ทับ (มีปุ่มทับ)
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
-/* v3: รองรับ Planning Orders export ที่ใช้ Acq Start/End และ Request Name */
-const ORD_KEY="theos2_orders_v3", ORD_DONE_KEY="theos2_orders_done_v3";
+const ORD_KEY="theos2_orders_v2", ORD_DONE_KEY="theos2_orders_done_v2";
 let LAST_ORD=null;
-const isOrderXml=t=>/<Workbook[\\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\\s*MPLN_/.test(t));
-const normOrderPlan=v=>{
-  const p=String(v||"").trim().toUpperCase().split("_");
-  if(p.length>=4&&p[0]==="MPLN")return planIdOfKey(p.slice(1,4).join("_")).toUpperCase();
-  return String(v||"").trim().toUpperCase();
-};
-const ordNorm=o=>({plan:normOrderPlan(o.plan),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:stripNSDC(String(o.req||"").trim()),b:nT(o.b),e:nT(o.e)});
-const ORD_FIELDS=[["plan","Mission Plan"],["orbit","Orbit Download"],["req","Downlink REQUEST_NAME"],["b","Acq Start / DWL_BEGIN"],["e","Acq End / DWL_END"]];
-const ordKey=o=>{const n=ordNorm(o);return [n.plan,n.orbit,n.id,n.req,n.b,n.e].join("|");};
+const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
+/* เปรียบเทียบ Mission Plan ด้วยรหัสหลัก 4 ส่วนแรก:
+   Planning Orders มี production timestamp ต่อท้าย ส่วน INVP แสดง session suffix (_D1/_N1)
+   จึงตัดส่วนต่อท้ายทั้งสองแบบออกก่อนเทียบ */
+const normOrderPlan=v=>String(v||"").trim().toUpperCase().split("_").slice(0,4).join("_");
+const normOrderReq=v=>stripNSDC(String(v||"").trim()).toUpperCase().replace(/\s+/g," ");
+const ordNorm=o=>({plan:normOrderPlan(o.plan),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:normOrderReq(o.req)});
+const ORD_FIELDS=[["plan","Mission Plan / Mission Plan ID"],["orbit","Orbit Download / Orbit Number"],["id","ON_BOARD_ID / Onboard ID"],["req","Downlink REQUEST_NAME / REQUEST_NAME"]];
+const ordKey=o=>{const n=ordNorm(o);return [n.plan,n.orbit,n.id,n.req].join("|");};
 const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
 const cleanNum=v=>{const x=parseFloat(v);return isFinite(x)?String(+x.toPrecision(15)):"";};
@@ -1310,14 +1310,14 @@ function parseOrders(xml,fileName){
     req:col(s=>s==="requestname"),b:col(s=>s==="dwlbegin"||s==="acqstart"),e:col(s=>s==="dwlend"||s==="acqend"),
     ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
     ds:col(s=>s==="stripid"||s==="strip")};
-  const need=[["id","Onboard ID"],["orb","Orbit Number"],["mp","Mission Plan ID"],["req","Request Name"],["b","Acq Start / DWL_BEGIN"],["e","Acq End / DWL_END"]].filter(([k])=>c[k]<0).map(x=>x[1]);
+  const need=[["id","Onboard ID"],["orb","Orbit Number"],["mp","Mission Plan ID"],["req","Request Name"]].filter(([k])=>c[k]<0).map(x=>x[1]);
   if(need.length)throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ "+need.join(" / ")+" · คอลัมน์ที่พบ: "+grid[hi].filter(Boolean).join(", "));
   const out=[];
   grid.slice(hi+1).forEach(r=>{
     const id=(r[c.id]||"").trim();if(!/^\d+$/.test(id))return;
     const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]);
-    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),plan:(r[c.mp]||"").trim(),req:stripNSDC((r[c.req]||"").trim()),
-      b:(r[c.b]||"").trim(),e:(r[c.e]||"").trim(),src:fileName,
+    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),plan:(r[c.mp]||"").trim(),req:(r[c.req]||"").trim(),
+      b:c.b>=0?(r[c.b]||"").trim():"",e:c.e>=0?(r[c.e]||"").trim():"",src:fileName,
       area:isFinite(area)?area.toFixed(2):"",
       cloud:isFinite(cloud)?String(Math.min(100,Math.max(0,cloud))):"",
       inc:c.inc>=0?cleanNum(r[c.inc]):"",strip:c.ds>=0?(r[c.ds]||"").trim():""});});
@@ -1354,7 +1354,7 @@ function applyOrders(force){
     if(!hit){
       /* ชี้ว่าช่องไหนต่างกัน เทียบกับแถวที่ใกล้เคียงที่สุด */
       let best=cand[0],bs=-1;cand.forEach(c=>{const s=ORD_FIELDS.filter(([f])=>c[f]===n[f]).length;if(s>bs){bs=s;best=c;}});
-      const diffs=ORD_FIELDS.filter(([f])=>best[f]!==n[f]).map(([f,l])=>l+" (XML "+(f==="b"||f==="e"?fmt(o[f]):o[f]||"-")+" ≠ ตาราง "+(f==="b"?fmt(best.rb):f==="e"?fmt(best.re):best[f]||"-")+")");
+      const diffs=ORD_FIELDS.filter(([f])=>best[f]!==n[f]).map(([f,l])=>l+" (XML "+(o[f]||"-")+" ≠ ตาราง "+(best[f]||"-")+")");
       it.status="mismatch";it.note=diffs.join(" · ");rep.mismatch++;return;}
     const k=hit.k;
     /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ทำครั้งเดียวต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
@@ -1385,8 +1385,8 @@ function renderOrdBox(rep){
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
     '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
-    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Number</th><th align="left">DWL_BEGIN → DWL_END (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
-      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(fmt(i.o.b)+" → "+fmt(i.o.e))+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
+    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Number</th><th align="left">REQUEST_NAME / รายละเอียดที่ไม่ตรง</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
+      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(i.o.req||"-")+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
   const fb=document.getElementById("ordforce")||document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
 }
 function refresh(){rebuild();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
@@ -1743,7 +1743,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbyq-2GxZ3ZbMif5Fuif4xyl_NhTteFIUEh5gcya4CVFDtcONFT14rV2nQ06qzSWXKIz/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxmhSHLyV-wxQNVWChJE5abtr18JL8w3e0ogDWhiWPPVW-8GwQRAcd155REI-ANA0z6/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
