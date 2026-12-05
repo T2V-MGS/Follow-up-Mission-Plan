@@ -463,7 +463,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <select id="fRange" title="ช่วงวันของแผน MPLN_T2V ที่แสดงในตาราง"></select>
   <select id="fEmp"><option value="">ทุก EMP</option></select>
   <select id="fOrbit"><option value="">ทุก Orbit (pass)</option></select>
-  <label class="btn" tabindex="0">เพิ่มไฟล์ XML<input type="file" id="file" accept=".xml,text/xml" multiple hidden></label>
+  <label class="btn" tabindex="0" title="INVP = .xml · Planning Orders = .xlsx (หรือ .csv/.xml)">เพิ่มไฟล์ INVP (XML) / Planning Orders (Excel)<input type="file" id="file" accept=".xml,text/xml,.xlsx,.xlsm,.csv,.tsv" multiple hidden></label>
   <button id="colreset" title="คืนความกว้างคอลัมน์เป็นค่าเริ่มต้น">รีเซ็ตความกว้างคอลัมน์</button>
   <div class="colmenu" id="colmenu">
     <button id="colbtn" type="button" aria-haspopup="true" aria-expanded="false" title="เลือกคอลัมน์ที่ต้องการแสดง/ซ่อน">เลือกคอลัมน์ ▾</button>
@@ -727,7 +727,10 @@ function activeEmps(){
    key = ON_BOARD_ID + "@" + DWL_BEGIN  (ON_BOARD_ID ถูกใช้ซ้ำข้ามเดือน จึงใช้ ID อย่างเดียวไม่ได้ ไม่งั้นค่าของ datastrip เก่าจะไปโผล่ในใหม่)
    ACQ ที่ยังไม่มี Downlink ไม่มี key -> ยังไม่มีค่า / Status CUF = Waiting */
 const nT=s=>{const m=/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})/.exec(String(s==null?"":s));return m?m[1]+"T"+m[2]:String(s==null?"":s).trim();};
-const dlKey=(id,b)=>id+"@"+nT(b);
+/* กุญแจของ datastrip = ON_BOARD_ID + ชื่อ request (ตัด NSDC / ช่องว่าง / ตัวพิมพ์ออก)
+   ค่า Cloud Cover / Incidence / Area / Data Strip เป็นของ datastrip ไม่ใช่ของรอบ Downlink: ถูกแทนที่ด้วยแผนใหม่ (เวลาเปลี่ยน) หรือ Downlink ซ้ำ ค่ายังอยู่
+   ON_BOARD_ID ถูกใช้ซ้ำข้ามเดือน แต่ชื่อ request ต่างกัน ค่าจึงไม่ปนกัน */
+const dsKey=(id,req)=>id+"@"+stripNSDC(String(req||"").trim()).toUpperCase().replace(/\s+/g," ");
 const K=r=>(r&&r.k)||"\u0000";
 /* จับคู่ ACQ -> Downlink: ID เดียวกัน + DWL_BEGIN ของ datastrip เกิดหลัง ACQ_END (คลาดเคลื่อนได้ 60 วินาที) เลือกรอบที่เร็วที่สุด
    ถ้ามี ACQ อื่นที่ใช้ ID เดียวกันจบคั่นอยู่ระหว่างกลาง Downlink นั้นเป็นของ ACQ ตัวหลัง · ใช้ข้อมูลทุกแผนเสมอ (ไม่ขึ้นกับช่วงที่เลือก) */
@@ -737,7 +740,7 @@ function makeDlx(){
   const SLACK=60000,tm=s=>{const t=Date.parse(s);return isFinite(t)?t:NaN;};
   const dlById={},acqById={};
   MERGED.empList.map(e=>({emp:e,data:MERGED.owner[e].data})).forEach(({emp,data})=>{
-    data.passes.forEach(ps=>ps.rows.forEach(r=>{(dlById[r.id]=dlById[r.id]||[]).push({orbit:ps.orbit,emp,t:tm(r.b||ps.start),bn:nT(r.b)});}));
+    data.passes.forEach(ps=>ps.rows.forEach(r=>{(dlById[r.id]=dlById[r.id]||[]).push({orbit:ps.orbit,emp,t:tm(r.b||ps.start)});}));
     data.acq.forEach(r=>{(acqById[r.id]=acqById[r.id]||[]).push({r,t:tm(r.e)});});});
   const dlFor=r=>{
     const ds=dlById[r.id];if(!ds||!ds.length)return null;
@@ -747,7 +750,7 @@ function makeDlx(){
     if(!after)return null;
     if(isFinite(after.t)&&(acqById[r.id]||[]).some(o=>o.r!==r&&isFinite(o.t)&&o.t>te&&o.t-SLACK<=after.t))return null;
     return after;};
-  const acqKey=r=>{const d=dlFor(r);return d?r.id+"@"+d.bn:"";};
+  const acqKey=r=>dlFor(r)?dsKey(r.id,r.req):"";
   const acqOfDl=dr=>{const as=acqById[dr.id];if(!as||!as.length)return null;const t=tm(dr.b);
     if(!isFinite(t))return as[as.length-1].r;
     let best=null;as.forEach(a=>{if(isFinite(a.t)&&a.t-SLACK<=t&&(!best||a.t>best.t))best=a;});
@@ -770,11 +773,11 @@ function buildRows(){
     [...data.passes].sort((a,b)=>(a.start||"").localeCompare(b.start||"")).forEach(ps=>{
       [...ps.rows].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
         dwl.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,pStart:ps.start,pEnd:ps.end,pQty:ps.qty,
-          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty,k:dlKey(r.id,r.b)});});});
+          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty,k:dsKey(r.id,r.req)});});});
     [...data.acq].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
       const d=dlFor(r);
       acq.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,acqQty,id:r.id,req:r.req,b:r.b,e:r.e,
-        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:"",k:d?r.id+"@"+d.bn:""});});
+        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:"",k:d?dsKey(r.id,r.req):""});});
   });
   return{dwl,acq,dwlNone,acqNone};
 }
@@ -792,7 +795,7 @@ function loadMeta(){
   try{const m=JSON.parse(localStorage.getItem(META_KEY)||"null");
     if(m&&typeof m==="object")META=Object.assign({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}},m);
     Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed")delete META.cuf[k];});
-    ["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>Object.keys(META[x]||{}).forEach(k=>{if(k.indexOf("@")<0)delete META[x][k];}));   /* ค่ารุ่นเก่า (key = ID อย่างเดียว) ใช้ไม่ได้แล้ว */   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
+    ["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>Object.keys(META[x]||{}).forEach(k=>{if(k.indexOf("@")<0||/@\d{4}-\d{2}-\d{2}T/.test(k))delete META[x][k];}));   /* ค่ารุ่นเก่า (key = ID อย่างเดียว) ใช้ไม่ได้แล้ว */   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
   catch(err){console.error("อ่านสถานะที่บันทึกไว้ไม่สำเร็จ",err);}
 }
 function saveMeta(){
@@ -821,7 +824,7 @@ function mpAuto(pkey){
     if(!emps.length)emps=Object.keys(pl.emps);
     const rowsK=[];
     emps.forEach(e=>{const d=pl.emps[e];
-      d.passes.forEach(ps=>ps.rows.forEach(r=>rowsK.push({k:dlKey(r.id,r.b)})));
+      d.passes.forEach(ps=>ps.rows.forEach(r=>rowsK.push({k:dsKey(r.id,r.req)})));
       d.acq.forEach(r=>rowsK.push({k:dlx().acqKey(r)}));});
     if(rowsK.length&&rowsK.every(x=>{const c=cufOf(x);return c==="OK"||c==="Production";}))res="Completed";
   }
@@ -1032,7 +1035,7 @@ function chrome(){
     $("#mPeriod").textContent="—  →  —";
     $("#cFiles").textContent="0";
     $("#cRep").textContent="0";
-    $("#plans").innerHTML='<div class="hint">ยังไม่มีไฟล์ที่นำเข้า — เพิ่มไฟล์ XML ด้านล่างเพื่อเริ่มต้น</div>';
+    $("#plans").innerHTML='<div class="hint">ยังไม่มีไฟล์ที่นำเข้า — เพิ่มไฟล์ INVP (XML) แล้วตามด้วย Planning Orders (Excel .xlsx) ด้านล่างเพื่อเริ่มต้น</div>';
     $("#repList").innerHTML='<div class="hint">ยังไม่มีข้อมูลการแทนที่</div>';
     $("#fPlan").innerHTML='<option value="">รวมทุกแผน (ใช้ข้อมูลล่าสุด)</option>';
     $("#foot").textContent="—";
@@ -1265,7 +1268,7 @@ function render(){
 }
 
 /* ============ Planning Orders (SpreadsheetML .xml) -> Cloud Cover / Incidence Angle / Area / Data Strip ============
-   นำเข้าด้วยปุ่ม "เพิ่มไฟล์ XML" เดียวกับไฟล์ INVP (เลือกพร้อมกันหรือแยกครั้งก็ได้)
+   นำเข้าด้วยปุ่ม "เพิ่มไฟล์ INVP (XML) / Planning Orders (Excel)" เดียวกับไฟล์ INVP (Planning Orders เป็น .xlsx) (เลือกพร้อมกันหรือแยกครั้งก็ได้)
    นำเข้า INVP อย่างเดียว -> Cloud Cover / Incidence Angle / Area / Data Strip ว่าง และ Status CUF = Waiting
    จับคู่แถว Planning Orders กับ Downlink (INVP) ด้วย 4 ช่องเท่านั้น:
      Mission Plan = Mission Plan ID · Orbit Download = Orbit Number
@@ -1290,17 +1293,81 @@ const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");r
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
 const cleanNum=v=>{const x=parseFloat(v);return isFinite(x)?String(+x.toPrecision(15)):"";};
 const hsq=s=>String(s||"").toLowerCase().replace(/[\s_\-]+/g,"");
-function parseOrders(xml,fileName){
+function xmlToGrid(xml,fileName){
   const doc=new DOMParser().parseFromString(xml,"application/xml");
   if(doc.getElementsByTagName("parsererror").length)throw new Error("อ่านไฟล์ Planning Orders ไม่ได้: "+fileName);
   const NS="urn:schemas-microsoft-com:office:spreadsheet";
-  const grid=[...doc.getElementsByTagName("Row")].map(r=>{
+  return [...doc.getElementsByTagName("Row")].map(r=>{
     const row=[];
     [...r.children].filter(c=>c.localName==="Cell").forEach(c=>{
       const ix=c.getAttribute("ss:Index")||c.getAttributeNS(NS,"Index");
       if(ix)while(row.length<+ix-1)row.push("");
       const d=[...c.children].find(x=>x.localName==="Data");row.push(d?d.textContent.trim():"");});
     return row;});
+}
+/* ---- อ่านไฟล์ Excel (.xlsx/.xlsm) ในหน้าเว็บ ไม่ใช้ไลบรารีภายนอก ---- */
+async function inflateRaw(u8){
+  if(typeof DecompressionStream==="undefined")throw new Error("เบราว์เซอร์นี้อ่าน .xlsx ไม่ได้ (ต้องใช้ Chrome/Edge/Firefox/Safari รุ่นใหม่) หรือบันทึกเป็น CSV แทน");
+  const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();
+  w.write(u8);w.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+async function unzipAll(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf),files={};
+  let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw new Error("ไฟล์ไม่ใช่ .xlsx ที่ถูกต้อง (ถ้าเป็น .xls เก่า ให้บันทึกเป็น .xlsx ก่อน)");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  const dec=new TextDecoder("utf-8");
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),
+      xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));
+    p+=46+nl+xl+cl;
+    if(!/^xl\/(worksheets\/[^/]+\.xml|sharedStrings\.xml)$/.test(name))continue;
+    const lo=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=u8.subarray(lo,lo+csz);
+    files[name]=dec.decode(method===0?raw:await inflateRaw(raw));
+  }
+  return files;
+}
+async function xlsxToGrids(buf,fileName){
+  const f=await unzipAll(buf),P=t=>new DOMParser().parseFromString(t,"application/xml");
+  const ss=[];
+  if(f["xl/sharedStrings.xml"])[...P(f["xl/sharedStrings.xml"]).getElementsByTagName("si")].forEach(si=>
+    ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join("")));
+  const names=Object.keys(f).filter(k=>k.startsWith("xl/worksheets/")).sort((a,b)=>(parseInt(a.replace(/\D/g,""))||0)-(parseInt(b.replace(/\D/g,""))||0));
+  if(!names.length)throw new Error("ไม่พบชีตในไฟล์ "+fileName);
+  const colIx=ref=>{let n=0;for(const ch of ref.replace(/[^A-Za-z]/g,"").toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1;};
+  return names.map(nm=>{
+    const grid=[];
+    [...P(f[nm]).getElementsByTagName("row")].forEach(r=>{
+      const row=[];let seq=0;
+      [...r.getElementsByTagName("c")].forEach(c=>{
+        const ref=c.getAttribute("r"),ix=ref?colIx(ref):seq;seq=ix+1;
+        const t=c.getAttribute("t"),vEl=c.getElementsByTagName("v")[0];let v="";
+        if(t==="s")v=ss[+(vEl?vEl.textContent:-1)]||"";
+        else if(t==="inlineStr")v=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+        else v=vEl?vEl.textContent:"";
+        while(row.length<ix)row.push("");row[ix]=String(v).trim();});
+      grid.push(row);});
+    return grid;});
+}
+function csvToGrid(txt){
+  txt=txt.replace(/^\uFEFF/,"");
+  const first=txt.split(/\r?\n/,1)[0],sep=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?"\t":(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+  const g=[];let row=[],cur="",q=false;
+  for(let i=0;i<txt.length;i++){const ch=txt[i];
+    if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===sep){row.push(cur.trim());cur="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&txt[i+1]==="\n")i++;row.push(cur.trim());g.push(row);row=[];cur="";}
+    else cur+=ch;}
+  if(cur||row.length){row.push(cur.trim());g.push(row);}
+  return g;
+}
+const gridHasOrders=g=>g.slice(0,15).some(r=>r.some(s=>hsq(s)==="onboardid"));
+function parseOrders(src,fileName){
+  const grid=typeof src==="string"?xmlToGrid(src,fileName):src;
   if(!grid.length)throw new Error("ไม่พบข้อมูลในไฟล์ "+fileName);
   const hi=grid.slice(0,15).findIndex(r=>r.some(s=>hsq(s)==="onboardid"));
   if(hi<0)throw new Error("ไฟล์ "+fileName+" ไม่พบแถวหัวคอลัมน์ (ต้องมีคอลัมน์ Onboard ID)");
@@ -1340,7 +1407,7 @@ function applyOrders(force){
   const dn=ordDone(),byId={},planKeys=new Set(PLANS.map(p=>p.key));
   /* แถว Downlink ของทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) */
   PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
-    const row=Object.assign(ordNorm({plan:pl.planId,orbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e}),{k:dlKey(r.id,r.b),rb:r.b,re:r.e});
+    const row=Object.assign(ordNorm({plan:pl.planId,orbit:ps.orbit,id:r.id,req:r.req}),{k:dsKey(r.id,r.req)});
     (byId[r.id]=byId[r.id]||[]).push(row);}))));
   let changed=false;
   list.forEach(o=>{
@@ -1378,6 +1445,14 @@ function applyOrders(force){
   return rep;
 }
 const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง "+r.mismatch+" · ค่าชนกัน "+r.conflict;
+/* สรุปรายแผน: Mission Plan ID แต่ละแผนใน Planning Orders มี INVP นำเข้าแล้วหรือยัง / กรอกได้กี่แถว (ดูได้ทันทีว่าไม่กรอกเพราะ "ยังไม่ได้นำเข้า INVP" หรือเพราะ "ไม่ตรง") */
+function planTable(rep){
+  const g={};
+  rep.items.forEach(i=>{const p=normOrderPlan(i.o.plan),x=g[p]||(g[p]={n:0,ok:0,pending:0,mismatch:0,conflict:0});x.n++;x[i.status==="ok"?"ok":i.status]++;});
+  const have=p=>PLANS.some(x=>x.planIdBase.toUpperCase()===p);
+  return '<div style="overflow:auto;max-height:220px;margin:0 0 10px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">Mission Plan (Planning Orders)</th><th align="left">ไฟล์ INVP</th><th align="right">แถว</th><th align="right">กรอกแล้ว</th><th align="right">รอ INVP</th><th align="right">ไม่ตรง</th><th align="right">ชนกัน</th></tr></thead><tbody>'+
+    Object.keys(g).sort().map(p=>{const x=g[p];return '<tr><td>'+esc(p)+'</td><td>'+(have(p)?'นำเข้าแล้ว':'<b>ยังไม่ได้นำเข้า</b>')+'</td><td align="right">'+x.n+'</td><td align="right">'+x.ok+'</td><td align="right">'+x.pending+'</td><td align="right">'+x.mismatch+'</td><td align="right">'+x.conflict+'</td></tr>';}).join("")+'</tbody></table></div>';
+}
 function renderOrdBox(rep){
   const box=document.getElementById("ordbox"),el=document.getElementById("ordList");if(!box||!el)return;
   document.getElementById("cOrd").textContent=rep.filled+"/"+rep.total;
@@ -1385,6 +1460,7 @@ function renderOrdBox(rep){
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
     '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
+    planTable(rep)+
     (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Number</th><th align="left">REQUEST_NAME / รายละเอียดที่ไม่ตรง</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
       bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(i.o.req||"-")+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
   const fb=document.getElementById("ordforce")||document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
@@ -1432,7 +1508,9 @@ function removePlan(key){
   const pl=PLANS.find(p=>p.key===key);
   PLANS=PLANS.filter(p=>p.key!==key);
   if(pl){Object.values(pl.emps).forEach(d=>{
-    d.passes.forEach(ps=>ps.rows.forEach(r=>{const k=dlKey(r.id,r.b);["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>delete META[x][k]);}));});}
+    const still=new Set();
+    PLANS.forEach(q=>Object.values(q.emps).forEach(x=>x.passes.forEach(ps=>ps.rows.forEach(r=>still.add(dsKey(r.id,r.req))))));
+    d.passes.forEach(ps=>ps.rows.forEach(r=>{const k=dsKey(r.id,r.req);if(still.has(k))return;["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>delete META[x][k]);}));});}
   delete RAW[key];delete META.mp[key];saveMeta();
   saveStore();
   refresh();
@@ -1600,31 +1678,59 @@ function findMatches(newPlan,priorPlans){
 }
 function readFiles(files){
   let left=files.length,names=[],matchLines=[],orderMsg=[];
-  [...files].forEach(f=>{const rd=new FileReader();
-    rd.onload=()=>{
-      try{
-        if(isOrderXml(rd.result)){orderMsg.push(importOrders(rd.result,f.name));}else{
-        const priorPlans=PLANS.slice();               // snapshot before this file is added
-        const p=addPlan(rd.result,f.name);
-        const hits=findMatches(p,priorPlans.filter(pl=>pl.planId!==p.planId));
-        names.push(p.planId);
-        if(hits.length){
-          hits.forEach(old=>matchLines.push(
-            p.planId+" ตรงกับคอลัมน์ EMP ("+p.key+") ใน "+old.planId+" → แทนที่เรียบร้อย"));
-        }
-        }
-      }catch(err){toast(err.message);}
-      if(--left===0){
-        saveStore();
-        refresh();
-        const ordNote=(LAST_ORD&&LAST_ORD.newFilled&&!orderMsg.length)?"  |  กรอก Planning Orders เพิ่ม "+LAST_ORD.newFilled+" แถว":"";
-        if(orderMsg.length){toast("Planning Orders: "+orderSummary(LAST_ORD)+(names.length?"  |  เพิ่มแผน "+names.length+" ไฟล์":""));
-          if(LAST_ORD&&(LAST_ORD.pending||LAST_ORD.mismatch||LAST_ORD.conflict))document.getElementById("ordbox").open=true;}
-        else if(matchLines.length) toast(matchLines.join("  |  ")+ordNote);
-        else if(names.length) toast("เพิ่มแผนแล้ว: "+names.join(", ")+" (ยังไม่พบ EMP เดิมที่ตรงกัน)"+ordNote);
-      }
-    };
-    rd.readAsText(f,"utf-8");});
+  const done=()=>{
+    if(--left!==0)return;
+    saveStore();
+    refresh();
+    const ordNote=(LAST_ORD&&LAST_ORD.newFilled&&!orderMsg.length)?"  |  กรอก Planning Orders เพิ่ม "+LAST_ORD.newFilled+" แถว":"";
+    if(orderMsg.length){toast("Planning Orders: "+orderSummary(LAST_ORD)+(names.length?"  |  เพิ่มแผน "+names.length+" ไฟล์":""));
+      if(LAST_ORD&&(LAST_ORD.pending||LAST_ORD.mismatch||LAST_ORD.conflict))document.getElementById("ordbox").open=true;}
+    else if(matchLines.length) toast(matchLines.join("  |  ")+ordNote);
+    else if(names.length) toast("เพิ่มแผนแล้ว: "+names.join(", ")+" (ยังไม่พบ EMP เดิมที่ตรงกัน)"+ordNote);
+  };
+  const addInvp=(text,f)=>{
+    const priorPlans=PLANS.slice();
+    const p=addPlan(text,f.name);
+    const hits=findMatches(p,priorPlans.filter(pl=>pl.planId!==p.planId));
+    names.push(p.planId);
+    hits.forEach(old=>matchLines.push(p.planId+" ตรงกับคอลัมน์ EMP ("+p.key+") ใน "+old.planId+" → แทนที่เรียบร้อย"));
+  };
+  [...files].forEach(f=>{
+    const ext=(f.name.split(".").pop()||"").toLowerCase(),rd=new FileReader();
+    rd.onerror=()=>{toast("อ่านไฟล์ไม่ได้: "+f.name);done();};
+    if(ext==="xlsx"||ext==="xlsm"){
+      rd.onload=async()=>{
+        try{
+          const grids=await xlsxToGrids(rd.result,f.name);
+          const g=grids.find(gridHasOrders);
+          if(!g)throw new Error("ไฟล์ "+f.name+" ไม่พบคอลัมน์ Onboard ID ในชีตใดเลย");
+          orderMsg.push(importOrders(g,f.name));
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsArrayBuffer(f);
+    }else if(ext==="xls"){
+      rd.onload=()=>{
+        try{
+          const t=rd.result;
+          if(isOrderXml(t))orderMsg.push(importOrders(t,f.name));
+          else throw new Error("ไฟล์ .xls (รุ่นเก่า) อ่านไม่ได้ — กรุณา Save As เป็น .xlsx แล้วนำเข้าใหม่: "+f.name);
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsText(f,"utf-8");
+    }else{
+      rd.onload=()=>{
+        try{
+          const t=rd.result;
+          if(ext==="csv"||ext==="tsv"){
+            const g=csvToGrid(t);if(!gridHasOrders(g))throw new Error("ไฟล์ "+f.name+" ไม่พบคอลัมน์ Onboard ID");
+            orderMsg.push(importOrders(g,f.name));
+          }else if(isOrderXml(t))orderMsg.push(importOrders(t,f.name));
+          else addInvp(t,f);
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsText(f,"utf-8");
+    }
+  });
 }
 $("#file").addEventListener("change",e=>{if(e.target.files.length)readFiles(e.target.files);e.target.value="";});
 ["dragover","drop"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();
@@ -1992,7 +2098,7 @@ function renderDash(){
       kpi("Request มากที่สุด",cats[0]?esc(cats[0]):"—",cats[0]?cnt[cats[0]]+" datastrip ("+Math.round(cnt[cats[0]]/n*100)+"%)":"ยังไม่มีข้อมูล","#8A6FDF");
     $("#dashHint").textContent=q?("กำลังแสดงเฉพาะที่ค้นหา “"+$("#q").value.trim()+"” · Download "+n+" / "+ROWS.dwl.length+" · ACQ "+dashFilter("acq").length+" / "+ROWS.acq.length):(ROWS.dwl.length?"อัปเดตอัตโนมัติเมื่อกรอกหรือแก้ค่า":"");
     /* ---- Donut ---- */
-    if(!n){$("#dashDonut").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล Download — เพิ่มไฟล์ XML')+'</div>';}
+    if(!n){$("#dashDonut").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล Download — เพิ่มไฟล์ INVP (XML)')+'</div>';}
     else{
       const R=70,C=2*Math.PI*R;let off=0;
       const segs=cats.map(c=>{const len=cnt[c]/n*C;const s=`<circle cx="95" cy="95" r="${R}" stroke="${col[c]}" stroke-dasharray="${Math.max(len-1.5,0.5)} ${C-Math.max(len-1.5,0.5)}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${cnt[c]}</title></circle>`;off+=len;return s;}).join("");
