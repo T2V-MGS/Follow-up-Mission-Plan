@@ -2185,11 +2185,6 @@ function renderDashLine(){
       g+=`<polyline fill="none" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" style="stroke:${c}"/>`;
       pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" style="fill:${c}"><title>${nm} ${p[3]}: ${fmt(p[2])}${unit}</title></circle>`;});
     });
-    /* ตัวเลขบนจุด: เส้นที่ค่าสูงกว่าในวันนั้นวางป้ายไว้ด้านบน อีกเส้นไว้ด้านล่าง เพื่อไม่ให้ซ้อนกัน */
-    const fs=days.length>24?9:11;
-    days.forEach((d,i)=>series.forEach(([nm,M,c],si)=>{
-      const v=M[d]||0,o=series[1-si][1][d]||0,above=v>o||(v===o&&si===0);
-      g+=`<text x="${X(i)}" y="${Y(v)+(above?-8:15)}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:${c}">${fmt(v)}</text>`;}));
     el.innerHTML=head+`<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;margin:0 0 6px">${series.map(([nm,M,c,n,f])=>`<span><i style="display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:${c}"></i>${nm} · รวม <b>${fmt(tot(M))}</b>${unit} · เฉลี่ย/วัน <b>${fmt(avg(M))}</b>${unit}${area?` <small style="color:var(--ink-3)">(กรอก Area แล้ว ${fN(f)}/${fN(n)})</small>`:""}</span>`).join("")}<span style="color:var(--ink-3)">เฉลี่ย/วัน = รวม ÷ ${fN(days.length)} วันที่มีข้อมูล</span></div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="กราฟเส้น Downlink และ Acquisitions รายวัน">${g}</svg>`;
   }catch(err){console.error("Dashboard line error",err);}
