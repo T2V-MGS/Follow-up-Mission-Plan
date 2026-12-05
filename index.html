@@ -723,10 +723,25 @@ function activeEmps(){
     .map(e=>({emp:e,plan:MERGED.owner[e].plan,data:MERGED.owner[e].data}));
 }
 function buildRows(){
-  const dwl=[],acq=[],dwlNone=[],acqNone=[],dlIndex={};
+  const dwl=[],acq=[],dwlNone=[],acqNone=[];
   const list=activeEmps();
-  list.forEach(({emp,plan,data})=>data.passes.forEach(ps=>ps.rows.forEach(r=>{
-    if(!dlIndex[r.id])dlIndex[r.id]={orbit:ps.orbit,emp};})));
+  /* ON_BOARD_ID ถูกนำกลับมาใช้ซ้ำข้ามเดือน (เช่น ก.ย. ~700, พ.ย. ~220) จึงจับคู่ ACQ -> Downlink ด้วย ID อย่างเดียวไม่ได้
+     กติกา: Downlink ที่เป็นของ ACQ ต้องมี ID เดียวกัน และ DWL_BEGIN ของ datastrip นั้นเกิดหลัง ACQ_END (คลาดเคลื่อนได้ 60 วินาที) เลือกรอบที่เร็วที่สุด
+     และถ้ามี ACQ อื่นที่ใช้ ID เดียวกันจบคั่นอยู่ระหว่างกลาง Downlink นั้นเป็นของ ACQ ตัวหลัง */
+  const SLACK=60000,tm=s=>{const t=Date.parse(s);return isFinite(t)?t:NaN;};
+  const dlById={},acqById={};
+  /* จับคู่จากข้อมูลทุกแผนเสมอ (ไม่ขึ้นกับช่วงที่เลือก) เพื่อให้ผลตรงกันทุกมุมมอง เช่น ACQ ปลายเดือนที่ดาวน์โหลดเดือนถัดไป */
+  MERGED.empList.map(e=>({emp:e,data:MERGED.owner[e].data})).forEach(({emp,data})=>{
+    data.passes.forEach(ps=>ps.rows.forEach(r=>{(dlById[r.id]=dlById[r.id]||[]).push({orbit:ps.orbit,emp,t:tm(r.b||ps.start)});}));
+    data.acq.forEach(r=>{(acqById[r.id]=acqById[r.id]||[]).push({r,t:tm(r.e)});});});
+  const dlFor=r=>{
+    const ds=dlById[r.id];if(!ds||!ds.length)return null;
+    const te=tm(r.e);
+    if(!isFinite(te))return ds[0];                         /* ACQ ไม่มีเวลา: ใช้ ID แบบเดิม */
+    const after=ds.filter(d=>!isFinite(d.t)||d.t>=te-SLACK).sort((a,b)=>(a.t||Infinity)-(b.t||Infinity))[0];
+    if(!after)return null;
+    if(isFinite(after.t)&&(acqById[r.id]||[]).some(o=>o.r!==r&&isFinite(o.t)&&o.t>te&&o.t-SLACK<=after.t))return null;
+    return after;};
   list.forEach(({emp,plan,data})=>{
     const h=MERGED.history[emp]||[];
     const status=h.length>1&&h[h.length-1].planId===plan.planId?"แทนที่แล้ว":(h.length>1?"เวอร์ชันเก่า":"ครั้งแรก");
@@ -741,7 +756,7 @@ function buildRows(){
         dwl.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,pStart:ps.start,pEnd:ps.end,pQty:ps.qty,
           pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty});});});
     [...data.acq].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
-      const d=dlIndex[r.id];
+      const d=dlFor(r);
       acq.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,acqQty,id:r.id,req:r.req,b:r.b,e:r.e,
         dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:""});});
   });
