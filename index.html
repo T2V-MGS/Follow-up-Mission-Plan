@@ -64,15 +64,26 @@ h1{font-family:var(--display);font-size:24px;font-weight:600;margin:0;letter-spa
 .meter .v{font-family:var(--display);font-size:20px;font-weight:600;margin-top:3px;color:var(--ink)}
 .meter .v small{font-family:var(--sans);font-size:12px;color:var(--ink-2);font-weight:400}
 
-nav.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
-nav.tabs button{background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-3);
-  font-family:var(--display);font-size:14.5px;font-weight:500;padding:10px 16px;cursor:pointer;border-radius:8px 8px 0 0;
-  display:flex;align-items:center;gap:8px}
-nav.tabs button:hover{color:var(--ink);background:var(--panel)}
-nav.tabs button[aria-selected=true]{color:var(--ok);border-bottom-color:var(--green);background:var(--panel)}
-nav.tabs .cnt{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
-  border-radius:999px;padding:1px 8px;background:var(--panel-2)}
-nav.tabs button[aria-selected=true] .cnt{color:var(--ok);border-color:var(--green-bd);background:var(--green-bg)}
+nav.tabs{display:flex;gap:8px;margin-bottom:0;flex-wrap:wrap;padding:6px 0 0}
+nav.tabs button{--tc:var(--green);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tc);color:var(--ink);
+  font-family:var(--display);font-size:16px;font-weight:600;padding:10px 18px 9px;cursor:pointer;border-radius:12px 12px 0 0;
+  display:flex;align-items:center;gap:10px;opacity:.78;transition:opacity .12s,background .12s,box-shadow .12s}
+nav.tabs button[data-tab=dwl]{--tc:#1A63D6}
+nav.tabs button[data-tab=acq]{--tc:#0E9AA7}
+nav.tabs button[data-tab=prod]{--tc:#12A874}
+nav.tabs button[data-tab=nodl]{--tc:#C23B34}
+nav.tabs button[data-tab=wait]{--tc:#F58220}
+nav.tabs button[data-tab=rmk]{--tc:#8A6FDF}
+nav.tabs button:hover{opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.10)}
+nav.tabs button[aria-selected=true]{opacity:1;background:var(--tc);color:#fff;border-color:var(--tc);box-shadow:0 -2px 10px rgba(0,0,0,.12);position:relative;top:1px}
+nav.tabs .cnt{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--tc);border:1px solid var(--tc);
+  border-radius:999px;padding:1px 9px;background:var(--panel)}
+nav.tabs button[aria-selected=true] .cnt{color:var(--tc);border-color:#fff;background:#fff}
+.tabtitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 16px;background:var(--panel);
+  border:1px solid var(--line);border-left:6px solid var(--tc,var(--green));border-radius:0 10px 10px 10px}
+.tabtitle h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;color:var(--tc,var(--ink))}
+.tabtitle .d{color:var(--ink-2);font-size:13px}
+.tabtitle .n{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
 
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 input[type=search],select{background:var(--panel);color:var(--ink);border:1px solid var(--line);
@@ -223,6 +234,14 @@ input.igs-cb{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--n
 .dash-head h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0;color:var(--ink)}
 .dash-head .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--night))}
 .dash-head .hint{margin-left:auto}
+details.dashbox{margin:18px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+details.dashbox>summary.dash-head{margin:0;cursor:pointer;list-style:none;user-select:none}
+details.dashbox>summary.dash-head::-webkit-details-marker{display:none}
+details.dashbox[open]>summary.dash-head{margin-bottom:10px}
+details.dashbox .dash{margin:0}
+.dtoggle{margin-left:8px;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.dtoggle::before{content:"▸ เปิดดู"}
+details.dashbox[open] .dtoggle::before{content:"▾ ซ่อน"}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
 .kpi{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 18px;box-shadow:var(--shadow)}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--green))}
@@ -392,8 +411,9 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <div class="meter"><div class="k">EMP ที่ถูกแทนที่</div><div class="v" id="mRep">—</div></div>
 </div>
 
+<details class="dashbox" id="dashbox">
+<summary class="dash-head" title="คลิกเพื่อเปิด/ซ่อน Dashboard"><span class="dot"></span><h2>Dashboard · Request Name · Cloud Cover · Area</h2><span class="hint" id="dashHint"></span><span class="dtoggle" aria-hidden="true"></span></summary>
 <section class="dash" id="dash" aria-label="Dashboard">
-  <div class="dash-head"><span class="dot"></span><h2>Dashboard · Request Name · Cloud Cover · Area</h2><span class="hint" id="dashHint"></span></div>
   <div class="kpis" id="dashKpis"></div>
   <div class="dgrid">
     <div class="dcard c6"><h3>Request Name — Download</h3><div class="cap">สัดส่วน datastrip ที่ดาวน์โหลด แยกตามประเภท Request</div><div id="dashDonut"></div></div>
@@ -425,6 +445,8 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
 
 </details>
 
+</details>
+
 <nav class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="dwl">Downlink <span class="cnt" id="cDwl">0</span></button>
   <button role="tab" aria-selected="false" data-tab="acq">Acquisitions <span class="cnt" id="cAcq">0</span></button>
@@ -433,6 +455,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <button role="tab" aria-selected="false" data-tab="wait" title="รายการที่ Status CUF = Waiting (ยังกรอก Cloud Cover / Incidence Angle / Area / Data Strip ไม่ครบ)">Waiting <span class="cnt" id="cWait">0</span></button>
   <button role="tab" aria-selected="false" data-tab="rmk" title="รายการที่กรอก Remark ไว้">Remark <span class="cnt" id="cRmk">0</span></button>
 </nav>
+<div class="tabtitle" id="tabTitle"><h2></h2><span class="d"></span><span class="n"></span></div>
 
 <div class="bar">
   <input type="search" id="q" placeholder="ค้นหา request name / ID / EMP">
@@ -1102,6 +1125,20 @@ function filterRows(){
     if(q&&!cfg.arr(r).join(" ").toLowerCase().includes(q))return false;
     return true;});
 }
+const TAB_INFO={
+  dwl:["Downlink","รายการ datastrip ที่ดาวน์โหลดแล้ว จัดกลุ่มตาม EMP และรอบ Downlink","#1A63D6"],
+  acq:["Acquisitions","รายการ datastrip ที่ถ่ายภาพ (ACQ ORBIT 999) จัดกลุ่มตาม EMP","#0E9AA7"],
+  prod:["Production","Status CUF = Production — ติ๊ก Submit to IGS แล้วเท่านั้น","#12A874"],
+  nodl:["No Downlink","รายการ Acquisition ที่ยังไม่ถูกดาวน์โหลด","#C23B34"],
+  wait:["Waiting","รายการที่ยังกรอก Cloud Cover / Incidence Angle / Area / Data Strip ไม่ครบ","#F58220"],
+  rmk:["Remark","รายการที่กรอก Remark ไว้","#8A6FDF"]};
+function updateTabTitle(){
+  const el=document.getElementById("tabTitle"),i=TAB_INFO[TAB];if(!el||!i)return;
+  el.style.setProperty("--tc",i[2]);
+  el.querySelector("h2").textContent=i[0];el.querySelector(".d").textContent=i[1];
+  const c=document.querySelector('nav.tabs button[data-tab="'+TAB+'"] .cnt');
+  el.querySelector(".n").textContent=c?c.textContent+" รายการ":"";
+}
 function render(){
   MPC={};
   const cfg=VIEWS[TAB];
@@ -1109,6 +1146,7 @@ function render(){
   $("#cProd").textContent=prodRows().length;
   $("#cNodl").textContent=nodlRows().length;
   $("#cWait").textContent=waitRows().length;
+  updateTabTitle();
   $("#thead").innerHTML="<tr>"+cfg.cols.map((c,i)=>{
     const sk=SORTKEYS[colName(c)],ss=SORT[TAB],on=!!(sk&&ss&&ss.key===sk);
     const cls=[cfg.grp.includes(i)?"grp":"",sk?"sortable":""].filter(Boolean).join(" ");
@@ -1668,7 +1706,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="วาง_WEB_APP_URL_ใหม่_ตรงนี้", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxtQs23B0c0grl525qA_Z0jdKuO06IpI1mGhYCSisarmdK-b9dAWGsLxwsPbmCEJBZK/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
@@ -1873,6 +1911,9 @@ if(kept){
 refresh();
 BOOTED=true;
 syncStart();
+/* หัวข้อแท็บอัปเดตตามตัวเลขในแท็บ (เช่น ติ๊ก Submit to IGS แล้วจำนวน Production เปลี่ยน) */
+try{new MutationObserver(updateTabTitle).observe(document.querySelector("nav.tabs"),{childList:true,characterData:true,subtree:true});}catch(e){}
+updateTabTitle();
 /* ============ Dashboard (Request Name / Cloud Cover / Area) ============ */
 /* Dashboard follows the search box (#q): same match rule as the table (searches every column of the tab) */
 function dashQuery(){const el=document.querySelector("#q");return el?el.value.trim().toLowerCase():"";}
