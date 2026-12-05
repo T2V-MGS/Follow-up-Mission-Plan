@@ -1270,7 +1270,7 @@ function render(){
 /* ============ Planning Orders (SpreadsheetML .xml) -> Cloud Cover / Incidence Angle / Area / Data Strip ============
    นำเข้าด้วยปุ่ม "เพิ่มไฟล์ INVP (XML) / Planning Orders (Excel)" เดียวกับไฟล์ INVP (Planning Orders เป็น .xlsx) (เลือกพร้อมกันหรือแยกครั้งก็ได้)
    นำเข้า INVP อย่างเดียว -> Cloud Cover / Incidence Angle / Area / Data Strip ว่าง และ Status CUF = Waiting
-   จับคู่แถว Planning Orders กับ Downlink (INVP) ด้วย 4 ช่องเท่านั้น:
+   จับคู่เฉพาะแถว Downlink ที่ Status CUF = Waiting เท่านั้น (Request Name ซ้ำข้ามรอบ) ด้วย 4 ช่องเท่านั้น:
      Mission Plan = Mission Plan ID · Orbit Download = Orbit Number
      ON_BOARD_ID = Onboard ID · Downlink REQUEST_NAME = REQUEST_NAME
    ไม่ใช้ DWL_BEGIN / DWL_END เป็นเงื่อนไขจับคู่
@@ -1412,11 +1412,14 @@ function applyOrders(force){
   let changed=false;
   list.forEach(o=>{
     const key=ordKey(o),it={o,status:""},n=ordNorm(o);rep.items.push(it);
-    const cand=byId[n.id];
-    if(!cand){
+    /* จับคู่เฉพาะแถวที่ Status CUF = Waiting เท่านั้น (Request Name ซ้ำข้ามรอบ จึงไม่จับคู่กับแถวที่ OK / Production / Failed แล้ว)
+       ยกเว้นแถว Planning Orders ที่เคยกรอกแล้ว (dn[key]) ให้ตรวจกับทุกแถวเหมือนเดิม เพื่อให้สรุป "กรอกแล้ว" ไม่ลดลงหลังแถวกลายเป็น OK */
+    const all=byId[n.id],cand=all&&(dn[key]?all:all.filter(c=>cufOf({k:c.k})==="Waiting"));
+    if(!all||!cand.length){
       it.status="pending";
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
-      it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง Downlink";rep.pending++;return;}
+      it.note=!all?(pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง Downlink")
+        :"ON_BOARD_ID นี้ไม่มีแถวที่ Status CUF = Waiting (ตรงกับแถวที่ OK / Production / Failed แล้ว)";rep.pending++;return;}
     const hit=cand.find(c=>ORD_FIELDS.every(([f])=>c[f]===n[f]));
     if(!hit){
       /* ชี้ว่าช่องไหนต่างกัน เทียบกับแถวที่ใกล้เคียงที่สุด */
