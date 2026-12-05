@@ -2753,7 +2753,7 @@ let MPC={};   // per-render cache of automatic plan status
 function loadMeta(){
   try{const m=JSON.parse(localStorage.getItem(META_KEY)||"null");
     if(m&&typeof m==="object")META=Object.assign({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}},m);
-    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed"&&META.cuf[k]!=="Production")delete META.cuf[k];});}
+    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed")delete META.cuf[k];});   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
   catch(err){console.error("อ่านสถานะที่บันทึกไว้ไม่สำเร็จ",err);}
 }
 function saveMeta(){
@@ -2770,7 +2770,7 @@ const hasDs=r=>META.dstrip[r.id]!==undefined&&String(META.dstrip[r.id]).trim()!=
 /* OK only when Cloud Cover + Incidence Angle + Area + Data Strip are all filled (e.g. imported from Planning Orders) */
 const cufFilled=r=>META.cloud[r.id]!==undefined&&META.inc[r.id]!==undefined&&META.area[r.id]!==undefined&&hasDs(r);
 const cufAuto=r=>hasIgs(r)?"Production":cufFilled(r)?"OK":"Waiting";
-const cufOf=r=>(META.cuf[r.id]==="Failed"||META.cuf[r.id]==="Production")?META.cuf[r.id]:cufAuto(r);
+const cufOf=r=>META.cuf[r.id]==="Failed"?"Failed":cufAuto(r);   /* Production = ติ๊ก Submit to IGS เท่านั้น */
 const metaVal=(kind,r)=>META[kind][r.id]??"";
 /* Status MP: Executing (default when a plan is imported) -> Completed when every
    datastrip of the plan has Status CUF = OK or Production; Expired is chosen manually. */
@@ -2791,8 +2791,7 @@ function mpAuto(pkey){
 const mpStatus=pkey=>META.mp[pkey]==="Expired"?"Expired":mpAuto(pkey);
 const cufSel=r=>{const v=cufOf(r),auto=cufAuto(r);
   return `<select class="st ${v.toLowerCase()}" data-cuf="${esc(r.id)}" aria-label="Status CUF">`+
-    `<option value="auto"${(v!=="Failed"&&!(v==="Production"&&auto!=="Production"))?" selected":""}>${auto}</option>`+
-    (auto!=="Production"?`<option value="Production"${v==="Production"?" selected":""}>Production</option>`:"")+
+    `<option value="auto"${v!=="Failed"?" selected":""}>${auto}</option>`+
     `<option value="Failed"${v==="Failed"?" selected":""}>Failed</option></select>`;};
 /* update Status CUF / Status MP dropdowns in place (keeps focus in the number box being typed) */
 function refreshStatusCells(){
@@ -3428,7 +3427,7 @@ $("#plans").addEventListener("click",e=>{
 $("#tbody").addEventListener("change",e=>{
   const t=e.target;
   if(t.matches("select[data-cuf]")){
-    setMeta("cuf",t.dataset.cuf,(t.value==="Failed"||t.value==="Production")?t.value:null);
+    setMeta("cuf",t.dataset.cuf,t.value==="Failed"?"Failed":null);
     render();
   }else if(t.matches("input[data-igs]")){          /* Submit to IGS: checked -> Status CUF = Production automatically */
     const id=t.dataset.id;
@@ -3685,7 +3684,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="วาง_WEB_APP_URL_ใหม่_ตรงนี้", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbx-mmMTylyDmWS9av75KwRHe9tBXPtNyvCzgHKyBW6cw1HLXgq1nQRXPt0rDkcPY-U_/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
@@ -3890,12 +3889,6 @@ if(kept){
 refresh();
 BOOTED=true;
 syncStart();
-/* one-time migration: เดิม Data Strip ที่กรอกแล้ว = Production -> ติ๊ก Submit to IGS ให้รายการเก่าเหล่านั้น (ทำครั้งเดียว) */
-(function(){const K="theos2_igs_mig_v1";
-  try{if(localStorage.getItem(K))return;localStorage.setItem(K,"1");}catch(e){return;}
-  let n=0;Object.keys(META.dstrip||{}).forEach(id=>{if(String(META.dstrip[id]??"").trim()!==""&&!META.igs[id]){META.igs[id]=1;n++;}});
-  if(n){saveMeta();refresh();}})();
-
 /* ============ Dashboard (Request Name / Cloud Cover / Area) ============ */
 /* Dashboard follows the search box (#q): same match rule as the table (searches every column of the tab) */
 function dashQuery(){const el=document.querySelector("#q");return el?el.value.trim().toLowerCase():"";}
