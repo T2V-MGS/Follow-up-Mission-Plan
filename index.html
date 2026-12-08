@@ -1283,6 +1283,8 @@ function render(){
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
 const ORD_KEY="theos2_orders_v2", ORD_DONE_KEY="theos2_orders_done_v2";
 let LAST_ORD=null;
+/* คีย์ของแถว Planning Orders ที่ถูกนำเข้าซ้ำ/แก้ไขจากเครื่องอื่น → จับคู่กับแถวเดิมได้แม้ Status CUF เป็น OK แล้ว (เพื่อ "อัปเดตทับ") */
+var ORD_REIMPORT=new Set();
 const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
 /* เปรียบเทียบ Mission Plan ด้วยรหัสหลัก 4 ส่วนแรก:
    Planning Orders มี production timestamp ต่อท้าย ส่วน INVP แสดง session suffix (_D1/_N1)
@@ -1397,10 +1399,11 @@ function parseOrders(src,fileName){
 function importOrders(xml,fileName){
   const rows=parseOrders(xml,fileName),list=ordLoad(),ix={};
   list.forEach((o,i)=>ix[ordKey(o)]=i);
-  rows.forEach(o=>{const k=ordKey(o);if(k in ix)list[ix[k]]=o;else{ix[k]=list.length;list.push(o);}});
+  rows.forEach(o=>{const k=ordKey(o);if(k in ix){list[ix[k]]=o;ORD_REIMPORT.add(k);}else{ix[k]=list.length;list.push(o);}});
   try{localStorage.setItem(ORD_KEY,JSON.stringify(list));}catch(e){console.error(e);}
   const dn=ordDone();rows.forEach(o=>{delete dn[ordKey(o)];});
   try{localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){}
+  try{if(typeof schedBackup==="function")schedBackup();}catch(e){}
   return fileName+" ("+rows.length+" แถว)";
 }
 function applyOrders(force){
@@ -1417,7 +1420,7 @@ function applyOrders(force){
     const key=ordKey(o),it={o,status:""},n=ordNorm(o);rep.items.push(it);
     /* จับคู่เฉพาะแถวที่ Status CUF = Waiting เท่านั้น (Request Name ซ้ำข้ามรอบ จึงไม่จับคู่กับแถวที่ OK / Production / Failed แล้ว)
        ยกเว้นแถว Planning Orders ที่เคยกรอกแล้ว (dn[key]) ให้ตรวจกับทุกแถวเหมือนเดิม เพื่อให้สรุป "กรอกแล้ว" ไม่ลดลงหลังแถวกลายเป็น OK */
-    const all=byId[n.id],cand=all&&(dn[key]?all:all.filter(c=>cufOf({k:c.k})==="Waiting"));
+    const all=byId[n.id],cand=all&&((dn[key]||ORD_REIMPORT.has(key))?all:all.filter(c=>cufOf({k:c.k})==="Waiting"));
     if(!all||!cand.length){
       it.status="pending";
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
@@ -1438,7 +1441,7 @@ function applyOrders(force){
     [["cloud","cloud"],["inc","inc"],["dstrip","strip"]].forEach(([m,f])=>{
       const nv=o[f];if(nv===""||nv===undefined)return;
       const old=META[m][k],blank=old===undefined||(m==="dstrip"&&String(old).trim()==="");
-      if(blank||force){if(old!==nv){META[m][k]=nv;changed=true;}}
+      if(blank||force||fresh){if(old!==nv){META[m][k]=nv;changed=true;}}   /* fresh = นำเข้าใหม่/นำเข้าซ้ำ → ใช้ค่าจากไฟล์ทับค่าเดิม */
       else if(m==="dstrip"?String(old).trim()!==nv:parseFloat(old)!==parseFloat(nv))diff.push([m,f]);});
     if(fresh)rep.newFilled++;
     dn[key]=1;
@@ -1446,6 +1449,7 @@ function applyOrders(force){
     it.status="ok";rep.filled++;
   });
   if(changed)saveMeta();
+  ORD_REIMPORT.clear();
   try{localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){}
   renderOrdBox(rep);
   return rep;
@@ -1560,7 +1564,7 @@ $("#plans").addEventListener("click",e=>{
   if(del){
     const id=del.dataset.del;
     const pl=PLANS.find(p=>p.key===id);
-    if(confirm("ลบแผน "+(pl?pl.planId:id)+" และข้อมูลที่นำเข้าไว้ออกจากเครื่องนี้ใช่หรือไม่?")) removePlan(id);
+    if(confirm("ลบแผน "+(pl?pl.planId:id)+" และข้อมูลที่นำเข้าไว้ออกจากเครื่องนี้ใช่หรือไม่?\n(การลบนี้จะซิงก์ไปลบในทุกเครื่องที่ใช้ Google Sheet เดียวกัน)")){const pd=jget(PDEL_KEY,[]);if(!pd.includes(id))pd.push(id);jset(PDEL_KEY,pd);removePlan(id);schedBackup(true);}
   }else if(view){
     viewRaw(view.dataset.view);
   }
@@ -1859,7 +1863,7 @@ const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxmhSHLyV-wxQNVWChJE5a
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
-  return {url:(c.url||GS_DEFAULT).trim(),auto:c.auto!==false,last:c.last||"",token:(c.token||GS_TOKEN_DEFAULT),by:c.by||"",plansTs:c.plansTs||0,inited:!!c.inited};}
+  return {url:(c.url||GS_DEFAULT).trim(),auto:c.auto!==false,last:c.last||"",token:(c.token||GS_TOKEN_DEFAULT),by:c.by||"",plansTs:c.plansTs||0,ordersTs:c.ordersTs||0,inited:!!c.inited};}
 function gsSaveCfg(p){try{localStorage.setItem(GS_KEY,JSON.stringify(Object.assign(gsCfg(),p)));}catch(e){console.error(e);}}
 function gsStat(msg,cls){const s=$("#gsStat");s.textContent=msg;s.className="stat"+(cls?" "+cls:"");}
 const metaDefaults=()=>({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}});
@@ -1919,11 +1923,78 @@ function renderLater(){
   renderSafe();refresh();
 }
 document.addEventListener("focusout",()=>{if(rendQ){rendQ=false;setTimeout(renderLater,250);}});
-async function pullPlans(c){
-  const r=await fetch(c.url+qs("&action=plans")),j=await r.json();
+/* ===== INVP + Planning Orders: รวมทีละไฟล์/ทีละแถว (ไม่เขียนทับทั้งชุด) — ทุกเครื่องเห็นข้อมูลชุดเดียวกัน ===== */
+const PSYNC_KEY="theos2_plan_sync_v2", PDEL_KEY="theos2_plan_del_v2", OSYNC_KEY="theos2_ord_sync_v2";
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const h32=x=>{x=String(x);let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return (h>>>0).toString(36)+":"+x.length;};
+/* ดึงไฟล์ INVP ที่เปลี่ยนจากส่วนกลาง: เพิ่ม/แทนที่ทีละไฟล์ + ลบตามที่เพื่อนลบ (ไม่แตะไฟล์อื่นในเครื่อง) */
+async function pullPlans(c,srvTs){
+  const t0=+gsCfg().plansTs||0;
+  if(!srvTs||+srvTs===t0)return;
+  const r=await fetch(c.url+qs("&action=plans2&since="+t0)),j=await r.json();
   if(!j||!j.ok)throw new Error((j&&j.error)||"อ่านไฟล์แผนไม่ได้");
-  gsSaveCfg({plansTs:j.ts});
-  if((j.plans||[]).length){localStorage.setItem(STORE_KEY,JSON.stringify(j.plans));location.reload();}
+  const ps=jget(PSYNC_KEY,{}),pend=new Set(jget(PDEL_KEY,[]));let changed=false;
+  (j.plans||[]).forEach(p=>{
+    if(!p.key||pend.has(p.key))return;                       /* เพิ่งลบในเครื่องนี้และยังไม่ได้ส่ง */
+    const loc=RAW[p.key],hs=h32(p.xml);
+    if(loc&&h32(loc.xml)===hs){ps[p.key]=hs;return;}          /* เหมือนกันอยู่แล้ว */
+    if(loc&&h32(loc.xml)!==ps[p.key])return;                  /* แก้/นำเข้าใหม่ในเครื่องนี้ที่ยังไม่ได้ส่ง → ของเครื่องนี้ใหม่กว่า */
+    try{addPlan(p.xml,p.name);ps[p.key]=hs;changed=true;}catch(e){console.error("เพิ่มแผนจากส่วนกลางไม่ได้",p.key,e);}
+  });
+  (j.deleted||[]).forEach(d=>{
+    const loc=RAW[d.key];
+    if(loc&&h32(loc.xml)===ps[d.key]){removePlan(d.key);changed=true;}   /* ลบเฉพาะแผนที่ตรงกับที่เคยซิงก์ (ถ้าเพิ่งนำเข้าใหม่ในเครื่อง จะไม่ลบ) */
+    if(!RAW[d.key])delete ps[d.key];
+  });
+  jset(PSYNC_KEY,ps);gsSaveCfg({plansTs:+j.ts||t0});
+  if(changed){saveStore();tblDirty=true;refresh();toast("อัปเดตไฟล์ INVP จากส่วนกลางแล้ว");}
+}
+async function pushPlans(c){
+  const ps=jget(PSYNC_KEY,{}),del=jget(PDEL_KEY,[]).filter(k=>!RAW[k]);   /* แผนที่นำเข้าใหม่หลังลบ = ไม่ลบ */
+  for(const p of PLANS){
+    const rw=RAW[p.key];if(!rw)continue;
+    const hs=h32(rw.xml);if(ps[p.key]===hs)continue;
+    await gsPost(c,{op:"planput",plans:[{key:p.key,name:rw.name,xml:rw.xml}]});
+    ps[p.key]=hs;jset(PSYNC_KEY,ps);
+  }
+  if(del.length){await gsPost(c,{op:"plandel",keys:del});del.forEach(k=>delete ps[k]);jset(PSYNC_KEY,ps);}
+  jset(PDEL_KEY,[]);
+}
+/* Planning Orders: 1 แถว = 1 รายการ + ธงว่ากรอกค่าลงตารางแล้ว (d) เพื่อไม่ให้เครื่องอื่นเอา Area จาก XML ไปทับค่าที่แก้มือ */
+const ordRec=(o,dn)=>JSON.stringify({o:o,d:dn[ordKey(o)]?1:0});
+async function pullOrders(c,srvTs){
+  const t0=+gsCfg().ordersTs||0;
+  if(!srvTs||+srvTs===t0)return;
+  const r=await fetch(c.url+qs("&action=orders&since="+t0)),j=await r.json();
+  if(!j||!j.ok)throw new Error((j&&j.error)||"อ่าน Planning Orders ไม่ได้");
+  const list=ordLoad(),ix={},os=jget(OSYNC_KEY,{}),dn=ordDone();let changed=false;
+  list.forEach((o,i)=>ix[ordKey(o)]=i);
+  (j.items||[]).forEach(it=>{
+    let rec;try{rec=JSON.parse(it.v);}catch(e){return;}
+    if(!rec||!rec.o)return;
+    const key=it.key,hs=h32(it.v),i=ix[key];
+    if(i!==undefined){
+      const cur=h32(ordRec(list[i],dn));
+      if(cur===hs){os[key]=hs;return;}
+      if(os[key]&&cur!==os[key]){if(rec.d&&!dn[key]){dn[key]=1;changed=true;}return;}   /* มีการเปลี่ยนในเครื่องที่ยังไม่ได้ส่ง */
+      list[i]=rec.o;ORD_REIMPORT.add(key);
+      if(!rec.d)delete dn[key];                /* เพื่อนนำเข้าซ้ำและยังไม่ได้กรอก → ให้เครื่องนี้กรอกใหม่ด้วยค่าล่าสุด */
+    }else{ix[key]=list.length;list.push(rec.o);}
+    if(rec.d)dn[key]=1;
+    os[key]=hs;changed=true;
+  });
+  jset(ORD_KEY,list);jset(ORD_DONE_KEY,dn);jset(OSYNC_KEY,os);gsSaveCfg({ordersTs:+j.ts||t0});
+  if(changed){tblDirty=true;renderLater();}
+}
+async function pushOrders(c){
+  const list=ordLoad(),dn=ordDone(),os=jget(OSYNC_KEY,{}),put=[];
+  list.forEach(o=>{const v=ordRec(o,dn),hs=h32(v),key=ordKey(o);if(os[key]!==hs)put.push({key:key,v:v,hs:hs});});
+  for(let s=0;s<put.length;s+=300){
+    const part=put.slice(s,s+300);
+    await gsPost(c,{op:"ordput",items:part.map(x=>({key:x.key,v:x.v}))});
+    part.forEach(x=>{os[x.key]=x.hs;});jset(OSYNC_KEY,os);
+  }
 }
 async function syncPull(c){
   const r=await fetch(c.url+qs("&action=load&since="+since)),j=await r.json();
@@ -1944,8 +2015,8 @@ async function syncPull(c){
   });
   SH=cp(META);since=Math.max(since,+j.ts||0);
   if(changed){try{localStorage.setItem(META_KEY,JSON.stringify(META));}catch(e){}tblDirty=true;renderLater();}
-  if(j.plansTs){if(+j.plansTs!==+gsCfg().plansTs&&!planDirty)await pullPlans(c);}
-  else if(PLANS.length)planDirty=true;           /* ส่วนกลางยังไม่มีไฟล์แผน → ส่งของเครื่องนี้ขึ้นไป */
+  await pullPlans(c,j.plansTs);
+  await pullOrders(c,j.ordersTs);
 }
 async function syncPush(c){
   const items=Object.values(outLoad());
@@ -1957,11 +2028,8 @@ async function syncPush(c){
     part.forEach(it=>{const key=kk(it.k,it.i);if(cur[key]&&cur[key].v===it.v)delete cur[key];});
     outSave(cur);
   }
-  if(planDirty){
-    const plans=PLANS.map(p=>RAW[p.key]).filter(Boolean).map(r=>({name:r.name,xml:r.xml}));
-    const j=await gsPost(c,{op:"plans",plans});
-    planDirty=false;gsSaveCfg({plansTs:j.ts});
-  }
+  await pushPlans(c);
+  await pushOrders(c);
 }
 /* ===== ส่งตาราง Downlink / Acquisitions / Production / No Downlink / Waiting / Remark ขึ้นแท็บใน Google Sheet ===== */
 var ALLMODE=false, tblDirty=true;
