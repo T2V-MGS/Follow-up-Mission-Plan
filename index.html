@@ -1292,7 +1292,10 @@ const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/On
    Planning Orders มี production timestamp ต่อท้าย ส่วน INVP แสดง session suffix (_D1/_N1)
    จึงตัดส่วนต่อท้ายทั้งสองแบบออกก่อนเทียบ */
 const normOrderPlan=v=>String(v||"").trim().toUpperCase().split("_").slice(0,4).join("_");
-const normOrderReq=v=>stripNSDC(String(v||"").trim()).toUpperCase().replace(/\s+/g," ");
+const normOrderReq=v=>stripNSDC(String(v||"").trim().split("//")[0].trim())
+  .replace(/[_\s-]+NSDC(?:[_-][A-Za-z0-9]+)?$/i,"")      /* Planning Orders (.xlsx) ใส่ _NSDC_<id> ไว้ท้ายชื่อ */
+  .replace(/^NSDC[_-][A-Za-z0-9]+[_-]/i,"")
+  .toUpperCase().replace(/[\s_-]+/g,"_");
 const ordNorm=o=>({plan:normOrderPlan(o.plan),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:normOrderReq(o.req)});
 const ORD_FIELDS=[["plan","Mission Plan / Mission Plan ID"],["orbit","Orbit Download / Orbit Number"],["id","ON_BOARD_ID / Onboard ID"],["req","Downlink REQUEST_NAME / REQUEST_NAME"]];
 const ordKey=o=>{const n=ordNorm(o);return [n.plan,n.orbit,n.id,n.req].join("|");};
@@ -1861,7 +1864,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbz7NTCRoYaIQSpnzoHqr8NSZRh1fpSDCCIfDC1Ohx24O60W6PBDyEtdRi0RKJ6DVFoX/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbyg9WWxNUKuy1T6LoqYKPppVVSkD0TPtEs4kIm4lk-TFSp4mKqKbAmYEzsYNrp8pQQ/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
@@ -2079,7 +2082,7 @@ async function syncNow(manual){
   }
 }
 /* ===== ตรวจความตรงกัน: เทียบเครื่องนี้กับส่วนกลาง (และให้รหัสสั้น ๆ ไว้เทียบระหว่างสองเครื่อง) ===== */
-const APP_VER="2026-12-08-sync3";
+const APP_VER="2026-12-09-fix1";
 async function gsCheck(){
   const out=$("#gsChk"),c=gsCfg();out.style.display="block";
   if(!urlOk(c.url)){out.textContent="URL ของ Web App ไม่ถูกต้อง";return;}
@@ -2114,7 +2117,7 @@ async function gsCheck(){
     d=diff(lm,sm);sumLine(d.ok,"ค่าที่กรอก (Status/Cloud/Inc/Area/Remark/Strip…)",Object.keys(lm).length,Object.keys(sm).length,d.text);
     const pend=Object.keys(outLoad()).length,pdel=jget(PDEL_KEY,[]).length;
     const ver=ld.ver?("Apps Script "+ld.ver+(ld.ver===APP_VER?" ✓":" (ไม่ตรงกับหน้าเว็บ "+APP_VER+" → Deploy New version)")):"⚠ Apps Script ยังเป็นฉบับเก่า (ไม่มีเลขเวอร์ชัน) → วาง Code.gs ใหม่แล้ว Deploy New version";
-    L.unshift("หน้าเว็บ "+APP_VER+" · "+ver);
+    L.unshift("หน้าเว็บ "+APP_VER+" · "+ver+"\nURL ปลายทาง …"+c.url.slice(-14)+" · รหัสผ่าน(hash) "+h32(c.token).split(":")[0]+" · ผู้ใช้ "+(c.by||"-"));
     L.push("ค้างส่ง: ค่าที่กรอก "+pend+" · ลบแผน "+pdel);
     L.push("รหัสเทียบสองเครื่อง (ต้องเหมือนกัน): INVP "+code(lp)+" · Orders "+code(lo)+" · ค่าที่กรอก "+code(lm));
     L.push("ตรวจเมื่อ "+dtTH(new Date())+" — ถ้ามี ✗ ให้กด \"ซิงก์ตอนนี้\" แล้วตรวจอีกครั้ง; ถ้ายังต่าง ส่งข้อความนี้มาให้ตรวจ");
@@ -2174,6 +2177,20 @@ if(kept){
 refresh();
 BOOTED=true;
 syncStart();
+/* ===== ตรวจว่ามี index.html เวอร์ชันใหม่บน GitHub Pages หรือไม่ (กันแคชเก่า ทำให้สองเครื่องเห็นไม่เหมือนกัน) ===== */
+async function checkNewVersion(){
+  try{
+    if(!/^https?:$/.test(location.protocol))return;
+    const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"});
+    const m=(await r.text()).match(/const APP_VER="([^"]+)"/);
+    if(m&&m[1]!==APP_VER&&new URLSearchParams(location.search).get("v")!==m[1]){
+      toast("มีเวอร์ชันใหม่ "+m[1]+" — กำลังโหลดใหม่…");
+      setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(m[1])),1500);
+    }
+  }catch(e){console.error(e);}
+}
+checkNewVersion();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkNewVersion();});
 /* หัวข้อแท็บอัปเดตตามตัวเลขในแท็บ (เช่น ติ๊ก Submit to IGS แล้วจำนวน Production เปลี่ยน) */
 try{new MutationObserver(updateTabTitle).observe(document.querySelector("nav.tabs"),{childList:true,characterData:true,subtree:true});}catch(e){}
 updateTabTitle();
