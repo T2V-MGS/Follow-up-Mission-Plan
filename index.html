@@ -1458,16 +1458,36 @@ function planTable(rep){
   return '<div style="overflow:auto;max-height:220px;margin:0 0 10px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">Mission Plan (Planning Orders)</th><th align="left">ไฟล์ INVP</th><th align="right">แถว</th><th align="right">กรอกแล้ว</th><th align="right">รอ INVP</th><th align="right">ไม่ตรง</th><th align="right">ชนกัน</th><th align="right">ข้าม</th></tr></thead><tbody>'+
     Object.keys(g).sort().map(p=>{const x=g[p];return '<tr><td>'+esc(p)+'</td><td>'+(have(p)?'นำเข้าแล้ว':'<b>ยังไม่ได้นำเข้า</b>')+'</td><td align="right">'+x.n+'</td><td align="right">'+x.ok+'</td><td align="right">'+x.pending+'</td><td align="right">'+x.mismatch+'</td><td align="right">'+x.conflict+'</td><td align="right">'+x.skipped+'</td></tr>';}).join("")+'</tbody></table></div>';
 }
+/* ลบการนำเข้า Planning Orders: ทั้งหมด หรือเฉพาะไฟล์ (src) · ล้างค่าที่เคยกรอกให้แถว Downlink ที่จับคู่ไว้ → กลับเป็น Waiting */
+function removeOrders(src){
+  const list=ordLoad(),gone=list.filter(o=>!src||o.src===src),keep=list.filter(o=>src&&o.src!==src);
+  if(!gone.length)return;
+  const dn=ordDone(),stay=new Set(keep.map(ordKey)),still=new Set(),want=new Set();
+  keep.forEach(o=>{const n=ordNorm(o);still.add(n.id+"@"+n.req);});
+  const dk={};
+  PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
+    const n=ordNorm({plan:pl.planId,orbit:ps.orbit,id:r.id,req:r.req});dk[[n.plan,n.orbit,n.id,n.req].join("|")]=dsKey(r.id,r.req);}))));
+  let cleared=0;
+  gone.forEach(o=>{const key=ordKey(o);if(stay.has(key))return;
+    const k=dk[key];delete dn[key];
+    if(k&&dn[key]===undefined&&!keep.some(q=>{const n=ordNorm(q);return dsKey(n.id,n.req)===k;})){
+      ["cloud","inc","area","dstrip"].forEach(m=>{if(META[m][k]!==undefined){delete META[m][k];cleared++;}});}});
+  try{localStorage.setItem(ORD_KEY,JSON.stringify(keep));localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){console.error(e);}
+  saveMeta();refresh();
+  toast("ลบการนำเข้า Planning Orders "+(src?src+" ":"ทั้งหมด ")+gone.length+" แถว · ล้างค่าที่กรอกไว้ "+cleared+" ช่อง");
+}
 function renderOrdBox(rep){
   const box=document.getElementById("ordbox"),el=document.getElementById("ordList");if(!box||!el)return;
   document.getElementById("cOrd").textContent=rep.filled+"/"+rep.total;
   const bad=rep.items.filter(i=>i.status!=="ok"),lab={skipped:"ข้าม (ไม่ใช่ Waiting)",pending:"รอ INVP",mismatch:"ไม่ตรง",conflict:"ค่าชนกัน"};
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
-    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
+    (()=>{const src=[...new Set(ordLoad().map(o=>o.src||""))];return '<div style="margin:2px 0 8px">ไฟล์ที่นำเข้า: '+src.map(f=>'<span style="margin-right:8px">'+esc(f||"(ไม่ระบุ)")+' <button type="button" class="ordDel" data-src="'+esc(f)+'">ลบ</button></span>').join("")+(src.length>1?' <button type="button" class="ordDel" data-src="">ลบทั้งหมด</button>':'')+'</div>';})()+'<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
     planTable(rep)+
     (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Number</th><th align="left">REQUEST_NAME / รายละเอียดที่ไม่ตรง</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
       bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(i.o.req||"-")+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
+  el.querySelectorAll(".ordDel").forEach(b=>b.onclick=()=>{const f=b.dataset.src;
+    if(confirm(f?"ลบการนำเข้า Planning Orders ไฟล์ "+f+" ?\nค่า Cloud Cover / Incidence Angle / Area / Data Strip ที่กรอกจากไฟล์นี้จะถูกล้าง":"ลบการนำเข้า Planning Orders ทั้งหมด?\nค่า Cloud Cover / Incidence Angle / Area / Data Strip ที่กรอกจากไฟล์เหล่านี้จะถูกล้าง"))removeOrders(f||null);});
   const fb=document.getElementById("ordforce")||document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
 }
 function refresh(){rebuild();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
@@ -1854,7 +1874,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxmhSHLyV-wxQNVWChJE5abtr18JL8w3e0ogDWhiWPPVW-8GwQRAcd155REI-ANA0z6/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxIqtB9amwOt0Fo2o91j9fj8QDE5BzlrN0MCXV1GNgyDl4veDmlX2HNcSo-KDtcahA/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
