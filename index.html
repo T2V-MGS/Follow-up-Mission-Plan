@@ -64,15 +64,26 @@ h1{font-family:var(--display);font-size:24px;font-weight:600;margin:0;letter-spa
 .meter .v{font-family:var(--display);font-size:20px;font-weight:600;margin-top:3px;color:var(--ink)}
 .meter .v small{font-family:var(--sans);font-size:12px;color:var(--ink-2);font-weight:400}
 
-nav.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
-nav.tabs button{background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-3);
-  font-family:var(--display);font-size:14.5px;font-weight:500;padding:10px 16px;cursor:pointer;border-radius:8px 8px 0 0;
-  display:flex;align-items:center;gap:8px}
-nav.tabs button:hover{color:var(--ink);background:var(--panel)}
-nav.tabs button[aria-selected=true]{color:var(--ok);border-bottom-color:var(--green);background:var(--panel)}
-nav.tabs .cnt{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
-  border-radius:999px;padding:1px 8px;background:var(--panel-2)}
-nav.tabs button[aria-selected=true] .cnt{color:var(--ok);border-color:var(--green-bd);background:var(--green-bg)}
+nav.tabs{display:flex;gap:8px;margin-bottom:0;flex-wrap:wrap;padding:6px 0 0}
+nav.tabs button{--tc:var(--green);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tc);color:var(--ink);
+  font-family:var(--display);font-size:16px;font-weight:600;padding:10px 18px 9px;cursor:pointer;border-radius:12px 12px 0 0;
+  display:flex;align-items:center;gap:10px;opacity:.78;transition:opacity .12s,background .12s,box-shadow .12s}
+nav.tabs button[data-tab=dwl]{--tc:#1A63D6}
+nav.tabs button[data-tab=acq]{--tc:#0E9AA7}
+nav.tabs button[data-tab=prod]{--tc:#12A874}
+nav.tabs button[data-tab=nodl]{--tc:#C23B34}
+nav.tabs button[data-tab=wait]{--tc:#F58220}
+nav.tabs button[data-tab=rmk]{--tc:#8A6FDF}
+nav.tabs button:hover{opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.10)}
+nav.tabs button[aria-selected=true]{opacity:1;background:var(--tc);color:#fff;border-color:var(--tc);box-shadow:0 -2px 10px rgba(0,0,0,.12);position:relative;top:1px}
+nav.tabs .cnt{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--tc);border:1px solid var(--tc);
+  border-radius:999px;padding:1px 9px;background:var(--panel)}
+nav.tabs button[aria-selected=true] .cnt{color:var(--tc);border-color:#fff;background:#fff}
+.tabtitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 16px;background:var(--panel);
+  border:1px solid var(--line);border-left:6px solid var(--tc,var(--green));border-radius:0 10px 10px 10px}
+.tabtitle h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;color:var(--tc,var(--ink))}
+.tabtitle .d{color:var(--ink-2);font-size:13px}
+.tabtitle .n{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
 
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 input[type=search],select{background:var(--panel);color:var(--ink);border:1px solid var(--line);
@@ -223,6 +234,14 @@ input.igs-cb{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--n
 .dash-head h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0;color:var(--ink)}
 .dash-head .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--night))}
 .dash-head .hint{margin-left:auto}
+details.dashbox{margin:18px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+details.dashbox>summary.dash-head{margin:0;cursor:pointer;list-style:none;user-select:none}
+details.dashbox>summary.dash-head::-webkit-details-marker{display:none}
+details.dashbox[open]>summary.dash-head{margin-bottom:10px}
+details.dashbox .dash{margin:0}
+.dtoggle{margin-left:8px;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.dtoggle::before{content:"▸ เปิดดู"}
+details.dashbox[open] .dtoggle::before{content:"▾ ซ่อน"}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
 .kpi{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 18px;box-shadow:var(--shadow)}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--green))}
@@ -392,8 +411,9 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <div class="meter"><div class="k">EMP ที่ถูกแทนที่</div><div class="v" id="mRep">—</div></div>
 </div>
 
+<details class="dashbox" id="dashbox">
+<summary class="dash-head" title="คลิกเพื่อเปิด/ซ่อน Dashboard"><span class="dot"></span><h2>Dashboard · Request Name · Cloud Cover · Area</h2><span class="hint" id="dashHint"></span><span class="dtoggle" aria-hidden="true"></span></summary>
 <section class="dash" id="dash" aria-label="Dashboard">
-  <div class="dash-head"><span class="dot"></span><h2>Dashboard · Request Name · Cloud Cover · Area</h2><span class="hint" id="dashHint"></span></div>
   <div class="kpis" id="dashKpis"></div>
   <div class="dgrid">
     <div class="dcard c6"><h3>Request Name — Download</h3><div class="cap">สัดส่วน datastrip ที่ดาวน์โหลด แยกตามประเภท Request</div><div id="dashDonut"></div></div>
@@ -425,6 +445,8 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
 
 </details>
 
+</details>
+
 <nav class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="dwl">Downlink <span class="cnt" id="cDwl">0</span></button>
   <button role="tab" aria-selected="false" data-tab="acq">Acquisitions <span class="cnt" id="cAcq">0</span></button>
@@ -433,6 +455,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <button role="tab" aria-selected="false" data-tab="wait" title="รายการที่ Status CUF = Waiting (ยังกรอก Cloud Cover / Incidence Angle / Area / Data Strip ไม่ครบ)">Waiting <span class="cnt" id="cWait">0</span></button>
   <button role="tab" aria-selected="false" data-tab="rmk" title="รายการที่กรอก Remark ไว้">Remark <span class="cnt" id="cRmk">0</span></button>
 </nav>
+<div class="tabtitle" id="tabTitle"><h2></h2><span class="d"></span><span class="n"></span></div>
 
 <div class="bar">
   <input type="search" id="q" placeholder="ค้นหา request name / ID / EMP">
@@ -440,7 +463,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
   <select id="fRange" title="ช่วงวันของแผน MPLN_T2V ที่แสดงในตาราง"></select>
   <select id="fEmp"><option value="">ทุก EMP</option></select>
   <select id="fOrbit"><option value="">ทุก Orbit (pass)</option></select>
-  <label class="btn" tabindex="0">เพิ่มไฟล์ XML<input type="file" id="file" accept=".xml,text/xml" multiple hidden></label>
+  <label class="btn" tabindex="0" title="INVP = .xml · Planning Orders = .xlsx (หรือ .csv/.xml)">เพิ่มไฟล์ INVP (XML) / Planning Orders (Excel)<input type="file" id="file" accept=".xml,text/xml,.xlsx,.xlsm,.csv,.tsv" multiple hidden></label>
   <button id="colreset" title="คืนความกว้างคอลัมน์เป็นค่าเริ่มต้น">รีเซ็ตความกว้างคอลัมน์</button>
   <div class="colmenu" id="colmenu">
     <button id="colbtn" type="button" aria-haspopup="true" aria-expanded="false" title="เลือกคอลัมน์ที่ต้องการแสดง/ซ่อน">เลือกคอลัมน์ ▾</button>
@@ -502,7 +525,7 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
 </details>
 
 <details class="filesbox" id="ordbox">
-  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— Onboard ID + Orbit Download + INVP Start/End (XML) เทียบกับ ON_BOARD_ID + Orbit Download + Start/END (ตาราง)</span></summary>
+  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— จับคู่ 6 ช่อง: Mission Plan · Orbit Download · ON_BOARD_ID · REQUEST_NAME · DWL_BEGIN · DWL_END (INVP เทียบ Planning Orders)</span></summary>
   <div id="ordList" style="padding:8px 12px;font-size:12px"></div>
 </details>
 
@@ -514,11 +537,11 @@ html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
 <div id="seed" hidden></div>
 <script>
 /* ===== เริ่มนำเข้าใหม่: ล้างข้อมูลเก่าที่ค้างในเครื่องนี้ 1 ครั้ง (แผน XML, Planning Orders, ค่าที่กรอก, Submit to IGS, คิวซิงก์) ===== */
-(function(){const F="theos2_blank_reset_20261205";
+(function(){const F="theos2_blank_reset_20261205b";
   try{
     if(localStorage.getItem(F))return;
     ["theos2_tracker_meta_v1","theos2_tracker_plans_v1","theos2_orders_v1","theos2_orders_done_v1","theos2_tracker_outbox_v1",
-     "theos2_tracker_tblhash_v1","theos2_tracker_backup_v1","theos2_igs_mig_v1"].forEach(k=>localStorage.removeItem(k));
+     "theos2_tracker_tblhash_v1","theos2_tracker_backup_v1","theos2_igs_mig_v1","theos2_orders_done_v2","theos2_orders_v2"].forEach(k=>localStorage.removeItem(k));
     let g={};try{g=JSON.parse(localStorage.getItem("theos2_tracker_gs_v2")||"{}")||{};}catch(e){}
     localStorage.setItem("theos2_tracker_gs_v2",JSON.stringify({url:g.url||"",token:g.token||"",by:g.by||"",auto:g.auto!==false}));
     localStorage.setItem(F,"1");
@@ -609,6 +632,7 @@ function assignSessionLabels(){
   });
 }
 function rebuild(){
+  DLX=null;
   assignSessionLabels();
   PLANS.sort((a,b)=>a.stamp.localeCompare(b.stamp));
   const owner={},history={};
@@ -699,11 +723,44 @@ function activeEmps(){
   return MERGED.empList.filter(e=>!ok||ok.has(planDate(MERGED.owner[e].plan)))
     .map(e=>({emp:e,plan:MERGED.owner[e].plan,data:MERGED.owner[e].data}));
 }
+/* ===== ค่าที่กรอก/นำเข้า (Cloud Cover, Incidence Angle, Area, Data Strip, Submit to IGS, Remark, Status CUF) ผูกกับ datastrip แต่ละตัว =====
+   key = ON_BOARD_ID + "@" + DWL_BEGIN  (ON_BOARD_ID ถูกใช้ซ้ำข้ามเดือน จึงใช้ ID อย่างเดียวไม่ได้ ไม่งั้นค่าของ datastrip เก่าจะไปโผล่ในใหม่)
+   ACQ ที่ยังไม่มี Downlink ไม่มี key -> ยังไม่มีค่า / Status CUF = Waiting */
+const nT=s=>{const m=/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})/.exec(String(s==null?"":s));return m?m[1]+"T"+m[2]:String(s==null?"":s).trim();};
+/* กุญแจของ datastrip = ON_BOARD_ID + ชื่อ request (ตัด NSDC / ช่องว่าง / ตัวพิมพ์ออก)
+   ค่า Cloud Cover / Incidence / Area / Data Strip เป็นของ datastrip ไม่ใช่ของรอบ Downlink: ถูกแทนที่ด้วยแผนใหม่ (เวลาเปลี่ยน) หรือ Downlink ซ้ำ ค่ายังอยู่
+   ON_BOARD_ID ถูกใช้ซ้ำข้ามเดือน แต่ชื่อ request ต่างกัน ค่าจึงไม่ปนกัน */
+const dsKey=(id,req)=>id+"@"+stripNSDC(String(req||"").trim()).toUpperCase().replace(/\s+/g," ");
+const K=r=>(r&&r.k)||"\u0000";
+/* จับคู่ ACQ -> Downlink: ID เดียวกัน + DWL_BEGIN ของ datastrip เกิดหลัง ACQ_END (คลาดเคลื่อนได้ 60 วินาที) เลือกรอบที่เร็วที่สุด
+   ถ้ามี ACQ อื่นที่ใช้ ID เดียวกันจบคั่นอยู่ระหว่างกลาง Downlink นั้นเป็นของ ACQ ตัวหลัง · ใช้ข้อมูลทุกแผนเสมอ (ไม่ขึ้นกับช่วงที่เลือก) */
+let DLX=null;
+const dlx=()=>DLX||(DLX=makeDlx());
+function makeDlx(){
+  const SLACK=60000,tm=s=>{const t=Date.parse(s);return isFinite(t)?t:NaN;};
+  const dlById={},acqById={};
+  MERGED.empList.map(e=>({emp:e,data:MERGED.owner[e].data})).forEach(({emp,data})=>{
+    data.passes.forEach(ps=>ps.rows.forEach(r=>{(dlById[r.id]=dlById[r.id]||[]).push({orbit:ps.orbit,emp,t:tm(r.b||ps.start)});}));
+    data.acq.forEach(r=>{(acqById[r.id]=acqById[r.id]||[]).push({r,t:tm(r.e)});});});
+  const dlFor=r=>{
+    const ds=dlById[r.id];if(!ds||!ds.length)return null;
+    const te=tm(r.e);
+    if(!isFinite(te))return ds[0];
+    const after=ds.filter(d=>!isFinite(d.t)||d.t>=te-SLACK).sort((a,b)=>(a.t||Infinity)-(b.t||Infinity))[0];
+    if(!after)return null;
+    if(isFinite(after.t)&&(acqById[r.id]||[]).some(o=>o.r!==r&&isFinite(o.t)&&o.t>te&&o.t-SLACK<=after.t))return null;
+    return after;};
+  const acqKey=r=>dlFor(r)?dsKey(r.id,r.req):"";
+  const acqOfDl=dr=>{const as=acqById[dr.id];if(!as||!as.length)return null;const t=tm(dr.b);
+    if(!isFinite(t))return as[as.length-1].r;
+    let best=null;as.forEach(a=>{if(isFinite(a.t)&&a.t-SLACK<=t&&(!best||a.t>best.t))best=a;});
+    return best?best.r:null;};
+  return {dlFor,acqKey,acqOfDl};
+}
 function buildRows(){
-  const dwl=[],acq=[],dwlNone=[],acqNone=[],dlIndex={};
+  const dwl=[],acq=[],dwlNone=[],acqNone=[];
   const list=activeEmps();
-  list.forEach(({emp,plan,data})=>data.passes.forEach(ps=>ps.rows.forEach(r=>{
-    if(!dlIndex[r.id])dlIndex[r.id]={orbit:ps.orbit,emp};})));
+  const {dlFor}=dlx();
   list.forEach(({emp,plan,data})=>{
     const h=MERGED.history[emp]||[];
     const status=h.length>1&&h[h.length-1].planId===plan.planId?"แทนที่แล้ว":(h.length>1?"เวอร์ชันเก่า":"ครั้งแรก");
@@ -716,11 +773,11 @@ function buildRows(){
     [...data.passes].sort((a,b)=>(a.start||"").localeCompare(b.start||"")).forEach(ps=>{
       [...ps.rows].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
         dwl.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,pStart:ps.start,pEnd:ps.end,pQty:ps.qty,
-          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty});});});
+          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty,k:dsKey(r.id,r.req)});});});
     [...data.acq].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
-      const d=dlIndex[r.id];
+      const d=dlFor(r);
       acq.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,acqQty,id:r.id,req:r.req,b:r.b,e:r.e,
-        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:""});});
+        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:"",k:d?dsKey(r.id,r.req):""});});
   });
   return{dwl,acq,dwlNone,acqNone};
 }
@@ -737,7 +794,8 @@ let MPC={};   // per-render cache of automatic plan status
 function loadMeta(){
   try{const m=JSON.parse(localStorage.getItem(META_KEY)||"null");
     if(m&&typeof m==="object")META=Object.assign({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}},m);
-    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed")delete META.cuf[k];});   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
+    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed")delete META.cuf[k];});
+    ["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>Object.keys(META[x]||{}).forEach(k=>{if(k.indexOf("@")<0||/@\d{4}-\d{2}-\d{2}T/.test(k))delete META[x][k];}));   /* ค่ารุ่นเก่า (key = ID อย่างเดียว) ใช้ไม่ได้แล้ว */   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
   catch(err){console.error("อ่านสถานะที่บันทึกไว้ไม่สำเร็จ",err);}
 }
 function saveMeta(){
@@ -749,13 +807,13 @@ function setMeta(kind,id,val){
   saveMeta();
 }
 /* auto: Production as soon as "Submit to IGS" is checked; otherwise Waiting -> OK */
-const hasIgs=r=>!!META.igs[r.id];
-const hasDs=r=>META.dstrip[r.id]!==undefined&&String(META.dstrip[r.id]).trim()!=="";
+const hasIgs=r=>!!META.igs[K(r)];
+const hasDs=r=>META.dstrip[K(r)]!==undefined&&String(META.dstrip[K(r)]).trim()!=="";
 /* OK only when Cloud Cover + Incidence Angle + Area + Data Strip are all filled (e.g. imported from Planning Orders) */
-const cufFilled=r=>META.cloud[r.id]!==undefined&&META.inc[r.id]!==undefined&&META.area[r.id]!==undefined&&hasDs(r);
+const cufFilled=r=>META.cloud[K(r)]!==undefined&&META.inc[K(r)]!==undefined&&META.area[K(r)]!==undefined&&hasDs(r);
 const cufAuto=r=>hasIgs(r)?"Production":cufFilled(r)?"OK":"Waiting";
-const cufOf=r=>META.cuf[r.id]==="Failed"?"Failed":cufAuto(r);   /* Production = ติ๊ก Submit to IGS เท่านั้น */
-const metaVal=(kind,r)=>META[kind][r.id]??"";
+const cufOf=r=>META.cuf[K(r)]==="Failed"?"Failed":cufAuto(r);   /* Production = ติ๊ก Submit to IGS เท่านั้น */
+const metaVal=(kind,r)=>META[kind][K(r)]??"";
 /* Status MP: Executing (default when a plan is imported) -> Completed when every
    datastrip of the plan has Status CUF = OK or Production; Expired is chosen manually. */
 function mpAuto(pkey){
@@ -764,23 +822,23 @@ function mpAuto(pkey){
   if(pl){
     let emps=Object.keys(pl.emps).filter(e=>MERGED.owner[e]&&MERGED.owner[e].plan===pl);
     if(!emps.length)emps=Object.keys(pl.emps);
-    const ids=new Set();
+    const rowsK=[];
     emps.forEach(e=>{const d=pl.emps[e];
-      d.passes.forEach(ps=>ps.rows.forEach(r=>ids.add(r.id)));
-      d.acq.forEach(r=>ids.add(r.id));});
-    if(ids.size&&[...ids].every(id=>{const c=cufOf({id});return c==="OK"||c==="Production";}))res="Completed";
+      d.passes.forEach(ps=>ps.rows.forEach(r=>rowsK.push({k:dsKey(r.id,r.req)})));
+      d.acq.forEach(r=>rowsK.push({k:dlx().acqKey(r)}));});
+    if(rowsK.length&&rowsK.every(x=>{const c=cufOf(x);return c==="OK"||c==="Production";}))res="Completed";
   }
   return MPC[pkey]=res;
 }
 const mpStatus=pkey=>META.mp[pkey]==="Expired"?"Expired":mpAuto(pkey);
 const cufSel=r=>{const v=cufOf(r),auto=cufAuto(r);
-  return `<select class="st ${v.toLowerCase()}" data-cuf="${esc(r.id)}" aria-label="Status CUF">`+
+  return `<select class="st ${v.toLowerCase()}" data-cuf="${esc(r.k||"")}"${r.k?"":" disabled"} aria-label="Status CUF">`+
     `<option value="auto"${v!=="Failed"?" selected":""}>${auto}</option>`+
     `<option value="Failed"${v==="Failed"?" selected":""}>Failed</option></select>`;};
 /* update Status CUF / Status MP dropdowns in place (keeps focus in the number box being typed) */
 function refreshStatusCells(){
   MPC={};
-  document.querySelectorAll("#tbody select[data-cuf]").forEach(s=>{s.outerHTML=cufSel({id:s.dataset.cuf});});
+  document.querySelectorAll("#tbody select[data-cuf]").forEach(s=>{s.outerHTML=cufSel({k:s.dataset.cuf});});
   document.querySelectorAll("#tbody select[data-mp]").forEach(s=>{s.outerHTML=mpSel(s.dataset.mp);});
 }
 const mpSel=pkey=>{const st=mpStatus(pkey),auto=mpAuto(pkey);
@@ -790,20 +848,20 @@ const mpSel=pkey=>{const st=mpStatus(pkey),auto=mpAuto(pkey);
 /* Area (km2) is shown as 1,000.00 when not being edited, and as the plain number while typing */
 const area2=v=>{const n=parseFloat(v);return isFinite(n)?n.toFixed(2):String(v??"");};
 const fmtArea=v=>{const n=parseFloat(v);return isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):String(v??"");};
-const remarkIn=r=>`<textarea class="rmk-in" rows="1" spellcheck="false" data-remark data-id="${esc(r.id)}" placeholder="—" aria-label="Remark">${esc(metaVal("remark",r))}</textarea>`;
-const dstripIn=r=>`<input class="ds-in" type="text" spellcheck="false" autocomplete="off" data-dstrip data-id="${esc(r.id)}" value="${esc(metaVal("dstrip",r))}" placeholder="—" aria-label="Data Strip">`;
-const igsCb=r=>`<input class="igs-cb" type="checkbox" data-igs data-id="${esc(r.id)}"${META.igs[r.id]?" checked":""} aria-label="Submit to IGS">`;
-const igsTxt=r=>META.igs[r.id]?"Yes":"";
+const remarkIn=r=>`<textarea class="rmk-in" rows="1" spellcheck="false" data-remark data-id="${esc(r.k||"")}"${r.k?"":" disabled title=\"ยังไม่มี Downlink ของ datastrip นี้\""} placeholder="—" aria-label="Remark">${esc(metaVal("remark",r))}</textarea>`;
+const dstripIn=r=>`<input class="ds-in" type="text" spellcheck="false" autocomplete="off" data-dstrip data-id="${esc(r.k||"")}"${r.k?"":" disabled title=\"ยังไม่มี Downlink ของ datastrip นี้\""} value="${esc(metaVal("dstrip",r))}" placeholder="—" aria-label="Data Strip">`;
+const igsCb=r=>`<input class="igs-cb" type="checkbox" data-igs data-id="${esc(r.k||"")}"${r.k?"":" disabled title=\"ยังไม่มี Downlink ของ datastrip นี้\""}${META.igs[K(r)]?" checked":""} aria-label="Submit to IGS">`;
+const igsTxt=r=>META.igs[K(r)]?"Yes":"";
 function autosizeRemarks(){document.querySelectorAll("#tbody textarea.rmk-in").forEach(a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px";});}
 const numIn=(kind,r)=>kind==="area"
-  ?`<input class="num-in" type="text" inputmode="decimal" autocomplete="off" data-num="area" data-id="${esc(r.id)}" value="${esc(fmtArea(metaVal("area",r)))}" placeholder="—" aria-label="Area (km2)">`
-  :`<input class="num-in" type="number" step="any" ${kind==="cloud"?'min="0" max="100" ':""}data-num="${kind}" data-id="${esc(r.id)}" value="${esc(metaVal(kind,r))}" placeholder="—" aria-label="${kind==="cloud"?"Cloud Cover (%)":"Incidence Angle"}">`;
+  ?`<input class="num-in" type="text" inputmode="decimal" autocomplete="off" data-num="area" data-id="${esc(r.k||"")}"${r.k?"":" disabled title=\"ยังไม่มี Downlink ของ datastrip นี้\""} value="${esc(fmtArea(metaVal("area",r)))}" placeholder="—" aria-label="Area (km2)">`
+  :`<input class="num-in" type="number" step="any" ${kind==="cloud"?'min="0" max="100" ':""}data-num="${kind}" data-id="${esc(r.k||"")}"${r.k?"":" disabled title=\"ยังไม่มี Downlink ของ datastrip นี้\""} value="${esc(metaVal(kind,r))}" placeholder="—" aria-label="${kind==="cloud"?"Cloud Cover (%)":"Incidence Angle"}">`;
 function renderCloudMeters(){
   /* fixed bands are (low, high] ; the first band includes 0 */
   const bands=[["0 – 10 %",-1,10],["&gt; 10 – 20 %",10,20],["&gt; 20 – 30 %",20,30],
                ["&gt; 30 – 40 %",30,40],["&gt; 40 – 50 %",40,50],["อื่น ๆ (&gt; 50 %)",50,Infinity]];
   const cnt=bands.map(()=>0);let filled=0;const n=ROWS.dwl.length;
-  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.id]);
+  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.k]);
     if(!isFinite(v))return;
     filled++;
     for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){cnt[i]++;break;}}});
@@ -818,7 +876,7 @@ function renderCloudCustom(){
   const hasF=isFinite(f),hasT=isFinite(t),out=$("#ccCount");
   if(!hasF&&!hasT){out.innerHTML="—";return;}
   let c=0;
-  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.id]);
+  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.k]);
     if(!isFinite(v))return;
     if(hasF&&v<f)return;
     if(hasT&&v>t)return;
@@ -859,44 +917,36 @@ VIEWS.nodl={label:"No Downlink",suffix:"_NoDownlink",grp:[],
 let TAB="dwl",ROWS={dwl:[],acq:[],dwlNone:[],acqNone:[]},VIEW=[];
 const planDateFmt=k=>{const p=PLANS.find(x=>x.key===k);const d=p?planDate(p):"";
   return d.length===8?d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8):d;};
-/* ACQ_BEGIN / ACQ_END of any imported plan (newest plan wins) - used when the ACQ row is outside the current filter */
-function acqLookup(id){let hit=null;
-  PLANS.forEach(pl=>Object.values(pl.emps).forEach(d=>d.acq.forEach(r=>{if(r.id===id)hit={r,pl};})));
-  return hit;}
-function prodRows(){
+/* ACQ_BEGIN / ACQ_END ของ ACQ ที่เป็นเจ้าของ Downlink แถวนั้น (จับคู่ด้วย ID + เวลา) ใช้เมื่อ ACQ อยู่นอกตัวกรองปัจจุบัน */
+function acqLookup(dr){const a=dlx().acqOfDl(dr);return a?{r:a}:null;}
+const sortRows=out=>out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id)||(a.b||"").localeCompare(b.b||""));
+function statusRows(want){
   const out=[],seen=new Set();
-  ROWS.acq.forEach(r=>{if(cufOf(r)!=="Production")return;seen.add(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
-  ROWS.dwl.forEach(r=>{if(cufOf(r)!=="Production"||seen.has(r.id))return;seen.add(r.id);
-    const h=acqLookup(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp});});
-  return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
+  ROWS.acq.forEach(r=>{if(cufOf(r)!==want)return;seen.add(r.k||("A"+r.id+"|"+r.b));
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp,k:r.k});});
+  ROWS.dwl.forEach(r=>{if(cufOf(r)!==want||seen.has(r.k))return;seen.add(r.k);
+    const h=acqLookup(r);
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp,k:r.k});});
+  return sortRows(out);
 }
-function waitRows(){
-  const out=[],seen=new Set();
-  ROWS.acq.forEach(r=>{if(cufOf(r)!=="Waiting")return;seen.add(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
-  ROWS.dwl.forEach(r=>{if(cufOf(r)!=="Waiting"||seen.has(r.id))return;seen.add(r.id);
-    const h=acqLookup(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp});});
-  return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
-}
+const prodRows=()=>statusRows("Production");
+const waitRows=()=>statusRows("Waiting");
 function nodlRows(){
   const out=[];
   ROWS.acq.forEach(r=>{if(r.dwlOrbit)return;
-    out.push({pdate:planDateFmt(r.pkey),orbit:r.orbit,pOrbit:"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
-  return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
+    out.push({pdate:planDateFmt(r.pkey),orbit:r.orbit,pOrbit:"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp,k:""});});
+  return sortRows(out);
 }
 function rmkRows(){
   const out=[],seen=new Set();
   const pd=k=>{const p=PLANS.find(x=>x.key===k);const d=p?planDate(p):"";
     return d.length===8?d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8):d;};
-  const hasRmk=r=>String(META.remark[r.id]??"").trim()!=="";
-  ROWS.dwl.forEach(r=>{if(!hasRmk(r))return;seen.add(r.id);
-    out.push({pdate:pd(r.pkey),pOrbit:r.pOrbit,id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
-  ROWS.acq.forEach(r=>{if(!hasRmk(r)||seen.has(r.id))return;seen.add(r.id);   /* has a remark but not downloaded yet */
-    out.push({pdate:pd(r.pkey),pOrbit:"",id:r.id,req:"",b:"",e:"",emp:r.emp});});
-  return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
+  const hasRmk=r=>String(META.remark[K(r)]??"").trim()!=="";
+  ROWS.dwl.forEach(r=>{if(!hasRmk(r))return;seen.add(r.k);
+    out.push({pdate:pd(r.pkey),pOrbit:r.pOrbit,id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp,k:r.k});});
+  ROWS.acq.forEach(r=>{if(!hasRmk(r)||seen.has(r.k))return;seen.add(r.k);
+    out.push({pdate:pd(r.pkey),pOrbit:"",id:r.id,req:"",b:"",e:"",emp:r.emp,k:r.k});});
+  return sortRows(out);
 }
 
 /* ============ resizable columns ============ */
@@ -985,7 +1035,7 @@ function chrome(){
     $("#mPeriod").textContent="—  →  —";
     $("#cFiles").textContent="0";
     $("#cRep").textContent="0";
-    $("#plans").innerHTML='<div class="hint">ยังไม่มีไฟล์ที่นำเข้า — เพิ่มไฟล์ XML ด้านล่างเพื่อเริ่มต้น</div>';
+    $("#plans").innerHTML='<div class="hint">ยังไม่มีไฟล์ที่นำเข้า — เพิ่มไฟล์ INVP (XML) แล้วตามด้วย Planning Orders (Excel .xlsx) ด้านล่างเพื่อเริ่มต้น</div>';
     $("#repList").innerHTML='<div class="hint">ยังไม่มีข้อมูลการแทนที่</div>';
     $("#fPlan").innerHTML='<option value="">รวมทุกแผน (ใช้ข้อมูลล่าสุด)</option>';
     $("#foot").textContent="—";
@@ -1055,7 +1105,7 @@ function renderAreaMeters(){
   const order={},sum={},filled={},total={};let all=0,allFilled=0;
   ROWS.dwl.forEach(r=>{const c=reqCategory(r.req);
     if(c){order[c]=(order[c]||0)+1;total[c]=(total[c]||0)+1;}
-    const v=parseFloat(META.area[r.id]);
+    const v=parseFloat(META.area[r.k]);
     if(!isFinite(v))return;
     all+=v;allFilled++;
     if(c){sum[c]=(sum[c]||0)+v;filled[c]=(filled[c]||0)+1;}});
@@ -1102,6 +1152,20 @@ function filterRows(){
     if(q&&!cfg.arr(r).join(" ").toLowerCase().includes(q))return false;
     return true;});
 }
+const TAB_INFO={
+  dwl:["Downlink","รายการ datastrip ที่ดาวน์โหลดแล้ว จัดกลุ่มตาม EMP และรอบ Downlink","#1A63D6"],
+  acq:["Acquisitions","รายการ datastrip ที่ถ่ายภาพ (ACQ ORBIT 999) จัดกลุ่มตาม EMP","#0E9AA7"],
+  prod:["Production","Status CUF = Production — ติ๊ก Submit to IGS แล้วเท่านั้น","#12A874"],
+  nodl:["No Downlink","รายการ Acquisition ที่ยังไม่ถูกดาวน์โหลด","#C23B34"],
+  wait:["Waiting","รายการที่ยังกรอก Cloud Cover / Incidence Angle / Area / Data Strip ไม่ครบ","#F58220"],
+  rmk:["Remark","รายการที่กรอก Remark ไว้","#8A6FDF"]};
+function updateTabTitle(){
+  const el=document.getElementById("tabTitle"),i=TAB_INFO[TAB];if(!el||!i)return;
+  el.style.setProperty("--tc",i[2]);
+  el.querySelector("h2").textContent=i[0];el.querySelector(".d").textContent=i[1];
+  const c=document.querySelector('nav.tabs button[data-tab="'+TAB+'"] .cnt');
+  el.querySelector(".n").textContent=c?c.textContent+" รายการ":"";
+}
 function render(){
   MPC={};
   const cfg=VIEWS[TAB];
@@ -1109,6 +1173,7 @@ function render(){
   $("#cProd").textContent=prodRows().length;
   $("#cNodl").textContent=nodlRows().length;
   $("#cWait").textContent=waitRows().length;
+  updateTabTitle();
   $("#thead").innerHTML="<tr>"+cfg.cols.map((c,i)=>{
     const sk=SORTKEYS[colName(c)],ss=SORT[TAB],on=!!(sk&&ss&&ss.key===sk);
     const cls=[cfg.grp.includes(i)?"grp":"",sk?"sortable":""].filter(Boolean).join(" ");
@@ -1202,50 +1267,127 @@ function render(){
   $("#rowcount").textContent=VIEW.filter(r=>!r.empty).length+" แถว · "+new Set(VIEW.map(r=>r.emp)).size+" EMP"+(VIEW.some(r=>r.empty)?" (ไม่มี "+(TAB==="dwl"?"Downlink":"Acquisitions")+" "+VIEW.filter(r=>r.empty).length+" EMP)":"");
 }
 
-/* ============ Planning Orders (SpreadsheetML .xml) -> Area / Cloud Cover / Incidence Angle ============
-   นำเข้าด้วยปุ่ม "เพิ่มไฟล์ XML" เดียวกับไฟล์ INVP (เลือกพร้อมกันหรือแยกครั้งก็ได้)
-   กรอกให้เฉพาะแถวที่ Onboard ID = ON_BOARD_ID และ INVP Start = Start และ INVP End = END ตรงกันทั้งสามค่า
-   - ยังไม่มี ON_BOARD_ID นี้ในตาราง -> รอ (เก็บไว้ในเครื่อง กรอกให้เองเมื่อนำเข้าไฟล์ INVP ภายหลัง)
-   - ON_BOARD_ID ตรงแต่ Start/END ไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders"
-   - Area: ใช้ค่าจาก XML ใหม่ทับค่าเดิมเสมอ · Cloud Cover / Incidence Angle: ช่องที่มีค่าอยู่แล้วและต่างจาก XML -> ไม่ทับ (มีปุ่มทับด้วยค่าจาก XML)
+/* ============ Planning Orders (SpreadsheetML .xml) -> Cloud Cover / Incidence Angle / Area / Data Strip ============
+   นำเข้าด้วยปุ่ม "เพิ่มไฟล์ INVP (XML) / Planning Orders (Excel)" เดียวกับไฟล์ INVP (Planning Orders เป็น .xlsx) (เลือกพร้อมกันหรือแยกครั้งก็ได้)
+   นำเข้า INVP อย่างเดียว -> Cloud Cover / Incidence Angle / Area / Data Strip ว่าง และ Status CUF = Waiting
+   จับคู่แถว Planning Orders กับ Downlink (INVP) ด้วย 4 ช่องเท่านั้น:
+     Mission Plan = Mission Plan ID · Orbit Download = Orbit Number
+     ON_BOARD_ID = Onboard ID · Downlink REQUEST_NAME = REQUEST_NAME
+   ไม่ใช้ DWL_BEGIN / DWL_END เป็นเงื่อนไขจับคู่
+   - ยังไม่มีแถวที่ ON_BOARD_ID นี้ในตาราง -> รอ (เก็บไว้ในเครื่อง กรอกให้เองเมื่อนำเข้า INVP ภายหลัง)
+   - ON_BOARD_ID ตรงแต่ช่องใดช่องหนึ่งไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders" ว่าช่องไหนต่างกัน
+   - Area: ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ครั้งเดียวต่อการนำเข้า) · Cloud Cover / Incidence Angle / Data Strip (= Strip ID): กรอกเมื่อว่าง ถ้ามีค่าต่างจาก XML ไม่ทับ (มีปุ่มทับ)
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
-const ORD_KEY="theos2_orders_v1", ORD_DONE_KEY="theos2_orders_done_v1";
+const ORD_KEY="theos2_orders_v2", ORD_DONE_KEY="theos2_orders_done_v2";
 let LAST_ORD=null;
 const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
-const ordKey=o=>o.orbit?o.id+"|"+o.orbit+"|"+o.start+"|"+o.end:o.id+"|"+o.start+"|"+o.end;
+/* เปรียบเทียบ Mission Plan ด้วยรหัสหลัก 4 ส่วนแรก:
+   Planning Orders มี production timestamp ต่อท้าย ส่วน INVP แสดง session suffix (_D1/_N1)
+   จึงตัดส่วนต่อท้ายทั้งสองแบบออกก่อนเทียบ */
+const normOrderPlan=v=>String(v||"").trim().toUpperCase().split("_").slice(0,4).join("_");
+const normOrderReq=v=>stripNSDC(String(v||"").trim()).toUpperCase().replace(/\s+/g," ");
+const ordNorm=o=>({plan:normOrderPlan(o.plan),orbit:String(parseInt(o.orbit,10)||""),id:String(o.id||"").trim(),req:normOrderReq(o.req)});
+const ORD_FIELDS=[["plan","Mission Plan / Mission Plan ID"],["orbit","Orbit Download / Orbit Number"],["id","ON_BOARD_ID / Onboard ID"],["req","Downlink REQUEST_NAME / REQUEST_NAME"]];
+const ordKey=o=>{const n=ordNorm(o);return [n.plan,n.orbit,n.id,n.req].join("|");};
 const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
 const cleanNum=v=>{const x=parseFloat(v);return isFinite(x)?String(+x.toPrecision(15)):"";};
-function parseOrders(xml,fileName){
+const hsq=s=>String(s||"").toLowerCase().replace(/[\s_\-]+/g,"");
+function xmlToGrid(xml,fileName){
   const doc=new DOMParser().parseFromString(xml,"application/xml");
   if(doc.getElementsByTagName("parsererror").length)throw new Error("อ่านไฟล์ Planning Orders ไม่ได้: "+fileName);
   const NS="urn:schemas-microsoft-com:office:spreadsheet";
-  const grid=[...doc.getElementsByTagName("Row")].map(r=>{
+  return [...doc.getElementsByTagName("Row")].map(r=>{
     const row=[];
     [...r.children].filter(c=>c.localName==="Cell").forEach(c=>{
       const ix=c.getAttribute("ss:Index")||c.getAttributeNS(NS,"Index");
       if(ix)while(row.length<+ix-1)row.push("");
       const d=[...c.children].find(x=>x.localName==="Data");row.push(d?d.textContent.trim():"");});
     return row;});
+}
+/* ---- อ่านไฟล์ Excel (.xlsx/.xlsm) ในหน้าเว็บ ไม่ใช้ไลบรารีภายนอก ---- */
+async function inflateRaw(u8){
+  if(typeof DecompressionStream==="undefined")throw new Error("เบราว์เซอร์นี้อ่าน .xlsx ไม่ได้ (ต้องใช้ Chrome/Edge/Firefox/Safari รุ่นใหม่) หรือบันทึกเป็น CSV แทน");
+  const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();
+  w.write(u8);w.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+async function unzipAll(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf),files={};
+  let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw new Error("ไฟล์ไม่ใช่ .xlsx ที่ถูกต้อง (ถ้าเป็น .xls เก่า ให้บันทึกเป็น .xlsx ก่อน)");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  const dec=new TextDecoder("utf-8");
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),
+      xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));
+    p+=46+nl+xl+cl;
+    if(!/^xl\/(worksheets\/[^/]+\.xml|sharedStrings\.xml)$/.test(name))continue;
+    const lo=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=u8.subarray(lo,lo+csz);
+    files[name]=dec.decode(method===0?raw:await inflateRaw(raw));
+  }
+  return files;
+}
+async function xlsxToGrids(buf,fileName){
+  const f=await unzipAll(buf),P=t=>new DOMParser().parseFromString(t,"application/xml");
+  const ss=[];
+  if(f["xl/sharedStrings.xml"])[...P(f["xl/sharedStrings.xml"]).getElementsByTagName("si")].forEach(si=>
+    ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join("")));
+  const names=Object.keys(f).filter(k=>k.startsWith("xl/worksheets/")).sort((a,b)=>(parseInt(a.replace(/\D/g,""))||0)-(parseInt(b.replace(/\D/g,""))||0));
+  if(!names.length)throw new Error("ไม่พบชีตในไฟล์ "+fileName);
+  const colIx=ref=>{let n=0;for(const ch of ref.replace(/[^A-Za-z]/g,"").toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1;};
+  return names.map(nm=>{
+    const grid=[];
+    [...P(f[nm]).getElementsByTagName("row")].forEach(r=>{
+      const row=[];let seq=0;
+      [...r.getElementsByTagName("c")].forEach(c=>{
+        const ref=c.getAttribute("r"),ix=ref?colIx(ref):seq;seq=ix+1;
+        const t=c.getAttribute("t"),vEl=c.getElementsByTagName("v")[0];let v="";
+        if(t==="s")v=ss[+(vEl?vEl.textContent:-1)]||"";
+        else if(t==="inlineStr")v=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+        else v=vEl?vEl.textContent:"";
+        while(row.length<ix)row.push("");row[ix]=String(v).trim();});
+      grid.push(row);});
+    return grid;});
+}
+function csvToGrid(txt){
+  txt=txt.replace(/^\uFEFF/,"");
+  const first=txt.split(/\r?\n/,1)[0],sep=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?"\t":(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+  const g=[];let row=[],cur="",q=false;
+  for(let i=0;i<txt.length;i++){const ch=txt[i];
+    if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===sep){row.push(cur.trim());cur="";}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&txt[i+1]==="\n")i++;row.push(cur.trim());g.push(row);row=[];cur="";}
+    else cur+=ch;}
+  if(cur||row.length){row.push(cur.trim());g.push(row);}
+  return g;
+}
+const gridHasOrders=g=>g.slice(0,15).some(r=>r.some(s=>hsq(s)==="onboardid"));
+function parseOrders(src,fileName){
+  const grid=typeof src==="string"?xmlToGrid(src,fileName):src;
   if(!grid.length)throw new Error("ไม่พบข้อมูลในไฟล์ "+fileName);
-  const H=grid[0].map(s=>s.toLowerCase());
-  const hasHeader=H.includes("onboard id");
-  /* ไฟล์ที่ไม่มีแถวหัวคอลัมน์ใช้ตำแหน่งมาตรฐาน: 0 Mission Plan ID · 3 Onboard ID · 4 INVP Start · 5 INVP End · 8 Orbit Number · 9 Area · 14 Cloud Cover · 15 Incident Angle */
+  const hi=grid.slice(0,15).findIndex(r=>r.some(s=>hsq(s)==="onboardid"));
+  if(hi<0)throw new Error("ไฟล์ "+fileName+" ไม่พบแถวหัวคอลัมน์ (ต้องมีคอลัมน์ Onboard ID)");
+  const H=grid[hi].map(hsq);
   const col=f=>H.findIndex(f);
-  const c=hasHeader?{id:col(s=>s==="onboard id"),st:col(s=>s==="invp start"),en:col(s=>s==="invp end"),
-      orb:col(s=>s==="orbit number"||s==="orbit"),
-      ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
-      mp:col(s=>s==="mission plan id"),ds:col(s=>s==="strip id"||s==="strip")}
-    :{id:3,st:4,en:5,orb:8,ar:9,cl:14,inc:15,mp:0,ds:11};
-  if([c.id,c.st,c.en,c.orb].some(i=>i<0))throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ Onboard ID / INVP Start / INVP End / Orbit Number");
+  const c={id:col(s=>s==="onboardid"),orb:col(s=>s==="orbitnumber"||s==="orbit"),mp:col(s=>s==="missionplanid"),
+    req:col(s=>s==="requestname"),b:col(s=>s==="dwlbegin"||s==="acqstart"),e:col(s=>s==="dwlend"||s==="acqend"),
+    ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
+    ds:col(s=>s==="stripid"||s==="strip")};
+  const need=[["id","Onboard ID"],["orb","Orbit Number"],["mp","Mission Plan ID"],["req","Request Name"]].filter(([k])=>c[k]<0).map(x=>x[1]);
+  if(need.length)throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ "+need.join(" / ")+" · คอลัมน์ที่พบ: "+grid[hi].filter(Boolean).join(", "));
   const out=[];
-  grid.slice(hasHeader?1:0).forEach(r=>{
+  grid.slice(hi+1).forEach(r=>{
     const id=(r[c.id]||"").trim();if(!/^\d+$/.test(id))return;
-    const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]),inc=parseFloat(r[c.inc]);
-    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),start:(r[c.st]||"").trim(),end:(r[c.en]||"").trim(),plan:c.mp>=0?(r[c.mp]||"").trim():"",src:fileName,
+    const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]);
+    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),plan:(r[c.mp]||"").trim(),req:(r[c.req]||"").trim(),
+      b:c.b>=0?(r[c.b]||"").trim():"",e:c.e>=0?(r[c.e]||"").trim():"",src:fileName,
       area:isFinite(area)?area.toFixed(2):"",
       cloud:isFinite(cloud)?String(Math.min(100,Math.max(0,cloud))):"",
-      inc:cleanNum(r[c.inc]),strip:c.ds>=0?(r[c.ds]||"").trim():""});});
+      inc:c.inc>=0?cleanNum(r[c.inc]):"",strip:c.ds>=0?(r[c.ds]||"").trim():""});});
   if(!out.length)throw new Error("ไม่พบแถวข้อมูลในไฟล์ "+fileName);
   return out;
 }
@@ -1259,41 +1401,47 @@ function importOrders(xml,fileName){
   return fileName+" ("+rows.length+" แถว)";
 }
 function applyOrders(force){
-  const list=ordLoad(),rep={items:[],filled:0,newFilled:0,pending:0,mismatch:0,conflict:0,total:list.length};
+  const list=ordLoad(),rep={items:[],filled:0,newFilled:0,skipped:0,pending:0,mismatch:0,conflict:0,total:list.length};
   LAST_ORD=rep;
   if(!list.length){renderOrdBox(rep);return rep;}
   const dn=ordDone(),byId={},planKeys=new Set(PLANS.map(p=>p.key));
-  /* ค้นจากทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) */
+  /* แถว Downlink ของทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) */
   PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
-    (byId[r.id]=byId[r.id]||[]).push({orbit:String(parseInt(ps.orbit,10)||""),start:ps.start,end:ps.end});}))));
+    const row=Object.assign(ordNorm({plan:pl.planId,orbit:ps.orbit,id:r.id,req:r.req}),{k:dsKey(r.id,r.req)});
+    (byId[r.id]=byId[r.id]||[]).push(row);}))));
   let changed=false;
   list.forEach(o=>{
-    const key=ordKey(o),it={o,status:""};rep.items.push(it);
-    const cur=k=>META[k][o.id];
-    const cand=byId[o.id];
+    const key=ordKey(o),it={o,status:""},n=ordNorm(o);rep.items.push(it);
+    const cand=byId[n.id];
     if(!cand){
-      if(dn[key]&&(cur("area")!==undefined||cur("cloud")!==undefined||cur("inc")!==undefined||cur("dstrip")!==undefined)){it.status="ok";rep.filled++;return;}
       it.status="pending";
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
-      it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง";rep.pending++;return;}
-    const okOrb=c=>!o.orbit||c.orbit===o.orbit;
-    if(!cand.some(c=>okOrb(c)&&c.start===o.start&&c.end===o.end)){it.status="mismatch";
-      const why=!cand.some(c=>c.start===o.start&&c.end===o.end)?"INVP Start/End ไม่ตรง":"Orbit Download ไม่ตรง";
-      it.note=why+" · ตาราง: "+cand.map(c=>"Orbit "+(c.orbit||"-")+" "+fmt(c.start)+" → "+fmt(c.end)).join(" | ");rep.mismatch++;return;}
+      it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง Downlink";rep.pending++;return;}
+    /* จับคู่เฉพาะแถวที่ Status CUF = Waiting (Request Name ซ้ำรายรอบได้) · แถวที่ OK/Production/Failed ไม่ถูกแตะ */
+    const full=c=>ORD_FIELDS.every(([f])=>c[f]===n[f]);
+    let hit=cand.find(c=>full(c)&&cufOf({k:c.k})==="Waiting");
+    if(!hit){const any=cand.find(full);
+      if(any&&dn[key])hit=any;   /* เคยกรอกจากแถวนี้แล้ว → ยังนับว่าตรง (ใช้ตรวจค่าชนกัน) */
+      else if(any){it.status="skipped";it.note="ข้ามแล้ว: แถว Downlink นี้ไม่ใช่สถานะ Waiting (สถานะ CUF = "+cufOf({k:any.k})+")";rep.skipped++;return;}}
+    if(!hit){
+      /* ชี้ว่าช่องไหนต่างกัน เทียบกับแถวที่ใกล้เคียงที่สุด */
+      let best=cand[0],bs=-1;cand.forEach(c=>{const s=ORD_FIELDS.filter(([f])=>c[f]===n[f]).length;if(s>bs){bs=s;best=c;}});
+      const diffs=ORD_FIELDS.filter(([f])=>best[f]!==n[f]).map(([f,l])=>l+" (XML "+(o[f]||"-")+" ≠ ตาราง "+(best[f]||"-")+")");
+      it.status="mismatch";it.note=diffs.join(" · ");rep.mismatch++;return;}
+    const k=hit.k;
     /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ทำครั้งเดียวต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
     const fresh=!dn[key];
-    if(fresh&&o.area!==""&&META.area[o.id]!==o.area){META.area[o.id]=o.area;changed=true;}
-    /* Cloud Cover / Incidence Angle: กรอกเมื่อว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
+    if(fresh&&o.area!==""&&META.area[k]!==o.area){META.area[k]=o.area;changed=true;}
+    /* Cloud Cover / Incidence Angle / Data Strip(=Strip ID): กรอกเมื่อว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
     const diff=[];
-    /* Strip ID (XML) -> Data Strip : กรอกเมื่อช่องว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
-    [["cloud","cloud"],["inc","inc"],["dstrip","strip"]].forEach(([k,f])=>{
+    [["cloud","cloud"],["inc","inc"],["dstrip","strip"]].forEach(([m,f])=>{
       const nv=o[f];if(nv===""||nv===undefined)return;
-      const old=cur(k),blank=old===undefined||(k==="dstrip"&&String(old).trim()==="");
-      if(blank||force){if(old!==nv){META[k][o.id]=nv;changed=true;}}
-      else if(k==="dstrip"?String(old).trim()!==nv:parseFloat(old)!==parseFloat(nv))diff.push([k,f]);});
+      const old=META[m][k],blank=old===undefined||(m==="dstrip"&&String(old).trim()==="");
+      if(blank||force){if(old!==nv){META[m][k]=nv;changed=true;}}
+      else if(m==="dstrip"?String(old).trim()!==nv:parseFloat(old)!==parseFloat(nv))diff.push([m,f]);});
     if(fresh)rep.newFilled++;
     dn[key]=1;
-    if(diff.length){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.map(([k,f])=>k+"="+cur(k)+" (XML "+o[f]+")").join(", ")+" · Area ใช้ค่าจาก XML แล้ว";rep.conflict++;return;}
+    if(diff.length){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.map(([m,f])=>m+"="+META[m][k]+" (XML "+o[f]+")").join(", ")+" · Area ใช้ค่าจาก XML แล้ว";rep.conflict++;return;}
     it.status="ok";rep.filled++;
   });
   if(changed)saveMeta();
@@ -1301,17 +1449,26 @@ function applyOrders(force){
   renderOrdBox(rep);
   return rep;
 }
-const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง (Orbit/เวลา) "+r.mismatch+" · ค่าชนกัน "+r.conflict;
+const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง "+r.mismatch+" · ค่าชนกัน "+r.conflict+(r.skipped?" · ข้าม(ไม่ใช่ Waiting) "+r.skipped:"");
+/* สรุปรายแผน: Mission Plan ID แต่ละแผนใน Planning Orders มี INVP นำเข้าแล้วหรือยัง / กรอกได้กี่แถว (ดูได้ทันทีว่าไม่กรอกเพราะ "ยังไม่ได้นำเข้า INVP" หรือเพราะ "ไม่ตรง") */
+function planTable(rep){
+  const g={};
+  rep.items.forEach(i=>{const p=normOrderPlan(i.o.plan),x=g[p]||(g[p]={n:0,ok:0,pending:0,mismatch:0,conflict:0,skipped:0});x.n++;x[i.status==="ok"?"ok":i.status]++;});
+  const have=p=>PLANS.some(x=>x.planIdBase.toUpperCase()===p);
+  return '<div style="overflow:auto;max-height:220px;margin:0 0 10px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">Mission Plan (Planning Orders)</th><th align="left">ไฟล์ INVP</th><th align="right">แถว</th><th align="right">กรอกแล้ว</th><th align="right">รอ INVP</th><th align="right">ไม่ตรง</th><th align="right">ชนกัน</th><th align="right">ข้าม</th></tr></thead><tbody>'+
+    Object.keys(g).sort().map(p=>{const x=g[p];return '<tr><td>'+esc(p)+'</td><td>'+(have(p)?'นำเข้าแล้ว':'<b>ยังไม่ได้นำเข้า</b>')+'</td><td align="right">'+x.n+'</td><td align="right">'+x.ok+'</td><td align="right">'+x.pending+'</td><td align="right">'+x.mismatch+'</td><td align="right">'+x.conflict+'</td><td align="right">'+x.skipped+'</td></tr>';}).join("")+'</tbody></table></div>';
+}
 function renderOrdBox(rep){
   const box=document.getElementById("ordbox"),el=document.getElementById("ordList");if(!box||!el)return;
   document.getElementById("cOrd").textContent=rep.filled+"/"+rep.total;
-  const bad=rep.items.filter(i=>i.status!=="ok"),lab={pending:"รอ INVP",mismatch:"ไม่ตรง (Orbit/เวลา)",conflict:"ค่าชนกัน"};
+  const bad=rep.items.filter(i=>i.status!=="ok"),lab={skipped:"ข้าม (ไม่ใช่ Waiting)",pending:"รอ INVP",mismatch:"ไม่ตรง",conflict:"ค่าชนกัน"};
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
-    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง (Orbit/เวลา) <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
+    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
-    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Download (XML)</th><th align="left">INVP Start → End (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
-      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(fmt(i.o.start)+" → "+fmt(i.o.end))+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
-  const fb=document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
+    planTable(rep)+
+    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Number</th><th align="left">REQUEST_NAME / รายละเอียดที่ไม่ตรง</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
+      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(i.o.req||"-")+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
+  const fb=document.getElementById("ordforce")||document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
 }
 function refresh(){rebuild();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
 
@@ -1356,8 +1513,9 @@ function removePlan(key){
   const pl=PLANS.find(p=>p.key===key);
   PLANS=PLANS.filter(p=>p.key!==key);
   if(pl){Object.values(pl.emps).forEach(d=>{
-    d.passes.forEach(ps=>ps.rows.forEach(r=>{delete META.cuf[r.id];delete META.cloud[r.id];delete META.inc[r.id];delete META.area[r.id];delete META.remark[r.id];delete META.dstrip[r.id];delete META.igs[r.id];}));
-    d.acq.forEach(r=>{delete META.cuf[r.id];delete META.cloud[r.id];delete META.inc[r.id];delete META.area[r.id];delete META.remark[r.id];delete META.dstrip[r.id];delete META.igs[r.id];});});}
+    const still=new Set();
+    PLANS.forEach(q=>Object.values(q.emps).forEach(x=>x.passes.forEach(ps=>ps.rows.forEach(r=>still.add(dsKey(r.id,r.req))))));
+    d.passes.forEach(ps=>ps.rows.forEach(r=>{const k=dsKey(r.id,r.req);if(still.has(k))return;["cuf","cloud","inc","area","remark","dstrip","igs"].forEach(x=>delete META[x][k]);}));});}
   delete RAW[key];delete META.mp[key];saveMeta();
   saveStore();
   refresh();
@@ -1525,31 +1683,59 @@ function findMatches(newPlan,priorPlans){
 }
 function readFiles(files){
   let left=files.length,names=[],matchLines=[],orderMsg=[];
-  [...files].forEach(f=>{const rd=new FileReader();
-    rd.onload=()=>{
-      try{
-        if(isOrderXml(rd.result)){orderMsg.push(importOrders(rd.result,f.name));}else{
-        const priorPlans=PLANS.slice();               // snapshot before this file is added
-        const p=addPlan(rd.result,f.name);
-        const hits=findMatches(p,priorPlans.filter(pl=>pl.planId!==p.planId));
-        names.push(p.planId);
-        if(hits.length){
-          hits.forEach(old=>matchLines.push(
-            p.planId+" ตรงกับคอลัมน์ EMP ("+p.key+") ใน "+old.planId+" → แทนที่เรียบร้อย"));
-        }
-        }
-      }catch(err){toast(err.message);}
-      if(--left===0){
-        saveStore();
-        refresh();
-        const ordNote=(LAST_ORD&&LAST_ORD.newFilled&&!orderMsg.length)?"  |  กรอก Planning Orders เพิ่ม "+LAST_ORD.newFilled+" แถว":"";
-        if(orderMsg.length){toast("Planning Orders: "+orderSummary(LAST_ORD)+(names.length?"  |  เพิ่มแผน "+names.length+" ไฟล์":""));
-          if(LAST_ORD&&(LAST_ORD.pending||LAST_ORD.mismatch||LAST_ORD.conflict))document.getElementById("ordbox").open=true;}
-        else if(matchLines.length) toast(matchLines.join("  |  ")+ordNote);
-        else if(names.length) toast("เพิ่มแผนแล้ว: "+names.join(", ")+" (ยังไม่พบ EMP เดิมที่ตรงกัน)"+ordNote);
-      }
-    };
-    rd.readAsText(f,"utf-8");});
+  const done=()=>{
+    if(--left!==0)return;
+    saveStore();
+    refresh();
+    const ordNote=(LAST_ORD&&LAST_ORD.newFilled&&!orderMsg.length)?"  |  กรอก Planning Orders เพิ่ม "+LAST_ORD.newFilled+" แถว":"";
+    if(orderMsg.length){toast("Planning Orders: "+orderSummary(LAST_ORD)+(names.length?"  |  เพิ่มแผน "+names.length+" ไฟล์":""));
+      if(LAST_ORD&&(LAST_ORD.skipped||LAST_ORD.pending||LAST_ORD.mismatch||LAST_ORD.conflict))document.getElementById("ordbox").open=true;}
+    else if(matchLines.length) toast(matchLines.join("  |  ")+ordNote);
+    else if(names.length) toast("เพิ่มแผนแล้ว: "+names.join(", ")+" (ยังไม่พบ EMP เดิมที่ตรงกัน)"+ordNote);
+  };
+  const addInvp=(text,f)=>{
+    const priorPlans=PLANS.slice();
+    const p=addPlan(text,f.name);
+    const hits=findMatches(p,priorPlans.filter(pl=>pl.planId!==p.planId));
+    names.push(p.planId);
+    hits.forEach(old=>matchLines.push(p.planId+" ตรงกับคอลัมน์ EMP ("+p.key+") ใน "+old.planId+" → แทนที่เรียบร้อย"));
+  };
+  [...files].forEach(f=>{
+    const ext=(f.name.split(".").pop()||"").toLowerCase(),rd=new FileReader();
+    rd.onerror=()=>{toast("อ่านไฟล์ไม่ได้: "+f.name);done();};
+    if(ext==="xlsx"||ext==="xlsm"){
+      rd.onload=async()=>{
+        try{
+          const grids=await xlsxToGrids(rd.result,f.name);
+          const g=grids.find(gridHasOrders);
+          if(!g)throw new Error("ไฟล์ "+f.name+" ไม่พบคอลัมน์ Onboard ID ในชีตใดเลย");
+          orderMsg.push(importOrders(g,f.name));
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsArrayBuffer(f);
+    }else if(ext==="xls"){
+      rd.onload=()=>{
+        try{
+          const t=rd.result;
+          if(isOrderXml(t))orderMsg.push(importOrders(t,f.name));
+          else throw new Error("ไฟล์ .xls (รุ่นเก่า) อ่านไม่ได้ — กรุณา Save As เป็น .xlsx แล้วนำเข้าใหม่: "+f.name);
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsText(f,"utf-8");
+    }else{
+      rd.onload=()=>{
+        try{
+          const t=rd.result;
+          if(ext==="csv"||ext==="tsv"){
+            const g=csvToGrid(t);if(!gridHasOrders(g))throw new Error("ไฟล์ "+f.name+" ไม่พบคอลัมน์ Onboard ID");
+            orderMsg.push(importOrders(g,f.name));
+          }else if(isOrderXml(t))orderMsg.push(importOrders(t,f.name));
+          else addInvp(t,f);
+        }catch(err){toast(err.message);}
+        done();};
+      rd.readAsText(f,"utf-8");
+    }
+  });
 }
 $("#file").addEventListener("change",e=>{if(e.target.files.length)readFiles(e.target.files);e.target.value="";});
 ["dragover","drop"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();
@@ -1668,7 +1854,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="วาง_WEB_APP_URL_ใหม่_ตรงนี้", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxmhSHLyV-wxQNVWChJE5abtr18JL8w3e0ogDWhiWPPVW-8GwQRAcd155REI-ANA0z6/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
@@ -1873,6 +2059,9 @@ if(kept){
 refresh();
 BOOTED=true;
 syncStart();
+/* หัวข้อแท็บอัปเดตตามตัวเลขในแท็บ (เช่น ติ๊ก Submit to IGS แล้วจำนวน Production เปลี่ยน) */
+try{new MutationObserver(updateTabTitle).observe(document.querySelector("nav.tabs"),{childList:true,characterData:true,subtree:true});}catch(e){}
+updateTabTitle();
 /* ============ Dashboard (Request Name / Cloud Cover / Area) ============ */
 /* Dashboard follows the search box (#q): same match rule as the table (searches every column of the tab) */
 function dashQuery(){const el=document.querySelector("#q");return el?el.value.trim().toLowerCase():"";}
@@ -1898,9 +2087,9 @@ function renderDash(){
     rows.forEach(r=>{
       const c=reqCategory(r.req)||"อื่น ๆ";
       cnt[c]=(cnt[c]||0)+1;
-      const a=parseFloat(META.area[r.id]);
+      const a=parseFloat(META.area[r.k]);
       if(isFinite(a)){areaAll+=a;areaN++;areaSum[c]=(areaSum[c]||0)+a;areaFill[c]=(areaFill[c]||0)+1;}
-      const cc=parseFloat(META.cloud[r.id]);
+      const cc=parseFloat(META.cloud[r.k]);
       if(isFinite(cc)){ccN++;ccSum+=cc;}
     });
     const cats=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
@@ -1914,7 +2103,7 @@ function renderDash(){
       kpi("Request มากที่สุด",cats[0]?esc(cats[0]):"—",cats[0]?cnt[cats[0]]+" datastrip ("+Math.round(cnt[cats[0]]/n*100)+"%)":"ยังไม่มีข้อมูล","#8A6FDF");
     $("#dashHint").textContent=q?("กำลังแสดงเฉพาะที่ค้นหา “"+$("#q").value.trim()+"” · Download "+n+" / "+ROWS.dwl.length+" · ACQ "+dashFilter("acq").length+" / "+ROWS.acq.length):(ROWS.dwl.length?"อัปเดตอัตโนมัติเมื่อกรอกหรือแก้ค่า":"");
     /* ---- Donut ---- */
-    if(!n){$("#dashDonut").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล Download — เพิ่มไฟล์ XML')+'</div>';}
+    if(!n){$("#dashDonut").innerHTML='<div class="dempty">'+(q?'ไม่พบ Request Name ที่ตรงกับคำค้นหา':'ยังไม่มีข้อมูล Download — เพิ่มไฟล์ INVP (XML)')+'</div>';}
     else{
       const R=70,C=2*Math.PI*R;let off=0;
       const segs=cats.map(c=>{const len=cnt[c]/n*C;const s=`<circle cx="95" cy="95" r="${R}" stroke="${col[c]}" stroke-dasharray="${Math.max(len-1.5,0.5)} ${C-Math.max(len-1.5,0.5)}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${cnt[c]}</title></circle>`;off+=len;return s;}).join("");
@@ -1924,7 +2113,7 @@ function renderDash(){
     /* ---- Cloud cover bands ---- */
     const bands=[["0–10",-1,10,"#12A874"],["10–20",10,20,"#2BC4A0"],["20–30",20,30,"#5B8DEF"],["30–40",30,40,"#1A63D6"],["40–50",40,50,"#F2A65A"],[">50",50,Infinity,"#F58220"]];
     const bc=bands.map(()=>0);
-    rows.forEach(r=>{const v=parseFloat(META.cloud[r.id]);if(!isFinite(v))return;for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){bc[i]++;break;}}});
+    rows.forEach(r=>{const v=parseFloat(META.cloud[r.k]);if(!isFinite(v))return;for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){bc[i]++;break;}}});
     const mx=Math.max(1,...bc);
     $("#dashCloud").innerHTML=`<div class="cols">${bands.map((b,i)=>`<div class="col"><div class="val">${bc[i]}</div><div class="bar" style="--c:${b[3]};height:${bc[i]?Math.max(bc[i]/mx*100*0.82,3):0}%"></div></div>`).join("")}</div>
       <div class="collbl">${bands.map(b=>`<div>${b[0]} %</div>`).join("")}</div>
