@@ -1414,7 +1414,7 @@ function applyOrders(force){
     const key=ordKey(o),it={o,status:""},n=ordNorm(o);rep.items.push(it);
     const cand=byId[n.id];
     if(!cand){
-      it.status="pending";
+      it.status="pending";delete dn[key];   /* INVP ถูกลบ/ยังไม่มี → ล้างสถานะ "เคยกรอก" เพื่อให้กรอกใหม่ได้เมื่อนำเข้า INVP อีกครั้ง */
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
       it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง Downlink";rep.pending++;return;}
     /* จับคู่เฉพาะแถวที่ Status CUF = Waiting (Request Name ซ้ำรายรอบได้) · แถวที่ OK/Production/Failed ไม่ถูกแตะ */
@@ -1427,7 +1427,7 @@ function applyOrders(force){
       /* ชี้ว่าช่องไหนต่างกัน เทียบกับแถวที่ใกล้เคียงที่สุด */
       let best=cand[0],bs=-1;cand.forEach(c=>{const s=ORD_FIELDS.filter(([f])=>c[f]===n[f]).length;if(s>bs){bs=s;best=c;}});
       const diffs=ORD_FIELDS.filter(([f])=>best[f]!==n[f]).map(([f,l])=>l+" (XML "+(o[f]||"-")+" ≠ ตาราง "+(best[f]||"-")+")");
-      it.status="mismatch";it.note=diffs.join(" · ");rep.mismatch++;return;}
+      it.status="mismatch";delete dn[key];it.note=diffs.join(" · ");rep.mismatch++;return;}
     const k=hit.k;
     /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ทำครั้งเดียวต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
     const fresh=!dn[key];
