@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theos2_theme_v1")==="space")document.documentElement.setAttribute("data-theme","space");}catch(e){}</script>
 <style>
 :root{
   /* palette: white · green · blue · orange */
@@ -45,7 +46,7 @@ header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-cont
 .sat{width:auto;height:68px;max-width:200px;object-fit:contain;flex:none;margin:0 8px 0 0;pointer-events:none;
   filter:drop-shadow(0 6px 8px rgba(15,42,34,.22));animation:satfloat 7s ease-in-out infinite}
 @keyframes satfloat{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-3px) rotate(0deg)}}
-@media (max-width:1180px){.sat{display:none}}
+@media (max-width:1180px){.sat{height:46px;max-width:120px;margin:0}}
 @media (max-width:760px){.logo{height:38px}.vr{display:none}.brand-l{gap:12px;flex-wrap:wrap}}
 h1{font-family:var(--display);font-size:24px;font-weight:600;margin:0;letter-spacing:-.1px;color:var(--ink)}
 .sub{color:var(--ink-3);font-size:12.5px;margin-top:4px;font-family:var(--mono)}
@@ -111,6 +112,12 @@ button.pri:hover{background:var(--ok);border-color:var(--ok)}
 .safebox .sl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;min-height:20px}
 .safebox .sl .none{color:var(--ink-3);font-size:12px}
 .safebox .sd{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--old);border:1px solid var(--red-bd);background:var(--red-bg);border-radius:999px;padding:3px 6px 3px 10px}
+.safebox .sh input.safe-note{flex:1 1 280px;min-width:200px;max-width:520px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px}
+.safebox .sh input.safe-note:disabled{opacity:.55;cursor:not-allowed}
+.safebox .sd{border-radius:12px;font-family:var(--sans)}
+.safebox .sd b{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.safebox .sd input.sd-note{flex:1 1 260px;min-width:180px;width:min(46vw,420px);background:#fff;color:var(--ink);border:1px solid var(--red-bd);border-radius:8px;padding:3px 8px;font:inherit;font-size:12.5px}
+.safebox .sd .nonote{color:var(--ink-3);font-weight:400}
 .safebox .sd button{border:0;background:transparent;color:var(--old);cursor:pointer;font-size:13px;line-height:1;padding:0 3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px 18px}
 .replist{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
@@ -196,6 +203,8 @@ input.ds-in{display:block;width:100%;min-width:56px;background:#fff;color:var(--
   padding:5px 8px;font-family:var(--mono);font-size:12px}
 input.ds-in::placeholder{color:var(--ink-3)}
 input.ds-in:focus,input.num-in:focus,select.st:focus-visible{outline:2px solid var(--night);outline-offset:1px}
+td.igs{text-align:center;vertical-align:middle}
+input.igs-cb{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--night)}
 /* hide the up/down spinner arrows in the table's number boxes (Cloud Cover, Incidence Angle, Area) */
 #tbody input.num-in{-moz-appearance:textfield;appearance:textfield}
 #tbody input.num-in::-webkit-outer-spin-button,#tbody input.num-in::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
@@ -299,6 +308,60 @@ thead th.sortable{cursor:pointer;user-select:none}
 thead th.sortable:hover{background:#DDEFE6}
 .sar{margin-left:5px;font-size:10px;color:var(--ink-3);font-weight:400}
 .sar.on{color:var(--ok);font-weight:700}
+/* ===== ธีม: ต้นแบบ (classic) / อวกาศ (space) — สลับด้วยปุ่มที่ส่วนหัว ===== */
+.sat{pointer-events:auto!important;cursor:pointer;transition:transform .2s,filter .2s}
+.sat:hover{transform:scale(1.07) rotate(-2deg)}
+.sat:focus-visible{outline:2px solid var(--night);outline-offset:4px;border-radius:8px}
+html[data-theme="space"]{color-scheme:dark;
+  --bg:#050816; --panel:rgba(14,22,52,.84); --panel-2:rgba(22,33,72,.78); --line:rgba(125,155,255,.24); --line-soft:rgba(125,155,255,.12);
+  --ink:#E8EDFF; --ink-2:#B2BEE6; --ink-3:#8392BF;
+  --green:#2FE0A8; --ok:#4BEBB8; --new:#4BEBB8; --night:#6FA8FF; --day:#FFB366; --orange:#FF9F43; --old:#FF7A7A;
+  --green-bg:rgba(47,224,168,.13); --green-bd:rgba(47,224,168,.45);
+  --blue-bg:rgba(111,168,255,.14); --blue-bd:rgba(111,168,255,.45);
+  --orange-bg:rgba(255,159,67,.14); --orange-bd:rgba(255,179,102,.45);
+  --red-bg:rgba(255,122,122,.12); --red-bd:rgba(255,122,122,.45);
+  --shadow:0 0 0 1px rgba(125,155,255,.06),0 6px 24px rgba(0,0,0,.45);}
+html[data-theme="space"] body{background-color:#050816;border-image:linear-gradient(90deg,#2FE0A8,#6FA8FF 50%,#B07CFF) 1;
+  background-image:radial-gradient(900px 480px at 10% -8%,rgba(94,80,255,.30),transparent 65%),
+    radial-gradient(800px 420px at 92% 4%,rgba(47,224,168,.14),transparent 65%),
+    radial-gradient(1100px 600px at 50% 112%,rgba(176,124,255,.18),transparent 65%);
+  background-attachment:fixed}
+html[data-theme="space"] body::before,html[data-theme="space"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+html[data-theme="space"] body::before{
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 72%,#cfe0ff,transparent),
+    radial-gradient(1.4px 1.4px at 41% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 66% 12%,#d8e4ff,transparent),radial-gradient(1px 1px at 79% 55%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 90% 28%,#fff,transparent),radial-gradient(1px 1px at 5% 60%,#cfe0ff,transparent),
+    radial-gradient(1px 1px at 35% 5%,#fff,transparent),radial-gradient(1.2px 1.2px at 74% 92%,#fff,transparent);
+  background-size:520px 520px;animation:twinkle 5s ease-in-out infinite alternate}
+html[data-theme="space"] body::after{
+  background-image:radial-gradient(1px 1px at 20% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 48% 64%,#fff,transparent),
+    radial-gradient(1px 1px at 83% 8%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 62% 46%,#fff,transparent),
+    radial-gradient(1px 1px at 8% 90%,#fff,transparent);
+  background-size:340px 340px;animation:twinkle 7s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.35}to{opacity:.95}}
+html[data-theme="space"] .wrap{position:relative;z-index:1}
+html[data-theme="space"] header{background:linear-gradient(135deg,rgba(18,28,70,.92),rgba(10,16,42,.92))}
+html[data-theme="space"] h1{background:linear-gradient(90deg,#fff,#9DB8FF 60%,#B7A0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="space"] .logo{background:#fff;border-radius:8px;padding:3px 6px}
+html[data-theme="space"] .sat{filter:drop-shadow(0 0 14px rgba(111,168,255,.55))}
+html[data-theme="space"] thead th{background:#13204A;color:#DDE6FF}
+html[data-theme="space"] td.emp,html[data-theme="space"] tbody tr:hover td.emp{background:rgba(47,224,168,.10)}
+html[data-theme="space"] td.pass,html[data-theme="space"] tbody tr:hover td.pass{background:rgba(111,168,255,.12)}
+html[data-theme="space"] tbody tr:hover td{background:rgba(111,168,255,.10)}
+html[data-theme="space"] input[type=search],html[data-theme="space"] select,html[data-theme="space"] input.num-in,
+html[data-theme="space"] textarea.rmk-in,html[data-theme="space"] input.ds-in,html[data-theme="space"] .safebox .sh input[type=date],
+html[data-theme="space"] .safebox .sh .cnt,html[data-theme="space"] .safebox .sh input.safe-note,html[data-theme="space"] .safebox .sd input.sd-note,html[data-theme="space"] .bakbox .brow input[type=text],html[data-theme="space"] .bakbox .brow select{background:rgba(6,11,32,.85);color:var(--ink)}
+html[data-theme="space"] select option,html[data-theme="space"] select.st option{background:#0E1633;color:#E8EDFF}
+html[data-theme="space"] select.st.waiting{color:#C9B2FF;border-color:rgba(176,140,255,.55);background:rgba(140,100,255,.18)}
+html[data-theme="space"] button.pri{color:#04122B}
+html[data-theme="space"] .toast{background:#0E1633;border-color:var(--line);color:#E8EDFF}
+html[data-theme="space"] #verBadge{background:#0E1633!important;color:var(--ok)!important;border-color:var(--green-bd)!important}
+html[data-theme="space"] .colpanel{box-shadow:0 10px 32px rgba(0,0,0,.6)}
+html[data-theme="space"] ::-webkit-scrollbar{width:11px;height:11px}
+html[data-theme="space"] ::-webkit-scrollbar-thumb{background:rgba(125,155,255,.35);border-radius:8px}
+html[data-theme="space"] ::-webkit-scrollbar-track{background:rgba(6,11,32,.6)}
+@media (prefers-reduced-motion:reduce){html[data-theme="space"] body::before,html[data-theme="space"] body::after{animation:none}}
 </style>
 </head>
 <body>
@@ -367,7 +430,7 @@ thead th.sortable:hover{background:#DDEFE6}
   <button role="tab" aria-selected="false" data-tab="acq">Acquisitions <span class="cnt" id="cAcq">0</span></button>
   <button role="tab" aria-selected="false" data-tab="prod" title="รายการที่ Status CUF = Production">Production <span class="cnt" id="cProd">0</span></button>
   <button role="tab" aria-selected="false" data-tab="nodl" title="รายการ Acquisition ที่ยังไม่ถูกดาวน์โหลด">No Downlink <span class="cnt" id="cNodl">0</span></button>
-  <button role="tab" aria-selected="false" data-tab="wait" title="รายการที่ Status CUF = Waiting (ยังกรอก Cloud Cover / Incidence Angle ไม่ครบ)">Waiting <span class="cnt" id="cWait">0</span></button>
+  <button role="tab" aria-selected="false" data-tab="wait" title="รายการที่ Status CUF = Waiting (ยังกรอก Cloud Cover / Incidence Angle / Area / Data Strip ไม่ครบ)">Waiting <span class="cnt" id="cWait">0</span></button>
   <button role="tab" aria-selected="false" data-tab="rmk" title="รายการที่กรอก Remark ไว้">Remark <span class="cnt" id="cRmk">0</span></button>
 </nav>
 
@@ -400,11 +463,12 @@ thead th.sortable:hover{background:#DDEFE6}
 
 <div class="safebox" id="safebox">
   <div class="sh">
-    <span>⚠ Safe Mode ของดาวเทียม</span><span class="cnt" id="cSafe">0</span>
-    <span class="hint">— เลือกวันที่ที่ดาวเทียมเข้า Safe Mode แล้วกด เพิ่มวันที่</span>
+    <span>⚠ System problems</span><span class="cnt" id="cSafe">0</span>
+    <span class="hint" id="safeHint">— เลือกวันที่ที่เกิดปัญหา แล้วกรอกข้อความว่าเป็นปัญหาอะไร จากนั้นกด เพิ่มรายการ</span>
     <span class="spacer"></span>
-    <input type="date" id="safeDate" aria-label="วันที่ Safe Mode">
-    <button id="safeAdd" class="pri">เพิ่มวันที่</button>
+    <input type="date" id="safeDate" aria-label="วันที่เกิด System problems">
+    <input type="text" id="safeNote" class="safe-note" placeholder="เลือกวันที่ก่อน แล้วระบุปัญหา…" aria-label="ปัญหาที่เกิดขึ้น" maxlength="500" disabled>
+    <button id="safeAdd" class="pri">เพิ่มรายการ</button>
   </div>
   <div class="sl" id="safeList"></div>
 </div>
@@ -438,7 +502,7 @@ thead th.sortable:hover{background:#DDEFE6}
 </details>
 
 <details class="filesbox" id="ordbox">
-  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— จับคู่เมื่อ Onboard ID + INVP Start + INVP End + Acq Start + Request Name (XML) ตรงกับชุดข้อมูลในตารางทั้ง 5 ค่า</span></summary>
+  <summary>ผลตรวจ Planning Orders <span class="cnt" id="cOrd">0/0</span><span class="hint" style="margin-left:8px">— Onboard ID + Orbit Download + INVP Start/End (XML) เทียบกับ ON_BOARD_ID + Orbit Download + Start/END (ตาราง)</span></summary>
   <div id="ordList" style="padding:8px 12px;font-size:12px"></div>
 </details>
 
@@ -447,2035 +511,19 @@ thead th.sortable:hover{background:#DDEFE6}
 <div id="verBadge" style="position:fixed;right:10px;bottom:8px;z-index:50;font-size:11px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid #12A874;color:#0B7F58;box-shadow:0 1px 4px rgba(0,0,0,.12)">v2026-10-07 · EMP ไม่มีข้อมูล = 0</div>
 <div class="toast" id="toast"></div>
 
-<div id="seed" hidden><script type="text/plain" data-name="INVP_T2V_20260917025327_270_DIC_20260917015330.xml"><?xml version="1.0" encoding="UTF-8"?>
-<ASEO_INVENTORY_PLAN>
-	<HEADER>
-		<GS_FAMILY>M12</GS_FAMILY>
-		<SATELLITE>T2V</SATELLITE>
-		<INTERFACE_SPECIFICATION>
-			<SCHEMA_NAME>aseo_inventory_plan.xsd</SCHEMA_NAME>
-			<SCHEMA_VERSION>1.0</SCHEMA_VERSION>
-		</INTERFACE_SPECIFICATION>
-		<PRODUCTION_DATE>2026-09-17T01:53:30Z</PRODUCTION_DATE>
-		<PROVIDER>
-		  <CENTER>MGS</CENTER>
-		</PROVIDER>
-		<CONSUMER>
-		  <CENTER>DIC</CENTER>
-		</CONSUMER>
-	 </HEADER>
-	<SPECIFIC_HEADER>
-		<INVENTORY_PLAN_ID>MGS_DIC_M12_IP_20260917151118_T2V_00_2026-09-17T01-53-30</INVENTORY_PLAN_ID>
-		<MISSION_PLAN_ID>MPLN_T2V_20260917025327_270_20260917015330</MISSION_PLAN_ID>
-	</SPECIFIC_HEADER>
-	<DATA>
-		<GLOBAL_PROG_PERIOD>
-  			<START>2026-09-17T02:59:31Z</START>
-  			<END>2026-09-18T05:44:44Z</END>
-		</GLOBAL_PROG_PERIOD>
-		<DOWNLOADING_PROG_PERIOD>
-			<DATES>
-				<START>2026-09-17T02:59:31Z</START>
-				<END>2026-09-18T05:44:44Z</END>
-	     	</DATES>
-			<PROG_PERIOD_TYPE>NOMINAL</PROG_PERIOD_TYPE>
-			<NB_STATIONS>1</NB_STATIONS>
-			<STATION>
-				<!-- Station   : VXB -->
-				<!-- InvCenter : DIC -->
-				<STATION_ID>DIC</STATION_ID>
-				<!-- =========================== -->
-				<!-- ====== DOWNLOAD PLAN ====== -->
-				<!-- =========================== -->
-				<PASS>
-					<ORBIT_NUMBER>93</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-17T15:07:56Z</START>
-						<END>2026-09-17T15:17:31Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260917043003_296</EMP> -->
-					<NB_DATA>9</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>698</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_198605-PROGR_198606</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Geometry_SRP_Yeghvard // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:08:01Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:11:37Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>697</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199416-PROGR_199417</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2954_20260916_AFG_Tarinkot // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:08:20Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:12:21Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>703</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199399-PROGR_199400</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2959_20260916_DZA_Tindouf // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:09:05Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:13:06Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>702</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199405-PROGR_199408</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2957_20260916_LBY_Murzuq // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:09:49Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:13:50Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>701</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199402-PROGR_199403</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2958_20260916_SRB_Kucevo // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:10:33Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:14:35Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>699</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199413-PROGR_199414</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2955_20260916_IRQ_Al_Nukhayb // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:11:18Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:15:19Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>704</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199393-PROGR_199394</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2960_20260916_BOL_SantaRosa_del_Abuna // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:12:02Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:16:03Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>700</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199410-PROGR_199411</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2956_20260916_ZWE_Mount_Darwin // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:12:46Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:16:47Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>705</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199396-PROGR_199397</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2961_20260916_ARG_Chos_Malal // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-17T15:13:30Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-17T15:17:31Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>275</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T03:10:22Z</START>
-						<END>2026-09-18T03:13:50Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260917150857_093</EMP> -->
-					<NB_DATA>4</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>711</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_167755-PROGR_167756</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Radiometry_SNOW_ANTARCTIC_4 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:10:27Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:11:56Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>708</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199382-PROGR_199383</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2964_20260916_MEX_Inde // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:10:50Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:12:40Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>706</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199388-PROGR_199391</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2962_20260916_USA_Roanoke_Rapids // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:11:34Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:13:25Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>710</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199213-PROGR_199214</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260914_FY690439_TH2 // ProgR-mmgsimg_ACQ_20260914_FY690439_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:12:18Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:13:30Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>275</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T03:13:50Z</START>
-						<END>2026-09-18T03:20:24Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918031127_275</EMP> -->
-					<NB_DATA>7</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>709</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199379-PROGR_199380</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2965_20260916_CAN_Lillooet // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:16:25Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:18:38Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>707</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199385-PROGR_199386</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2963_20260916_CAN_Portage_La_Prairie // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:09Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:22Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>715</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:54Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:27Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>714</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:58Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:31Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>716</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:03Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:36Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>713</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:08Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:41Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>712</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:12Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:45Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-				<!-- ===== ACQUISITION PLAN ===== -->
-				<!-- ============================ -->
-				<PASS>
-					<ORBIT_NUMBER>999</ORBIT_NUMBER>
-					<DATES>
-			  			<START>2026-09-17T02:59:31Z</START>
-			  			<END>2026-09-18T05:44:44Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-					<NB_DATA>20</NB_DATA>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>699</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199413-PROGR_199414</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2955_20260916_IRQ_Al_Nukhayb // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T07:43:01Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T07:43:46Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>702</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199405-PROGR_199408</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2957_20260916_LBY_Murzuq // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T09:22:49Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T09:23:34Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>701</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199402-PROGR_199403</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2958_20260916_SRB_Kucevo // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T09:16:36Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T09:17:22Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>704</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199393-PROGR_199394</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2960_20260916_BOL_SantaRosa_del_Abuna // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T14:24:02Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T14:24:47Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>703</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199399-PROGR_199400</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2959_20260916_DZA_Tindouf // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T10:58:46Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T10:59:31Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>698</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_198605-PROGR_198606</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Geometry_SRP_Yeghvard // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T07:40:47Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T07:41:07Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>700</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199410-PROGR_199411</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2956_20260916_ZWE_Mount_Darwin // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T07:55:58Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T07:56:43Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>697</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199416-PROGR_199417</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2954_20260916_AFG_Tarinkot // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T06:05:32Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T06:06:18Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>705</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199396-PROGR_199397</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2961_20260916_ARG_Chos_Malal // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917043003_296</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T14:30:35Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T14:31:20Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>708</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199382-PROGR_199383</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2964_20260916_MEX_Inde // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T17:27:55Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T17:28:40Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>712</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:13:49Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:13:53Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>707</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199385-PROGR_199386</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2963_20260916_CAN_Portage_La_Prairie // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T17:21:26Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T17:22:11Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>706</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199388-PROGR_199391</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2962_20260916_USA_Roanoke_Rapids // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T15:47:56Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T15:48:41Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>709</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199379-PROGR_199380</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2965_20260916_CAN_Lillooet // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T18:58:29Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T18:59:14Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>710</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199213-PROGR_199214</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260914_FY690439_TH2 // ProgR-mmgsimg_ACQ_20260914_FY690439_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:33:06Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T01:33:10Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>711</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_167755-PROGR_167756</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Radiometry_SNOW_ANTARCTIC_4 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:59:57Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T02:00:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>714</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:01Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:06Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>716</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:16:15Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:16:19Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>713</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:14:25Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:14:29Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>715</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:39Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:43Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-			</STATION>
-		</DOWNLOADING_PROG_PERIOD>
-	</DATA>
-</ASEO_INVENTORY_PLAN>
-</script>
-<script type="text/plain" data-name="INVP_T2V_20260917150857_093_DIC_20260917140901.xml"><?xml version="1.0" encoding="UTF-8"?>
-<ASEO_INVENTORY_PLAN>
-	<HEADER>
-		<GS_FAMILY>M12</GS_FAMILY>
-		<SATELLITE>T2V</SATELLITE>
-		<INTERFACE_SPECIFICATION>
-			<SCHEMA_NAME>aseo_inventory_plan.xsd</SCHEMA_NAME>
-			<SCHEMA_VERSION>1.0</SCHEMA_VERSION>
-		</INTERFACE_SPECIFICATION>
-		<PRODUCTION_DATE>2026-09-17T14:09:01Z</PRODUCTION_DATE>
-		<PROVIDER>
-		  <CENTER>MGS</CENTER>
-		</PROVIDER>
-		<CONSUMER>
-		  <CENTER>DIC</CENTER>
-		</CONSUMER>
-	 </HEADER>
-	<SPECIFIC_HEADER>
-		<INVENTORY_PLAN_ID>MGS_DIC_M12_IP_20260918031050_T2V_00_2026-09-17T14-09-01</INVENTORY_PLAN_ID>
-		<MISSION_PLAN_ID>MPLN_T2V_20260917150857_093_20260917140901</MISSION_PLAN_ID>
-	</SPECIFIC_HEADER>
-	<DATA>
-		<GLOBAL_PROG_PERIOD>
-  			<START>2026-09-17T15:17:31Z</START>
-  			<END>2026-09-18T17:05:26Z</END>
-		</GLOBAL_PROG_PERIOD>
-		<DOWNLOADING_PROG_PERIOD>
-			<DATES>
-				<START>2026-09-17T15:17:31Z</START>
-				<END>2026-09-18T17:05:26Z</END>
-	     	</DATES>
-			<PROG_PERIOD_TYPE>NOMINAL</PROG_PERIOD_TYPE>
-			<NB_STATIONS>1</NB_STATIONS>
-			<STATION>
-				<!-- Station   : VXB -->
-				<!-- InvCenter : DIC -->
-				<STATION_ID>DIC</STATION_ID>
-				<!-- =========================== -->
-				<!-- ====== DOWNLOAD PLAN ====== -->
-				<!-- =========================== -->
-				<PASS>
-					<ORBIT_NUMBER>275</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T03:10:22Z</START>
-						<END>2026-09-18T03:13:51Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260917150857_093</EMP> -->
-					<NB_DATA>5</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>716</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_167755-PROGR_167756</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Radiometry_SNOW_ANTARCTIC_4 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:10:27Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:11:56Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>717</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199463-PROGR_199466</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2970_20260917_CHN_Nei_Mongol_Zizhiqu // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:10:50Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:12:40Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>710</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199382-PROGR_199383</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2964_20260916_MEX_Inde // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:11:34Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:13:25Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>707</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199508-PROGR_199509</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_194_USA_Lincoln_Memorial // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:12:18Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:13:32Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>706</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199505-PROGR_199506</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_193_USA_NASA // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:12:26Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:13:37Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>275</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T03:13:51Z</START>
-						<END>2026-09-18T03:20:23Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918031127_275</EMP> -->
-					<NB_DATA>5</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>714</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199454-PROGR_199455</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2967_20260917_AUS_Broome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:16:25Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:18:38Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>711</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199379-PROGR_199380</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2965_20260916_CAN_Lillooet // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:09Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:22Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>709</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199385-PROGR_199386</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2963_20260916_CAN_Portage_La_Prairie // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:54Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:20:06Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>708</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199511-PROGR_199512</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_195_USA_USGS_Reston // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:38Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:20:12Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>720</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:44Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:20:17Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>301</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T04:48:41Z</START>
-						<END>2026-09-18T04:53:23Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918031127_275</EMP> -->
-					<NB_DATA>7</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>723</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199468-PROGR_199469</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2971_20260917_MNG_Hovd // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:48:46Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:50:59Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>715</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199457-PROGR_199458</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2968_20260917_AUS_Lavertonroome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:49:31Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:51:43Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>712</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199451-PROGR_199452</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2966_20260917_AUS_Goodooga // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:50:14Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:27Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>721</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:50:58Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:31Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>722</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:51:03Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:36Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>719</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:51:08Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:41Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>718</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:51:12Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:45Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>98</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T15:26:36Z</START>
-						<END>2026-09-18T15:35:31Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918044956_301</EMP> -->
-					<NB_DATA>8</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>729</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199491-PROGR_199492</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2978_20260917_MRT_Tiris_Zemmour // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:26:41Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:30:23Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>728</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199488-PROGR_199489</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2977_20260917_LBY_Wadi_ash_Shati // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:27:25Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:31:07Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>726</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199482-PROGR_199483</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2975_20260917_JOR_Maan // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:28:09Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:31:51Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>725</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199474-PROGR_199477</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2973_20260917_TKM_Mary // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:28:54Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:32:36Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>730</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199499-PROGR_199500</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2979_20260917_BRA_Bahia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:29:38Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:33:20Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>727</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199479-PROGR_199480</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2974_20260917_ZMB_Southern // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:30:22Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:34:04Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>724</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199471-PROGR_199472</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2972_20260917_RUS_Jamalo-Nenekij // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:31:06Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:34:48Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>713</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199460-PROGR_199461</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2969_20260917_RUS_Khabarovsk // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:31:50Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:35:31Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-				<!-- ===== ACQUISITION PLAN ===== -->
-				<!-- ============================ -->
-				<PASS>
-					<ORBIT_NUMBER>999</ORBIT_NUMBER>
-					<DATES>
-			  			<START>2026-09-17T15:17:31Z</START>
-			  			<END>2026-09-18T17:05:26Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-					<NB_DATA>26</NB_DATA>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>717</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199463-PROGR_199466</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2970_20260917_CHN_Nei_Mongol_Zizhiqu // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:06:47Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:07:32Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>706</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199505-PROGR_199506</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_193_USA_NASA // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T15:46:49Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T15:46:54Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>712</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199451-PROGR_199452</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2966_20260917_AUS_Goodooga // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T00:12:08Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T00:12:53Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>708</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199511-PROGR_199512</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_195_USA_USGS_Reston // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T15:48:10Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T15:48:16Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>710</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199382-PROGR_199383</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2964_20260916_MEX_Inde // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T17:27:55Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T17:28:40Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>714</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199454-PROGR_199455</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2967_20260917_AUS_Broome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:46:33Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T01:47:18Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>707</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199508-PROGR_199509</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_194_USA_Lincoln_Memorial // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T15:47:28Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T15:47:35Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>713</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199460-PROGR_199461</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2969_20260917_RUS_Khabarovsk // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:28:17Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T01:29:00Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>716</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_167755-PROGR_167756</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>IQ_Radiometry_SNOW_ANTARCTIC_4 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:59:57Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T02:00:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>711</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199379-PROGR_199380</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2965_20260916_CAN_Lillooet // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T18:58:29Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T18:59:14Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>715</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199457-PROGR_199458</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2968_20260917_AUS_Lavertonroome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T01:48:26Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T01:49:11Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>709</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199385-PROGR_199386</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2963_20260916_CAN_Portage_La_Prairie // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-17T17:21:26Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-17T17:22:11Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>718</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260917150857_093</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:13:50Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:13:54Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>721</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:39Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:43Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>723</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199468-PROGR_199469</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2971_20260917_MNG_Hovd // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T04:43:16Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T04:44:01Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>719</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:14:26Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:14:29Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>720</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:01Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:06Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>722</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:16:15Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:16:19Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>729</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199491-PROGR_199492</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2978_20260917_MRT_Tiris_Zemmour // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T11:18:28Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T11:19:13Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>726</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199482-PROGR_199483</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2975_20260917_JOR_Maan // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T08:01:57Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T08:02:43Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>727</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199479-PROGR_199480</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2974_20260917_ZMB_Southern // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T08:14:27Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T08:15:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>728</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199488-PROGR_199489</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2977_20260917_LBY_Wadi_ash_Shati // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T09:39:37Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T09:40:22Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>725</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199474-PROGR_199477</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2973_20260917_TKM_Mary // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T06:23:04Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T06:23:50Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>730</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199499-PROGR_199500</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2979_20260917_BRA_Bahia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T13:05:02Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T13:05:47Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>724</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199471-PROGR_199472</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2972_20260917_RUS_Jamalo-Nenekij // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T06:14:29Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T06:15:14Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>731</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199502-PROGR_199503</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2980_20260917_USA_Georgia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918152724_098</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T16:07:46Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T16:08:32Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-			</STATION>
-		</DOWNLOADING_PROG_PERIOD>
-	</DATA>
-</ASEO_INVENTORY_PLAN>
-</script>
-<script type="text/plain" data-name="INVP_T2V_20260918031127_275_DIC_20260918021131.xml"><?xml version="1.0" encoding="UTF-8"?>
-<ASEO_INVENTORY_PLAN>
-	<HEADER>
-		<GS_FAMILY>M12</GS_FAMILY>
-		<SATELLITE>T2V</SATELLITE>
-		<INTERFACE_SPECIFICATION>
-			<SCHEMA_NAME>aseo_inventory_plan.xsd</SCHEMA_NAME>
-			<SCHEMA_VERSION>1.0</SCHEMA_VERSION>
-		</INTERFACE_SPECIFICATION>
-		<PRODUCTION_DATE>2026-09-18T02:11:31Z</PRODUCTION_DATE>
-		<PROVIDER>
-		  <CENTER>MGS</CENTER>
-		</PROVIDER>
-		<CONSUMER>
-		  <CENTER>DIC</CENTER>
-		</CONSUMER>
-	 </HEADER>
-	<SPECIFIC_HEADER>
-		<INVENTORY_PLAN_ID>MGS_DIC_M12_IP_20260918044846_T2V_00_2026-09-18T02-11-31</INVENTORY_PLAN_ID>
-		<MISSION_PLAN_ID>MPLN_T2V_20260918031127_275_20260918021131</MISSION_PLAN_ID>
-	</SPECIFIC_HEADER>
-	<DATA>
-		<GLOBAL_PROG_PERIOD>
-  			<START>2026-09-18T03:13:51Z</START>
-  			<END>2026-09-19T04:26:08Z</END>
-		</GLOBAL_PROG_PERIOD>
-		<DOWNLOADING_PROG_PERIOD>
-			<DATES>
-				<START>2026-09-18T03:13:51Z</START>
-				<END>2026-09-19T04:26:08Z</END>
-	     	</DATES>
-			<PROG_PERIOD_TYPE>NOMINAL</PROG_PERIOD_TYPE>
-			<NB_STATIONS>1</NB_STATIONS>
-			<STATION>
-				<!-- Station   : VXB -->
-				<!-- InvCenter : DIC -->
-				<STATION_ID>DIC</STATION_ID>
-				<!-- =========================== -->
-				<!-- ====== DOWNLOAD PLAN ====== -->
-				<!-- =========================== -->
-				<PASS>
-					<ORBIT_NUMBER>275</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T03:13:51Z</START>
-						<END>2026-09-18T03:20:23Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918031127_275</EMP> -->
-					<NB_DATA>8</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>708</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199511-PROGR_199512</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>EG_69_195_USA_USGS_Reston // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:14:18Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:14:30Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>718</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196153-PROGR_196154</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690406_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690406_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:14:24Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:14:35Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>719</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:14:36Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:14:46Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>714</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199454-PROGR_199455</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2967_20260917_AUS_Broome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:16:14Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:18:26Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>711</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199379-PROGR_199380</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2965_20260916_CAN_Lillooet // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:16:58Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:10Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>709</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199385-PROGR_199386</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2963_20260916_CAN_Portage_La_Prairie // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:17:42Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:54Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>721</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:26Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:19:59Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>720</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T03:18:30Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T03:20:03Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>301</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T04:48:41Z</START>
-						<END>2026-09-18T04:53:23Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918031127_275</EMP> -->
-					<NB_DATA>3</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>722</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199468-PROGR_199469</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2971_20260917_MNG_Hovd // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:48:46Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:50:59Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>715</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199457-PROGR_199458</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2968_20260917_AUS_Lavertonroome // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:49:31Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:51:43Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>712</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199451-PROGR_199452</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2966_20260917_AUS_Goodooga // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T04:50:14Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T04:52:27Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>98</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-18T15:26:36Z</START>
-						<END>2026-09-18T15:35:31Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918044956_301</EMP> -->
-					<NB_DATA>8</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>728</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199491-PROGR_199492</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2978_20260917_MRT_Tiris_Zemmour // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:26:41Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:30:23Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>727</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199488-PROGR_199489</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2977_20260917_LBY_Wadi_ash_Shati // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:27:25Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:31:07Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>725</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199482-PROGR_199483</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2975_20260917_JOR_Maan // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:28:09Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:31:51Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>724</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199474-PROGR_199477</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2973_20260917_TKM_Mary // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:28:54Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:32:36Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>729</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199499-PROGR_199500</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2979_20260917_BRA_Bahia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:29:38Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:33:20Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>726</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199479-PROGR_199480</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2974_20260917_ZMB_Southern // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:30:22Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:34:04Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>723</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199471-PROGR_199472</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2972_20260917_RUS_Jamalo-Nenekij // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:31:06Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:34:48Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>713</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199460-PROGR_199461</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2969_20260917_RUS_Khabarovsk // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-18T15:31:50Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-18T15:35:31Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>280</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-19T03:28:36Z</START>
-						<END>2026-09-19T03:31:59Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260918152724_098</EMP> -->
-					<NB_DATA>1</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>731</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199514-PROGR_199515</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2981_20260917_CAN_Manitoba_240Km // ProgR-WC_69_2981_20260917_CAN_Manitoba_240Km</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:28:52Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:30:27Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<PASS>
-					<ORBIT_NUMBER>280</ORBIT_NUMBER>
-					<DATES>
-						<START>2026-09-19T03:31:59Z</START>
-						<END>2026-09-19T03:39:17Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-<!--				<EMP>T2V_20260919032945_280</EMP> -->
-					<NB_DATA>8</NB_DATA>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>733</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199373-PROGR_199374</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260916_FY690440_TH2 // ProgR-mmgsimg_ACQ_20260916_FY690440_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:33:30Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:33:49Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>732</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199373-PROGR_199374</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260916_FY690440_TH2 // ProgR-mmgsimg_ACQ_20260916_FY690440_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:33:36Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:33:54Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>735</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_195805-PROGR_195806</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>INT_69_431_20260618_ACQ_FY690338_TH2_MUT // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:33:42Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:34:00Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>736</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_197236-PROGR_197237</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260818_FY690421_TH2 // ProgR-mmgsimg_ACQ_20260818_FY690421_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:34:01Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:34:11Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>734</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_189551-PROGR_189552</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>INT_69_425_20260512_ACQ_FY690328_TH2_MUT // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:34:06Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:34:16Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>730</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199502-PROGR_199503</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2980_20260917_USA_Georgia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:36:19Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:37:48Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>737</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_190767-PROGR_190768</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>SPC_69_087_DMCR_03 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:37:04Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:38:08Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- DOWNLOAD -->
-						<DATASTRIP_ON_BOARD_ID>738</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_190799-PROGR_190800</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>SPC_69_090_DMCR_06 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<DWL_BEGIN>2026-09-19T03:37:24Z</DWL_BEGIN> -->
-<!--						<DWL_END>2026-09-19T03:38:19Z</DWL_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-				<!-- ===== ACQUISITION PLAN ===== -->
-				<!-- ============================ -->
-				<PASS>
-					<ORBIT_NUMBER>999</ORBIT_NUMBER>
-					<DATES>
-			  			<START>2026-09-18T03:13:51Z</START>
-			  			<END>2026-09-19T04:26:08Z</END>
-					</DATES>
-					<PROCESSING_CENTER>DIC</PROCESSING_CENTER>
-					<NB_DATA>20</NB_DATA>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>722</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199468-PROGR_199469</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2971_20260917_MNG_Hovd // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T04:43:16Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T04:44:01Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>719</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:14:32Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:14:36Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>720</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196145-PROGR_196146</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690407_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690407_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:08Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>721</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_196141-PROGR_196142</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260804_FY690405_TH2_MUT // ProgR-mmgsimg_ACQ_20260804_FY690405_TH2_MUT</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918031127_275</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T03:15:48Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T03:15:52Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>726</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199479-PROGR_199480</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2974_20260917_ZMB_Southern // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T08:14:27Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T08:15:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>727</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199488-PROGR_199489</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2977_20260917_LBY_Wadi_ash_Shati // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T09:39:37Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T09:40:22Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>724</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199474-PROGR_199477</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2973_20260917_TKM_Mary // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T06:23:04Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T06:23:50Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>725</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199482-PROGR_199483</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2975_20260917_JOR_Maan // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T08:01:57Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T08:02:43Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>728</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199491-PROGR_199492</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2978_20260917_MRT_Tiris_Zemmour // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T11:18:28Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T11:19:13Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>729</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199499-PROGR_199500</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2979_20260917_BRA_Bahia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T13:05:02Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T13:05:47Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>723</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199471-PROGR_199472</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2972_20260917_RUS_Jamalo-Nenekij // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918044956_301</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T06:14:29Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T06:15:14Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>731</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199514-PROGR_199515</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2981_20260917_CAN_Manitoba_240Km // ProgR-WC_69_2981_20260917_CAN_Manitoba_240Km</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918152724_098</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T17:39:15Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T17:39:58Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>730</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199502-PROGR_199503</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>WC_69_2980_20260917_USA_Georgia // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>STRIP</ACQ_TYPE>
-<!--						<EMP>T2V_20260918152724_098</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-18T16:07:46Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-18T16:08:32Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>732</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199373-PROGR_199374</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260916_FY690440_TH2 // ProgR-mmgsimg_ACQ_20260916_FY690440_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918152724_098</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:31:21Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:31:26Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>733</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_199373-PROGR_199374</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260916_FY690440_TH2 // ProgR-mmgsimg_ACQ_20260916_FY690440_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260918152724_098</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:31:59Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:32:05Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>734</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_189551-PROGR_189552</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>INT_69_425_20260512_ACQ_FY690328_TH2_MUT // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260919032945_280</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:32:34Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:32:38Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>738</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_190799-PROGR_190800</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>SPC_69_090_DMCR_06 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260919032945_280</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:35:41Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:35:51Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>736</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>URGENT</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_197236-PROGR_197237</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>mmgsimg_ACQ_20260818_FY690421_TH2 // ProgR-mmgsimg_ACQ_20260818_FY690421_TH2</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260919032945_280</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:33:40Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:33:44Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>737</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_190767-PROGR_190768</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>SPC_69_087_DMCR_03 // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260919032945_280</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:34:52Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:35:12Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-					<DATASTRIP>
-						<!-- ACQUISITION -->
-						<DATASTRIP_ON_BOARD_ID>735</DATASTRIP_ON_BOARD_ID>
-						<INV_PRIORITY>ROUTINE</INV_PRIORITY>
-						<PROG_REQUEST_ID>DIR_195805-PROGR_195806</PROG_REQUEST_ID>
-						<PROG_REQUEST_NAME>INT_69_431_20260618_ACQ_FY690338_TH2_MUT // ProgR-T2V-1</PROG_REQUEST_NAME>
-						<ACQ_PARAM>
-							<ACQ_TYPE>POLYGON</ACQ_TYPE>
-<!--						<EMP>T2V_20260919032945_280</EMP> -->
-<!--						<ACQ_BEGIN>2026-09-19T03:33:03Z</ACQ_BEGIN> -->
-<!--						<ACQ_END>2026-09-19T03:33:08Z</ACQ_END> -->
-						</ACQ_PARAM>
-					</DATASTRIP>
-				</PASS>
-				<!-- ============================ -->
-			</STATION>
-		</DOWNLOADING_PROG_PERIOD>
-	</DATA>
-</ASEO_INVENTORY_PLAN>
-</script></div>
+<div id="seed" hidden></div>
 <script>
+/* ===== เริ่มนำเข้าใหม่: ล้างข้อมูลเก่าที่ค้างในเครื่องนี้ 1 ครั้ง (แผน XML, Planning Orders, ค่าที่กรอก, Submit to IGS, คิวซิงก์) ===== */
+(function(){const F="theos2_blank_reset_20261205";
+  try{
+    if(localStorage.getItem(F))return;
+    ["theos2_tracker_meta_v1","theos2_tracker_plans_v1","theos2_orders_v1","theos2_orders_done_v1","theos2_tracker_outbox_v1",
+     "theos2_tracker_tblhash_v1","theos2_tracker_backup_v1","theos2_igs_mig_v1"].forEach(k=>localStorage.removeItem(k));
+    let g={};try{g=JSON.parse(localStorage.getItem("theos2_tracker_gs_v2")||"{}")||{};}catch(e){}
+    localStorage.setItem("theos2_tracker_gs_v2",JSON.stringify({url:g.url||"",token:g.token||"",by:g.by||"",auto:g.auto!==false}));
+    localStorage.setItem(F,"1");
+  }catch(e){}
+})();
 /* ============ helpers ============ */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2643,6 +691,7 @@ function filesByYearMonth(chip){
 
 /* ============ rows for the active selection ============ */
 function activeEmps(){
+  if(ALLMODE)return MERGED.empList.map(e=>({emp:e,plan:MERGED.owner[e].plan,data:MERGED.owner[e].data}));   /* snapshot ขึ้น Google Sheet: ทุกแผน ไม่ขึ้นกับตัวกรอง */
   const sel=$("#fPlan").value;
   if(sel){const pl=PLANS.find(p=>p.planId===sel);
     return Object.keys(pl.emps).sort().map(e=>({emp:e,plan:pl,data:pl.emps[e]}));}
@@ -2650,44 +699,11 @@ function activeEmps(){
   return MERGED.empList.filter(e=>!ok||ok.has(planDate(MERGED.owner[e].plan)))
     .map(e=>({emp:e,plan:MERGED.owner[e].plan,data:MERGED.owner[e].data}));
 }
-/* ============ ชุดข้อมูลเดียวกัน (Dataset key) ============
-   Cloud Cover / Incidence Angle / Area เก็บและแสดงตาม "ชุดข้อมูล" ซึ่งต้องตรงกันทั้ง 5 ค่า:
-   ON_BOARD_ID + INVP Start + INVP End + ACQ Start + Request Name
-   (เดิมใช้ ON_BOARD_ID อย่างเดียว ทำให้ ID ที่ซ้ำกันได้ค่าของชุดอื่นไปแสดงทั้งที่ยังไม่ได้นำเข้า XML ของชุดนั้น) */
-const T19=s=>{const m=String(s||"").match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})/);return m?m[1]+"T"+m[2]:"";};
-const tSec=s=>{const x=T19(s);return x?Date.parse(x+"Z")/1000:NaN;};
-const nearT=(a,b)=>{const x=tSec(a),y=tSec(b);return isFinite(x)&&isFinite(y)&&Math.abs(x-y)<=1;};   /* เวลาต่างกันไม่เกิน 1 วินาที (เศษวินาทีใน XML) ถือว่าตรงกัน */
-const reqN=s=>stripNSDC(String(s||"").split("//")[0].trim()).replace(/_NSDC_[A-Za-z0-9]+$/i,"").trim().toLowerCase();
-function hash36(s){let a=0x811c9dc5,b=0x9e3779b9;
-  for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a^=c;a=Math.imul(a,16777619);b=Math.imul(b^c,0x85ebca6b);b^=b>>>13;}
-  return (a>>>0).toString(36)+(b>>>0).toString(36);}
-const dsKey=(id,req,s,e,a)=>id?id+"-"+hash36([reqN(req),T19(s),T19(e),T19(a)].join("|")):"";
-let KIX={acq:{},dl:{}};
-function buildKeyIndex(){
-  const acq={},dl={};
-  PLANS.forEach(pl=>Object.values(pl.emps).forEach(d=>{
-    d.acq.forEach(r=>{(acq[r.id+"|"+reqN(r.req)]=acq[r.id+"|"+reqN(r.req)]||[]).push({st:pl.stamp,b:r.b});});
-    d.passes.forEach(ps=>ps.rows.forEach(r=>{(dl[r.id+"|"+reqN(r.req)]=dl[r.id+"|"+reqN(r.req)]||[]).push({st:pl.stamp,s:ps.start,e:ps.end,orbit:ps.orbit});}));
-  }));
-  KIX={acq,dl};
-}
-function pickByStamp(arr,st,before){
-  if(!arr||!arr.length)return null;
-  const s=[...arr].sort((x,y)=>(x.st||"").localeCompare(y.st||""));
-  if(before){const c=s.filter(x=>(x.st||"")<=st);return c.length?c[c.length-1]:s[0];}
-  const c=s.filter(x=>(x.st||"")>=st);return c.length?c[0]:s[s.length-1];}
-const pickAcq=(id,req,st)=>pickByStamp(KIX.acq[id+"|"+reqN(req)],st,true);
-const pickDl=(id,req,st)=>pickByStamp(KIX.dl[id+"|"+reqN(req)],st,false);
-/* แถว Downlink: INVP Start/End = เวลา pass · ACQ Start = ACQ_BEGIN ของ ID + Request Name เดียวกัน */
-const dwlDk=(r,ps,pl)=>{const a=pickAcq(r.id,r.req,pl.stamp);return dsKey(r.id,r.req,ps.start,ps.end,a?a.b:"");};
-/* แถว Acquisition: ACQ Start = ACQ_BEGIN ของแถวเอง · INVP Start/End = pass ที่ดาวน์โหลดแถวนี้ (ถ้ายังไม่ดาวน์โหลดจะว่าง) */
-const acqDk=(r,pl,d)=>{const x=d||pickDl(r.id,r.req,pl.stamp);return dsKey(r.id,r.req,x?x.s:"",x?x.e:"",r.b);};
-
 function buildRows(){
   const dwl=[],acq=[],dwlNone=[],acqNone=[],dlIndex={};
   const list=activeEmps();
   list.forEach(({emp,plan,data})=>data.passes.forEach(ps=>ps.rows.forEach(r=>{
-    if(!dlIndex[r.id])dlIndex[r.id]={orbit:ps.orbit,emp,s:ps.start,e:ps.end,req:r.req};})));
+    if(!dlIndex[r.id])dlIndex[r.id]={orbit:ps.orbit,emp};})));
   list.forEach(({emp,plan,data})=>{
     const h=MERGED.history[emp]||[];
     const status=h.length>1&&h[h.length-1].planId===plan.planId?"แทนที่แล้ว":(h.length>1?"เวอร์ชันเก่า":"ครั้งแรก");
@@ -2700,28 +716,28 @@ function buildRows(){
     [...data.passes].sort((a,b)=>(a.start||"").localeCompare(b.start||"")).forEach(ps=>{
       [...ps.rows].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
         dwl.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,pStart:ps.start,pEnd:ps.end,pQty:ps.qty,
-          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty,dk:dwlDk(r,ps,plan)});});});
+          pOrbit:ps.orbit,id:r.id,req:r.req,b:r.b,e:r.e,acqQty});});});
     [...data.acq].sort((a,b)=>(+a.id)-(+b.id)).forEach(r=>{
       const d=dlIndex[r.id];
       acq.push({plan:plan.planId,pkey:plan.key,orbit:plan.orbit,emp,status,acqQty,id:r.id,req:r.req,b:r.b,e:r.e,
-        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:"",dk:acqDk(r,plan,(d&&reqN(d.req)===reqN(r.req))?d:null)});});
+        dwlOrbit:d?d.orbit:"",pOrbit:d?d.orbit:""});});
   });
   return{dwl,acq,dwlNone,acqNone};
 }
 
 /* ============ manual / status data (saved in this browser) ============ */
 /* cuf   : ON_BOARD_ID -> "Failed" | "Production"   (manual override; otherwise automatic:
-           Waiting until Cloud Cover AND Incidence Angle are filled, then OK)
+           Waiting until Cloud Cover, Incidence Angle, Area AND Data Strip are all filled, then OK)
    cloud : ON_BOARD_ID -> cloud cover % (string)
    inc   : ON_BOARD_ID -> incidence angle (string)
    mp    : plan key    -> "Expired"          (manual override; absent = automatic) */
 const META_KEY="theos2_tracker_meta_v1";
-let META={cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{}};
+let META={cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}};
 let MPC={};   // per-render cache of automatic plan status
 function loadMeta(){
   try{const m=JSON.parse(localStorage.getItem(META_KEY)||"null");
-    if(m&&typeof m==="object")META=Object.assign({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{}},m);
-    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed"&&META.cuf[k]!=="Production")delete META.cuf[k];});}
+    if(m&&typeof m==="object")META=Object.assign({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}},m);
+    Object.keys(META.cuf).forEach(k=>{if(META.cuf[k]!=="Failed")delete META.cuf[k];});   /* Production มาจากการติ๊ก Submit to IGS เท่านั้น */}
   catch(err){console.error("อ่านสถานะที่บันทึกไว้ไม่สำเร็จ",err);}
 }
 function saveMeta(){
@@ -2729,17 +745,17 @@ function saveMeta(){
   catch(err){console.error("บันทึกสถานะไม่สำเร็จ",err);}
 }
 function setMeta(kind,id,val){
-  if(!id)return;
   if(val===null||val===undefined||val==="")delete META[kind][id]; else META[kind][id]=val;
   saveMeta();
 }
-/* auto: Production as soon as a Data Strip is filled in; otherwise Waiting -> OK */
-const hasDstrip=r=>String(META.dstrip[r.id]??"").trim()!=="";
-const cufAuto=r=>hasDstrip(r)?"Production":(META.cloud[r.dk||""]!==undefined&&META.inc[r.dk||""]!==undefined)?"OK":"Waiting";
-const cufOf=r=>(META.cuf[r.id]==="Failed"||META.cuf[r.id]==="Production")?META.cuf[r.id]:cufAuto(r);
-/* cloud / inc / area = ตามชุดข้อมูล (r.dk) · remark / dstrip / cuf = ตาม ON_BOARD_ID เหมือนเดิม */
-const NUMK={cloud:1,inc:1,area:1};
-const metaVal=(kind,r)=>(NUMK[kind]?META[kind][r.dk||""]:META[kind][r.id])??"";
+/* auto: Production as soon as "Submit to IGS" is checked; otherwise Waiting -> OK */
+const hasIgs=r=>!!META.igs[r.id];
+const hasDs=r=>META.dstrip[r.id]!==undefined&&String(META.dstrip[r.id]).trim()!=="";
+/* OK only when Cloud Cover + Incidence Angle + Area + Data Strip are all filled (e.g. imported from Planning Orders) */
+const cufFilled=r=>META.cloud[r.id]!==undefined&&META.inc[r.id]!==undefined&&META.area[r.id]!==undefined&&hasDs(r);
+const cufAuto=r=>hasIgs(r)?"Production":cufFilled(r)?"OK":"Waiting";
+const cufOf=r=>META.cuf[r.id]==="Failed"?"Failed":cufAuto(r);   /* Production = ติ๊ก Submit to IGS เท่านั้น */
+const metaVal=(kind,r)=>META[kind][r.id]??"";
 /* Status MP: Executing (default when a plan is imported) -> Completed when every
    datastrip of the plan has Status CUF = OK or Production; Expired is chosen manually. */
 function mpAuto(pkey){
@@ -2748,24 +764,23 @@ function mpAuto(pkey){
   if(pl){
     let emps=Object.keys(pl.emps).filter(e=>MERGED.owner[e]&&MERGED.owner[e].plan===pl);
     if(!emps.length)emps=Object.keys(pl.emps);
-    const items=new Map();
+    const ids=new Set();
     emps.forEach(e=>{const d=pl.emps[e];
-      d.passes.forEach(ps=>ps.rows.forEach(r=>items.set(r.id,{id:r.id,dk:dwlDk(r,ps,pl)})));
-      d.acq.forEach(r=>{if(!items.has(r.id))items.set(r.id,{id:r.id,dk:acqDk(r,pl)});});});
-    if(items.size&&[...items.values()].every(x=>{const c=cufOf(x);return c==="OK"||c==="Production";}))res="Completed";
+      d.passes.forEach(ps=>ps.rows.forEach(r=>ids.add(r.id)));
+      d.acq.forEach(r=>ids.add(r.id));});
+    if(ids.size&&[...ids].every(id=>{const c=cufOf({id});return c==="OK"||c==="Production";}))res="Completed";
   }
   return MPC[pkey]=res;
 }
 const mpStatus=pkey=>META.mp[pkey]==="Expired"?"Expired":mpAuto(pkey);
 const cufSel=r=>{const v=cufOf(r),auto=cufAuto(r);
-  return `<select class="st ${v.toLowerCase()}" data-cuf="${esc(r.id)}" data-dk="${esc(r.dk||"")}" aria-label="Status CUF">`+
-    `<option value="auto"${(v!=="Failed"&&!(v==="Production"&&auto!=="Production"))?" selected":""}>${auto}</option>`+
-    (auto!=="Production"?`<option value="Production"${v==="Production"?" selected":""}>Production</option>`:"")+
+  return `<select class="st ${v.toLowerCase()}" data-cuf="${esc(r.id)}" aria-label="Status CUF">`+
+    `<option value="auto"${v!=="Failed"?" selected":""}>${auto}</option>`+
     `<option value="Failed"${v==="Failed"?" selected":""}>Failed</option></select>`;};
 /* update Status CUF / Status MP dropdowns in place (keeps focus in the number box being typed) */
 function refreshStatusCells(){
   MPC={};
-  document.querySelectorAll("#tbody select[data-cuf]").forEach(s=>{s.outerHTML=cufSel({id:s.dataset.cuf,dk:s.dataset.dk});});
+  document.querySelectorAll("#tbody select[data-cuf]").forEach(s=>{s.outerHTML=cufSel({id:s.dataset.cuf});});
   document.querySelectorAll("#tbody select[data-mp]").forEach(s=>{s.outerHTML=mpSel(s.dataset.mp);});
 }
 const mpSel=pkey=>{const st=mpStatus(pkey),auto=mpAuto(pkey);
@@ -2777,16 +792,18 @@ const area2=v=>{const n=parseFloat(v);return isFinite(n)?n.toFixed(2):String(v??
 const fmtArea=v=>{const n=parseFloat(v);return isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):String(v??"");};
 const remarkIn=r=>`<textarea class="rmk-in" rows="1" spellcheck="false" data-remark data-id="${esc(r.id)}" placeholder="—" aria-label="Remark">${esc(metaVal("remark",r))}</textarea>`;
 const dstripIn=r=>`<input class="ds-in" type="text" spellcheck="false" autocomplete="off" data-dstrip data-id="${esc(r.id)}" value="${esc(metaVal("dstrip",r))}" placeholder="—" aria-label="Data Strip">`;
+const igsCb=r=>`<input class="igs-cb" type="checkbox" data-igs data-id="${esc(r.id)}"${META.igs[r.id]?" checked":""} aria-label="Submit to IGS">`;
+const igsTxt=r=>META.igs[r.id]?"Yes":"";
 function autosizeRemarks(){document.querySelectorAll("#tbody textarea.rmk-in").forEach(a=>{a.style.height="auto";a.style.height=a.scrollHeight+"px";});}
 const numIn=(kind,r)=>kind==="area"
-  ?`<input class="num-in" type="text" inputmode="decimal" autocomplete="off" data-num="area" data-id="${esc(r.dk||"")}" value="${esc(fmtArea(metaVal("area",r)))}" placeholder="—" aria-label="Area (km2)">`
-  :`<input class="num-in" type="number" step="any" ${kind==="cloud"?'min="0" max="100" ':""}data-num="${kind}" data-id="${esc(r.dk||"")}" value="${esc(metaVal(kind,r))}" placeholder="—" aria-label="${kind==="cloud"?"Cloud Cover (%)":"Incidence Angle"}">`;
+  ?`<input class="num-in" type="text" inputmode="decimal" autocomplete="off" data-num="area" data-id="${esc(r.id)}" value="${esc(fmtArea(metaVal("area",r)))}" placeholder="—" aria-label="Area (km2)">`
+  :`<input class="num-in" type="number" step="any" ${kind==="cloud"?'min="0" max="100" ':""}data-num="${kind}" data-id="${esc(r.id)}" value="${esc(metaVal(kind,r))}" placeholder="—" aria-label="${kind==="cloud"?"Cloud Cover (%)":"Incidence Angle"}">`;
 function renderCloudMeters(){
   /* fixed bands are (low, high] ; the first band includes 0 */
   const bands=[["0 – 10 %",-1,10],["&gt; 10 – 20 %",10,20],["&gt; 20 – 30 %",20,30],
                ["&gt; 30 – 40 %",30,40],["&gt; 40 – 50 %",40,50],["อื่น ๆ (&gt; 50 %)",50,Infinity]];
   const cnt=bands.map(()=>0);let filled=0;const n=ROWS.dwl.length;
-  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.dk]);
+  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.id]);
     if(!isFinite(v))return;
     filled++;
     for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){cnt[i]++;break;}}});
@@ -2801,7 +818,7 @@ function renderCloudCustom(){
   const hasF=isFinite(f),hasT=isFinite(t),out=$("#ccCount");
   if(!hasF&&!hasT){out.innerHTML="—";return;}
   let c=0;
-  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.dk]);
+  ROWS.dwl.forEach(r=>{const v=parseFloat(META.cloud[r.id]);
     if(!isFinite(v))return;
     if(hasF&&v<f)return;
     if(hasT&&v>t)return;
@@ -2814,11 +831,11 @@ $("#ccTo").addEventListener("input",renderCloudCustom);
 /* ============ view config ============ */
 const VIEWS={
   dwl:{label:"Downlink",suffix:"_Downlink",grp:[3,8],
-    cols:["Mission Plan","Status MP","Orbit","EMP","Start","END","Download\n(Qty)","Orbit\nDownload","Status CUF","ON_BOARD_ID","Downlink REQUEST_NAME","DWL_BEGIN","DWL_END","Cloud Cover\n(%)","Incidence Angle","Area\nkm2","Data Strip","Remark"],
-    arr:r=>[r.plan,mpStatus(r.pkey),r.orbit,r.emp,fmt(r.pStart),fmt(r.pEnd),r.pQty,r.pOrbit,cufOf(r),r.id,r.req,fmt(r.b),fmt(r.e),metaVal("cloud",r),metaVal("inc",r),area2(metaVal("area",r)),metaVal("dstrip",r),metaVal("remark",r)]},
+    cols:["Mission Plan","Status MP","Orbit","EMP","Start","END","Download\n(Qty)","Orbit\nDownload","Status CUF","ON_BOARD_ID","Downlink REQUEST_NAME","DWL_BEGIN","DWL_END","Cloud Cover\n(%)","Incidence Angle","Area\nkm2","Data Strip","Submit to IGS","Remark"],
+    arr:r=>[r.plan,mpStatus(r.pkey),r.orbit,r.emp,fmt(r.pStart),fmt(r.pEnd),r.pQty,r.pOrbit,cufOf(r),r.id,r.req,fmt(r.b),fmt(r.e),metaVal("cloud",r),metaVal("inc",r),area2(metaVal("area",r)),metaVal("dstrip",r),igsTxt(r),metaVal("remark",r)]},
   acq:{label:"Acquisitions",suffix:"_ACQ",grp:[3,4,5],
-    cols:["Mission Plan","Status MP","Orbit","EMP","ACQ (Qty)","Status CUF","ON_BOARD_ID","ACQ_Request Name","ACQ_BEGIN","ACQ_END","Downlink ORBIT","Data Strip"],
-    arr:r=>[r.plan,mpStatus(r.pkey),r.orbit,r.emp,r.acqQty,cufOf(r),r.id,r.req,fmt(r.b),fmt(r.e),r.dwlOrbit||"ยังไม่ดาวน์โหลด",metaVal("dstrip",r)]}
+    cols:["Mission Plan","Status MP","Orbit","EMP","ACQ (Qty)","Status CUF","ON_BOARD_ID","ACQ_Request Name","ACQ_BEGIN","ACQ_END","Downlink ORBIT","Data Strip","Submit to IGS"],
+    arr:r=>[r.plan,mpStatus(r.pkey),r.orbit,r.emp,r.acqQty,cufOf(r),r.id,r.req,fmt(r.b),fmt(r.e),r.dwlOrbit||"ยังไม่ดาวน์โหลด",metaVal("dstrip",r),igsTxt(r)]}
 };
 /* Remark sheet: every datastrip that has a Remark filled in (any Status CUF) */
 VIEWS.rmk={label:"Remark",suffix:"_Remark",grp:[],
@@ -2837,8 +854,8 @@ VIEWS.nodl={label:"No Downlink",suffix:"_NoDownlink",grp:[],
   cols:["Mission Plan\n(Date)","Orbit","EMP","ON_BOARD_ID","ACQ_Request Name","ACQ_BEGIN","ACQ_END","Downlink ORBIT"],
   arr:r=>[r.pdate,r.orbit,r.emp,r.id,r.req,fmt(r.b),fmt(r.e),"ยังไม่ดาวน์โหลด"]};
 ["dwl","acq"].forEach(k=>{const f=VIEWS[k].arr;VIEWS[k].arr=r=>r.empty?
-  (k==="dwl"?[r.plan,mpStatus(r.pkey),r.orbit,r.emp,"","","0","","","","ไม่มี Downlink","","","","","","",""]
-           :[r.plan,mpStatus(r.pkey),r.orbit,r.emp,"0","","","ไม่มี Acquisitions","","","",""]):f(r);});
+  (k==="dwl"?[r.plan,mpStatus(r.pkey),r.orbit,r.emp,"","","0","","","","ไม่มี Downlink","","","","","","","",""]
+           :[r.plan,mpStatus(r.pkey),r.orbit,r.emp,"0","","","ไม่มี Acquisitions","","","","",""]):f(r);});
 let TAB="dwl",ROWS={dwl:[],acq:[],dwlNone:[],acqNone:[]},VIEW=[];
 const planDateFmt=k=>{const p=PLANS.find(x=>x.key===k);const d=p?planDate(p):"";
   return d.length===8?d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6,8):d;};
@@ -2849,19 +866,19 @@ function acqLookup(id){let hit=null;
 function prodRows(){
   const out=[],seen=new Set();
   ROWS.acq.forEach(r=>{if(cufOf(r)!=="Production")return;seen.add(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp,dk:r.dk});});
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
   ROWS.dwl.forEach(r=>{if(cufOf(r)!=="Production"||seen.has(r.id))return;seen.add(r.id);
     const h=acqLookup(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp,dk:r.dk});});
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp});});
   return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
 }
 function waitRows(){
   const out=[],seen=new Set();
   ROWS.acq.forEach(r=>{if(cufOf(r)!=="Waiting")return;seen.add(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp,dk:r.dk});});
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.dwlOrbit||"",id:r.id,req:r.req,b:r.b,e:r.e,emp:r.emp});});
   ROWS.dwl.forEach(r=>{if(cufOf(r)!=="Waiting"||seen.has(r.id))return;seen.add(r.id);
     const h=acqLookup(r.id);
-    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp,dk:r.dk});});
+    out.push({pdate:planDateFmt(r.pkey),pOrbit:r.pOrbit||"",id:r.id,req:(h&&h.r.req)||r.req,b:h?h.r.b:"",e:h?h.r.e:"",emp:r.emp});});
   return out.sort((a,b)=>(a.pdate||"").localeCompare(b.pdate||"")||(+a.id)-(+b.id));
 }
 function nodlRows(){
@@ -2885,8 +902,8 @@ function rmkRows(){
 /* ============ resizable columns ============ */
 const COLW_KEY="theos2_tracker_colw_v1",MINW=56;
 const DEFW={
-  dwl:[180,112,70,150,104,104,92,96,112,104,300,104,104,104,112,132,200,260],
-  acq:[180,112,70,150,92,112,104,300,104,104,136,200],
+  dwl:[180,112,70,150,104,104,92,96,112,104,300,104,104,104,112,132,200,96,260],
+  acq:[180,112,70,150,92,112,104,300,104,104,136,200,96],
   rmk:[130,100,120,320,150,150,340],
   prod:[130,100,120,320,150,150,240],
   nodl:[130,70,150,120,320,150,150,150],
@@ -2897,7 +914,8 @@ function loadColW(){
   let s={};try{s=JSON.parse(localStorage.getItem(COLW_KEY)||"{}")||{};}catch(err){console.error(err);}
   if(!s._swap&&Array.isArray(s.dwl)&&(s.dwl.length===17||s.dwl.length===18)){   /* Data Strip now sits before Remark */
     const a=s.dwl;s.dwl=a.slice(0,16).concat([a[17]??DEFW.dwl[16],a[16]]);}
-  COLW._swap=1;
+  if(!s._igs&&Array.isArray(s.dwl)&&s.dwl.length===18)s.dwl=s.dwl.slice(0,17).concat([96],s.dwl.slice(17));   /* new Submit to IGS column */
+  COLW._swap=1;COLW._igs=1;
   Object.keys(DEFW).forEach(k=>{const a=s[k];
     const b=(Array.isArray(a)&&a.length<DEFW[k].length)?a.concat(DEFW[k].slice(a.length)):a;   /* keep saved widths when a column is added */
     COLW[k]=(Array.isArray(b)&&b.length===DEFW[k].length&&b.every(n=>isFinite(n)&&n>=MINW))?b.slice():DEFW[k].slice();});
@@ -3037,7 +1055,7 @@ function renderAreaMeters(){
   const order={},sum={},filled={},total={};let all=0,allFilled=0;
   ROWS.dwl.forEach(r=>{const c=reqCategory(r.req);
     if(c){order[c]=(order[c]||0)+1;total[c]=(total[c]||0)+1;}
-    const v=parseFloat(META.area[r.dk]);
+    const v=parseFloat(META.area[r.id]);
     if(!isFinite(v))return;
     all+=v;allFilled++;
     if(c){sum[c]=(sum[c]||0)+v;filled[c]=(filled[c]||0)+1;}});
@@ -3103,7 +1121,7 @@ function render(){
   {const sc=$("#sortclear"),ss=SORT[TAB];
    if(ss){sc.hidden=false;sc.textContent="ล้างการเรียงลำดับ ("+SORTLBL[ss.key]+" "+(ss.dir>0?"▲":"▼")+")";}else sc.hidden=true;}
   const tb=$("#tbody"),n=cfg.cols.length;
-  if(!VIEW.length){tb.innerHTML=`<tr><td colspan="${n}" class="empty">${TAB==="wait"?"ไม่มีรายการที่ Status CUF = Waiting — ทุกรายการกรอก Cloud Cover และ Incidence Angle ครบแล้ว":TAB==="rmk"?"ยังไม่มีรายการที่กรอก Remark — พิมพ์ในช่อง Remark ของแท็บ Downlink หรือ Acquisitions แล้วรายการจะแสดงที่นี่":TAB==="nodl"?"ไม่มีรายการที่ยังไม่ดาวน์โหลด — ทุก Acquisition ถูกดาวน์โหลดแล้ว":TAB==="prod"?"ยังไม่มีรายการที่ Status CUF = Production — เลือก Production ในช่อง Status CUF ของแท็บ Downlink หรือ Acquisitions แล้วรายการจะแสดงที่นี่":"ไม่พบข้อมูลตามเงื่อนไขที่เลือก — ล้างคำค้นหรือตัวกรองเพื่อดูทั้งหมด"}</td></tr>`;
+  if(!VIEW.length){tb.innerHTML=`<tr><td colspan="${n}" class="empty">${TAB==="wait"?"ไม่มีรายการที่ Status CUF = Waiting — ทุกรายการกรอก Cloud Cover, Incidence Angle, Area และ Data Strip ครบแล้ว":TAB==="rmk"?"ยังไม่มีรายการที่กรอก Remark — พิมพ์ในช่อง Remark ของแท็บ Downlink หรือ Acquisitions แล้วรายการจะแสดงที่นี่":TAB==="nodl"?"ไม่มีรายการที่ยังไม่ดาวน์โหลด — ทุก Acquisition ถูกดาวน์โหลดแล้ว":TAB==="prod"?"ยังไม่มีรายการที่ Status CUF = Production — เลือก Production ในช่อง Status CUF ของแท็บ Downlink หรือ Acquisitions แล้วรายการจะแสดงที่นี่":"ไม่พบข้อมูลตามเงื่อนไขที่เลือก — ล้างคำค้นหรือตัวกรองเพื่อดูทั้งหมด"}</td></tr>`;
     $("#rowcount").textContent="0 แถว";return;}
   if(TAB==="nodl"){
     const dash='<span class="dash">—</span>';
@@ -3156,8 +1174,8 @@ function render(){
       if(r.empty){
         const dash='<span class="dash">—</span>';
         if(TAB==="dwl")html+=`<td class="pass">${dash}</td><td class="pass">${dash}</td><td class="pass num qty">0</td><td class="pass num">${dash}</td>`+
-          `<td class="grp" colspan="10"><span class="pill no">ไม่มี Downlink</span></td>`;
-        else html+=`<td class="num emp grp qty">0</td><td class="grp" colspan="7"><span class="pill no">ไม่มี Acquisitions</span></td>`;
+          `<td class="grp" colspan="11"><span class="pill no">ไม่มี Downlink</span></td>`;
+        else html+=`<td class="num emp grp qty">0</td><td class="grp" colspan="8"><span class="pill no">ไม่มี Acquisitions</span></td>`;
         html+="</tr>";return;
       }
       if(TAB==="dwl"){
@@ -3169,12 +1187,12 @@ function render(){
           html+=`<td class="pass num" rowspan="${s}">${esc(r.pOrbit)}</td>`;}
         html+=`<td class="grp">${cufSel(r)}</td><td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):'<span class="dash">—</span>'}</td>`+
               `<td class="m">${esc(fmt(r.b))||'<span class="dash">—</span>'}</td><td class="m">${esc(fmt(r.e))||'<span class="dash">—</span>'}</td>`+
-              `<td class="num">${numIn("cloud",r)}</td><td class="num">${numIn("inc",r)}</td><td class="num">${numIn("area",r)}</td><td class="rmk">${dstripIn(r)}</td><td class="rmk">${remarkIn(r)}</td>`;
+              `<td class="num">${numIn("cloud",r)}</td><td class="num">${numIn("inc",r)}</td><td class="num">${numIn("area",r)}</td><td class="rmk">${dstripIn(r)}</td><td class="igs">${igsCb(r)}</td><td class="rmk">${remarkIn(r)}</td>`;
       }else{
         if(firstEmp)html+=`<td class="num emp grp qty" rowspan="${flat?1:empSpan[r.emp]}">${esc(r.acqQty)}</td>`;
         html+=`<td class="grp">${cufSel(r)}</td><td class="num">${esc(r.id)}</td><td class="name">${r.req?esc(r.req):'<span class="dash">—</span>'}</td>`+
               `<td class="m">${esc(fmt(r.b))||'<span class="dash">—</span>'}</td><td class="m">${esc(fmt(r.e))||'<span class="dash">—</span>'}</td>`+
-              `<td class="num">${r.dwlOrbit?esc(r.dwlOrbit):'<span class="pill no">ยังไม่ดาวน์โหลด</span>'}</td><td class="rmk">${dstripIn(r)}</td>`;
+              `<td class="num">${r.dwlOrbit?esc(r.dwlOrbit):'<span class="pill no">ยังไม่ดาวน์โหลด</span>'}</td><td class="rmk">${dstripIn(r)}</td><td class="igs">${igsCb(r)}</td>`;
       }
       html+="</tr>";
     });
@@ -3186,16 +1204,15 @@ function render(){
 
 /* ============ Planning Orders (SpreadsheetML .xml) -> Area / Cloud Cover / Incidence Angle ============
    นำเข้าด้วยปุ่ม "เพิ่มไฟล์ XML" เดียวกับไฟล์ INVP (เลือกพร้อมกันหรือแยกครั้งก็ได้)
-   กรอกให้เฉพาะ "ชุดข้อมูลเดียวกัน" คือ Onboard ID + INVP Start + INVP End + Acq Start + Request Name ตรงกันทั้ง 5 ค่า
-   (เวลาต่างกันไม่เกิน 1 วินาทีถือว่าตรง · ค่าถูกเก็บตามชุดข้อมูล ไม่ใช่ตาม ON_BOARD_ID อย่างเดียว)
+   กรอกให้เฉพาะแถวที่ Onboard ID = ON_BOARD_ID และ INVP Start = Start และ INVP End = END ตรงกันทั้งสามค่า
    - ยังไม่มี ON_BOARD_ID นี้ในตาราง -> รอ (เก็บไว้ในเครื่อง กรอกให้เองเมื่อนำเข้าไฟล์ INVP ภายหลัง)
    - ON_BOARD_ID ตรงแต่ Start/END ไม่ตรง -> ไม่กรอก แสดงในกล่อง "ผลตรวจ Planning Orders"
    - Area: ใช้ค่าจาก XML ใหม่ทับค่าเดิมเสมอ · Cloud Cover / Incidence Angle: ช่องที่มีค่าอยู่แล้วและต่างจาก XML -> ไม่ทับ (มีปุ่มทับด้วยค่าจาก XML)
    Area เก็บเป็นทศนิยม 2 ตำแหน่ง */
-const ORD_KEY="theos2_orders_v2", ORD_DONE_KEY="theos2_orders_done_v2";   /* v2: ต้องมี Acq Start + Request Name — นำเข้าไฟล์ Planning Orders ใหม่ */
+const ORD_KEY="theos2_orders_v1", ORD_DONE_KEY="theos2_orders_done_v1";
 let LAST_ORD=null;
 const isOrderXml=t=>/<Workbook[\s>]/.test(t)&&!/<MISSION_PLAN_ID>/.test(t)&&(/Onboard ID/i.test(t)||/ss:Name="Planning Orders"/i.test(t)||/<Data[^>]*>\s*MPLN_/.test(t));
-const ordKey=o=>[o.id,T19(o.start),T19(o.end),T19(o.as),reqN(o.rq)].join("|");
+const ordKey=o=>o.orbit?o.id+"|"+o.orbit+"|"+o.start+"|"+o.end:o.id+"|"+o.start+"|"+o.end;
 const ordLoad=()=>{try{const a=JSON.parse(localStorage.getItem(ORD_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}};
 const ordDone=()=>{try{return JSON.parse(localStorage.getItem(ORD_DONE_KEY)||"{}")||{};}catch(e){return {};}};
 const cleanNum=v=>{const x=parseFloat(v);return isFinite(x)?String(+x.toPrecision(15)):"";};
@@ -3218,18 +1235,17 @@ function parseOrders(xml,fileName){
   const c=hasHeader?{id:col(s=>s==="onboard id"),st:col(s=>s==="invp start"),en:col(s=>s==="invp end"),
       orb:col(s=>s==="orbit number"||s==="orbit"),
       ar:col(s=>s.startsWith("area")),cl:col(s=>s.startsWith("cloud")),inc:col(s=>s.startsWith("incident")||s.startsWith("incidence")),
-      as:col(s=>s==="acq start"),rq:col(s=>s==="request name"),
-      mp:col(s=>s==="mission plan id")}
-    :{id:3,st:4,en:5,orb:8,ar:9,cl:14,inc:15,mp:0,as:6,rq:1};
-  if([c.id,c.st,c.en,c.as,c.rq].some(i=>i<0))throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ Onboard ID / INVP Start / INVP End / Acq Start / Request Name");
+      mp:col(s=>s==="mission plan id"),ds:col(s=>s==="strip id"||s==="strip")}
+    :{id:3,st:4,en:5,orb:8,ar:9,cl:14,inc:15,mp:0,ds:11};
+  if([c.id,c.st,c.en,c.orb].some(i=>i<0))throw new Error("ไฟล์ "+fileName+" ไม่มีคอลัมน์ Onboard ID / INVP Start / INVP End / Orbit Number");
   const out=[];
   grid.slice(hasHeader?1:0).forEach(r=>{
     const id=(r[c.id]||"").trim();if(!/^\d+$/.test(id))return;
     const area=parseFloat(r[c.ar]),cloud=parseFloat(r[c.cl]),inc=parseFloat(r[c.inc]);
-    out.push({id,orbit:c.orb>=0?String(parseInt(r[c.orb],10)||"").trim():"",start:(r[c.st]||"").trim(),end:(r[c.en]||"").trim(),as:(r[c.as]||"").trim(),rq:(r[c.rq]||"").trim(),plan:c.mp>=0?(r[c.mp]||"").trim():"",src:fileName,
+    out.push({id,orbit:String(parseInt(r[c.orb],10)||"").trim(),start:(r[c.st]||"").trim(),end:(r[c.en]||"").trim(),plan:c.mp>=0?(r[c.mp]||"").trim():"",src:fileName,
       area:isFinite(area)?area.toFixed(2):"",
       cloud:isFinite(cloud)?String(Math.min(100,Math.max(0,cloud))):"",
-      inc:cleanNum(r[c.inc])});});
+      inc:cleanNum(r[c.inc]),strip:c.ds>=0?(r[c.ds]||"").trim():""});});
   if(!out.length)throw new Error("ไม่พบแถวข้อมูลในไฟล์ "+fileName);
   return out;
 }
@@ -3242,62 +1258,42 @@ function importOrders(xml,fileName){
   try{localStorage.setItem(ORD_DONE_KEY,JSON.stringify(dn));}catch(e){}
   return fileName+" ("+rows.length+" แถว)";
 }
-/* แถว Downlink ของทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) พร้อมค่า 5 อย่างของชุดข้อมูล */
-function orderCands(){
-  const out=[];
-  PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
-    const a=pickAcq(r.id,r.req,pl.stamp);
-    out.push({id:r.id,req:r.req,s:ps.start,e:ps.end,a:a?a.b:"",dk:dwlDk(r,ps,pl)});}))));
-  return out;
-}
 function applyOrders(force){
-  buildKeyIndex();
   const list=ordLoad(),rep={items:[],filled:0,newFilled:0,pending:0,mismatch:0,conflict:0,total:list.length};
   LAST_ORD=rep;
   if(!list.length){renderOrdBox(rep);return rep;}
   const dn=ordDone(),byId={},planKeys=new Set(PLANS.map(p=>p.key));
-  orderCands().forEach(c=>{(byId[c.id]=byId[c.id]||[]).push(c);});
+  /* ค้นจากทุกแผนที่นำเข้า (รวมแผนที่ EMP ถูกแทนที่แล้ว) */
+  PLANS.forEach(pl=>Object.keys(pl.emps).forEach(e=>pl.emps[e].passes.forEach(ps=>ps.rows.forEach(r=>{
+    (byId[r.id]=byId[r.id]||[]).push({orbit:String(parseInt(ps.orbit,10)||""),start:ps.start,end:ps.end});}))));
   let changed=false;
   list.forEach(o=>{
     const key=ordKey(o),it={o,status:""};rep.items.push(it);
-    const prev=Array.isArray(dn[key])?dn[key]:[];
+    const cur=k=>META[k][o.id];
     const cand=byId[o.id];
     if(!cand){
-      if(prev.some(k=>META.area[k]!==undefined||META.cloud[k]!==undefined||META.inc[k]!==undefined)){it.status="ok";rep.filled++;return;}
+      if(dn[key]&&(cur("area")!==undefined||cur("cloud")!==undefined||cur("inc")!==undefined||cur("dstrip")!==undefined)){it.status="ok";rep.filled++;return;}
       it.status="pending";
       const pk=(o.plan||"").split("_").slice(1,4).join("_");
       it.note=pk&&!planKeys.has(pk)?"ยังไม่ได้นำเข้าไฟล์ INVP ของ "+o.plan:"ไม่พบ ON_BOARD_ID นี้ในตาราง";rep.pending++;return;}
-    /* ชุดข้อมูลเดียวกัน = ON_BOARD_ID + Request Name + INVP Start + INVP End + Acq Start ตรงกันทั้งหมด */
-    const same=cand.filter(c=>reqN(c.req)===reqN(o.rq));
-    const hit=same.filter(c=>nearT(c.s,o.start)&&nearT(c.e,o.end)&&nearT(c.a,o.as));
-    if(!hit.length){
-      if(same.length&&same.every(c=>!c.a)){it.status="pending";
-        it.note="ยังไม่พบ Acquisition (ACQ_BEGIN) ของ ID + Request Name นี้ในไฟล์ INVP ที่นำเข้า";rep.pending++;return;}
-      const diffOf=c=>{const b=[];
-        if(reqN(c.req)!==reqN(o.rq))b.push("Request Name");
-        if(!nearT(c.s,o.start))b.push("INVP Start");
-        if(!nearT(c.e,o.end))b.push("INVP End");
-        if(!nearT(c.a,o.as))b.push("Acq Start");return b;};
-      const best=cand.map(c=>({c,b:diffOf(c)})).sort((x,y)=>x.b.length-y.b.length)[0];
-      it.status="mismatch";
-      it.note=best.b.join(" / ")+" ไม่ตรง · ตาราง: "+fmt(best.c.s)+" → "+fmt(best.c.e)+" · ACQ "+(fmt(best.c.a)||"-")+" · "+best.c.req;
-      rep.mismatch++;return;}
-    const dks=[...new Set(hit.map(c=>c.dk))];
-    const done=prev.slice();
-    let fresh=false;const diff=[];
-    dks.forEach(dk=>{
-      /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิม (ทำครั้งเดียวต่อชุดข้อมูลต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
-      if(!done.includes(dk)){fresh=true;done.push(dk);
-        if(o.area!==""&&META.area[dk]!==o.area){META.area[dk]=o.area;changed=true;}}
-      /* Cloud Cover / Incidence Angle: กรอกเมื่อว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
-      ["cloud","inc"].forEach(k=>{
-        if(o[k]==="")return;
-        const cur=META[k][dk];
-        if(cur===undefined||force){if(cur!==o[k]){META[k][dk]=o[k];changed=true;}}
-        else if(parseFloat(cur)!==parseFloat(o[k]))diff.push(k+"="+cur+" (XML "+o[k]+")");});});
+    const okOrb=c=>!o.orbit||c.orbit===o.orbit;
+    if(!cand.some(c=>okOrb(c)&&c.start===o.start&&c.end===o.end)){it.status="mismatch";
+      const why=!cand.some(c=>c.start===o.start&&c.end===o.end)?"INVP Start/End ไม่ตรง":"Orbit Download ไม่ตรง";
+      it.note=why+" · ตาราง: "+cand.map(c=>"Orbit "+(c.orbit||"-")+" "+fmt(c.start)+" → "+fmt(c.end)).join(" | ");rep.mismatch++;return;}
+    /* Area: ถ้ามี XML ใหม่ ใช้ค่าจาก XML ทับค่าเดิมเสมอ (ทำครั้งเดียวต่อการนำเข้า จึงไม่ทับค่าที่แก้ด้วยมือภายหลัง) */
+    const fresh=!dn[key];
+    if(fresh&&o.area!==""&&META.area[o.id]!==o.area){META.area[o.id]=o.area;changed=true;}
+    /* Cloud Cover / Incidence Angle: กรอกเมื่อว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
+    const diff=[];
+    /* Strip ID (XML) -> Data Strip : กรอกเมื่อช่องว่าง · ถ้ามีค่าเดิมที่ต่างจาก XML ไม่ทับ (ยกเว้นกดปุ่มทับ) */
+    [["cloud","cloud"],["inc","inc"],["dstrip","strip"]].forEach(([k,f])=>{
+      const nv=o[f];if(nv===""||nv===undefined)return;
+      const old=cur(k),blank=old===undefined||(k==="dstrip"&&String(old).trim()==="");
+      if(blank||force){if(old!==nv){META[k][o.id]=nv;changed=true;}}
+      else if(k==="dstrip"?String(old).trim()!==nv:parseFloat(old)!==parseFloat(nv))diff.push([k,f]);});
     if(fresh)rep.newFilled++;
-    dn[key]=done;
-    if(diff.length){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.join(", ")+" · Area ใช้ค่าจาก XML แล้ว";rep.conflict++;return;}
+    dn[key]=1;
+    if(diff.length){it.status="conflict";it.note="ค่าเดิมในตาราง: "+diff.map(([k,f])=>k+"="+cur(k)+" (XML "+o[f]+")").join(", ")+" · Area ใช้ค่าจาก XML แล้ว";rep.conflict++;return;}
     it.status="ok";rep.filled++;
   });
   if(changed)saveMeta();
@@ -3305,19 +1301,19 @@ function applyOrders(force){
   renderOrdBox(rep);
   return rep;
 }
-const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง (5 ค่า) "+r.mismatch+" · ค่าชนกัน "+r.conflict;
+const orderSummary=r=>"กรอก "+r.newFilled+" แถว (ตรงแล้วรวม "+r.filled+"/"+r.total+") · รอไฟล์ INVP "+r.pending+" · ไม่ตรง (Orbit/เวลา) "+r.mismatch+" · ค่าชนกัน "+r.conflict;
 function renderOrdBox(rep){
   const box=document.getElementById("ordbox"),el=document.getElementById("ordList");if(!box||!el)return;
   document.getElementById("cOrd").textContent=rep.filled+"/"+rep.total;
-  const bad=rep.items.filter(i=>i.status!=="ok"),lab={pending:"รอ INVP",mismatch:"ไม่ตรง (5 ค่า)",conflict:"ค่าชนกัน"};
+  const bad=rep.items.filter(i=>i.status!=="ok"),lab={pending:"รอ INVP",mismatch:"ไม่ตรง (Orbit/เวลา)",conflict:"ค่าชนกัน"};
   el.innerHTML=!rep.total?'<div class="hint">ยังไม่ได้นำเข้าไฟล์ Planning Orders</div>':
-    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง (5 ค่า) <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
+    '<div style="margin:2px 0 8px">กรอกแล้ว <b>'+rep.filled+'</b> / '+rep.total+' · รอ INVP <b>'+rep.pending+'</b> · ไม่ตรง (Orbit/เวลา) <b>'+rep.mismatch+'</b> · ค่าชนกัน <b>'+rep.conflict+'</b>'+
     (rep.conflict?' <button type="button" id="ordForce">ทับด้วยค่าจาก XML</button>':'')+'</div>'+
-    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">INVP Start → End (XML)</th><th align="left">Acq Start (XML)</th><th align="left">Request Name (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
-      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(fmt(i.o.start)+" → "+fmt(i.o.end))+'</td><td>'+esc(fmt(i.o.as))+'</td><td>'+esc(i.o.rq)+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
+    (bad.length?'<div style="overflow:auto;max-height:260px"><table style="border-collapse:collapse;width:100%"><thead><tr><th align="left">สถานะ</th><th align="left">Onboard ID</th><th align="left">Orbit Download (XML)</th><th align="left">INVP Start → End (XML)</th><th align="left">รายละเอียด</th></tr></thead><tbody>'+
+      bad.slice(0,300).map(i=>'<tr><td>'+lab[i.status]+'</td><td>'+esc(i.o.id)+'</td><td>'+esc(i.o.orbit||"-")+'</td><td>'+esc(fmt(i.o.start)+" → "+fmt(i.o.end))+'</td><td>'+esc(i.note||"")+'</td></tr>').join("")+'</tbody></table></div>':'<div class="hint">ทุกแถวตรงกันและกรอกครบแล้ว</div>');
   const fb=document.getElementById("ordForce");if(fb)fb.onclick=()=>{applyOrders(true);refresh();toast("ทับด้วยค่าจาก XML แล้ว");};
 }
-function refresh(){rebuild();buildKeyIndex();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
+function refresh(){rebuild();applyOrders();renderRangeOptions();ROWS=buildRows();chrome();fillFilters();render();}
 
 /* ============ export ============ */
 function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
@@ -3360,8 +1356,8 @@ function removePlan(key){
   const pl=PLANS.find(p=>p.key===key);
   PLANS=PLANS.filter(p=>p.key!==key);
   if(pl){Object.values(pl.emps).forEach(d=>{
-    d.passes.forEach(ps=>ps.rows.forEach(r=>{const k=dwlDk(r,ps,pl);delete META.cuf[r.id];delete META.cloud[k];delete META.inc[k];delete META.area[k];delete META.remark[r.id];delete META.dstrip[r.id];}));
-    d.acq.forEach(r=>{const k=acqDk(r,pl);delete META.cuf[r.id];delete META.cloud[k];delete META.inc[k];delete META.area[k];delete META.remark[r.id];delete META.dstrip[r.id];});});}
+    d.passes.forEach(ps=>ps.rows.forEach(r=>{delete META.cuf[r.id];delete META.cloud[r.id];delete META.inc[r.id];delete META.area[r.id];delete META.remark[r.id];delete META.dstrip[r.id];delete META.igs[r.id];}));
+    d.acq.forEach(r=>{delete META.cuf[r.id];delete META.cloud[r.id];delete META.inc[r.id];delete META.area[r.id];delete META.remark[r.id];delete META.dstrip[r.id];delete META.igs[r.id];});});}
   delete RAW[key];delete META.mp[key];saveMeta();
   saveStore();
   refresh();
@@ -3415,8 +1411,15 @@ $("#plans").addEventListener("click",e=>{
 $("#tbody").addEventListener("change",e=>{
   const t=e.target;
   if(t.matches("select[data-cuf]")){
-    setMeta("cuf",t.dataset.cuf,(t.value==="Failed"||t.value==="Production")?t.value:null);
+    setMeta("cuf",t.dataset.cuf,t.value==="Failed"?"Failed":null);
     render();
+  }else if(t.matches("input[data-igs]")){          /* Submit to IGS: checked -> Status CUF = Production automatically */
+    const id=t.dataset.id;
+    if(t.checked){META.igs[id]=1;delete META.cuf[id];}else delete META.igs[id];
+    saveMeta();
+    document.querySelectorAll("#tbody input[data-igs]").forEach(x=>{if(x.dataset.id===id)x.checked=t.checked;});
+    refreshStatusCells();
+    $("#cProd").textContent=prodRows().length;$("#cWait").textContent=waitRows().length;
   }else if(t.matches("select[data-mp]")){
     if(t.value==="Expired")META.mp[t.dataset.mp]="Expired"; else delete META.mp[t.dataset.mp];
     saveMeta();render();
@@ -3493,7 +1496,8 @@ $("#tbody").addEventListener("input",e=>{
   if(t.matches("input[data-dstrip]")){               /* Data Strip: free text, kept per ON_BOARD_ID */
     setMeta("dstrip",t.dataset.id,t.value.trim()===""?null:t.value);
     $("#cProd").textContent=prodRows().length;
-    refreshStatusCells();                           /* Status CUF / Status MP follow the Data Strip automatically */
+    refreshStatusCells();                           /* Data Strip is one of the 4 fields required for Status CUF = OK */
+    $("#cWait").textContent=waitRows().length;
     return;
   }
   if(!t.matches("input[data-num]"))return;
@@ -3613,39 +1617,65 @@ $("#colreset").addEventListener("click",()=>{
   COLW={_swap:1,dwl:DEFW.dwl.slice(),acq:DEFW.acq.slice(),rmk:DEFW.rmk.slice(),prod:DEFW.prod.slice(),nodl:DEFW.nodl.slice(),wait:DEFW.wait.slice()};saveColW();applyWidths(colWidths(TAB));toast("รีเซ็ตความกว้างคอลัมน์แล้ว");
 });
 
-/* Safe Mode dates (saved in this browser with the other manual data) */
+/* System problems: วันที่ + ข้อความอธิบายปัญหา (เก็บในเครื่องพร้อมข้อมูลที่กรอกเอง)
+   META.safe[YYYY-MM-DD] = "ข้อความปัญหา"   (ข้อมูลเก่าที่เป็น 1 = ยังไม่ได้ระบุปัญหา) */
+const safeNoteOf=v=>typeof v==="string"?v:"";
 function renderSafe(){
   const ds=Object.keys(META.safe||{}).sort();
   $("#cSafe").textContent=ds.length;
+  const a=document.activeElement;
+  if(a&&a.classList&&a.classList.contains("sd-note"))return;     /* อย่าเขียนทับขณะกำลังพิมพ์ */
   $("#safeList").innerHTML=ds.length?ds.map(d=>{
-    const [y,m,dd]=d.split("-");
-    return `<span class="sd">${esc(dd+"/"+m+"/"+y)}<button data-safedel="${esc(d)}" title="ลบวันที่นี้" aria-label="ลบ ${esc(d)}">✕</button></span>`;
-  }).join(""):'<span class="none">ยังไม่มีวันที่ Safe Mode</span>';
+    const [y,m,dd]=d.split("-"),note=safeNoteOf(META.safe[d]);
+    return `<span class="sd"><b>${esc(dd+"/"+m+"/"+y)}</b>`+
+      `<input type="text" class="sd-note" data-safenote="${esc(d)}" value="${esc(note)}" maxlength="500" placeholder="ยังไม่ได้ระบุปัญหา — พิมพ์เพื่อเพิ่ม" aria-label="ปัญหาของวันที่ ${esc(dd+"/"+m+"/"+y)}">`+
+      `<button data-safedel="${esc(d)}" title="ลบรายการนี้" aria-label="ลบ ${esc(d)}">✕</button></span>`;
+  }).join(""):'<span class="none">ยังไม่มีรายการ System problems</span>';
 }
-$("#safeAdd").addEventListener("click",()=>{
-  const v=$("#safeDate").value;
+/* เลือกวันที่แล้วจึงกรอกข้อความปัญหาได้ */
+function safeSync(){
+  const has=!!$("#safeDate").value,n=$("#safeNote");
+  n.disabled=!has;
+  n.placeholder=has?"ปัญหาที่เกิดขึ้น เช่น ระบบ…ขัดข้อง / อาการ…":"เลือกวันที่ก่อน แล้วระบุปัญหา…";
+  if(has)n.focus();
+}
+$("#safeDate").addEventListener("change",safeSync);
+$("#safeDate").addEventListener("input",safeSync);
+function safeAddNow(){
+  const v=$("#safeDate").value,note=$("#safeNote").value.trim();
   if(!v){toast("กรุณาเลือกวันที่ก่อน");return;}
+  if(!note){toast("กรุณากรอกข้อความว่าเป็นปัญหาอะไร");$("#safeNote").focus();return;}
   if(!META.safe)META.safe={};
-  if(META.safe[v]){toast("มีวันที่นี้อยู่แล้ว");return;}
-  META.safe[v]=1;saveMeta();renderSafe();$("#safeDate").value="";
-});
+  if(META.safe[v]){toast("มีรายการของวันที่นี้อยู่แล้ว — แก้ข้อความในรายการได้เลย");return;}
+  META.safe[v]=note;saveMeta();
+  $("#safeDate").value="";$("#safeNote").value="";safeSync();renderSafe();
+}
+$("#safeAdd").addEventListener("click",safeAddNow);
+$("#safeNote").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();safeAddNow();}});
 $("#safeList").addEventListener("click",e=>{
   const b=e.target.closest("[data-safedel]");if(!b)return;
   delete META.safe[b.dataset.safedel];saveMeta();renderSafe();
 });
+/* แก้ข้อความปัญหาในรายการที่เพิ่มแล้ว (บันทึกเมื่อพิมพ์เสร็จ) */
+$("#safeList").addEventListener("change",e=>{
+  const t=e.target;if(!t.matches("input[data-safenote]"))return;
+  const d=t.dataset.safenote,v=t.value.trim();
+  META.safe[d]=v===""?1:v;saveMeta();
+});
+safeSync();$("#safeNote").blur();
 
 
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
-var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v1", BOOTED=false, bakTimer=null, bakBusy=false;
+var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxWKBanhv1DY45iB7Up5Wj5jrhIp3U6tF-NVfNFDG3KpgvB5L7UbedgjcTI3J5lSxLg/exec", GS_TOKEN_DEFAULT="yzehOi3DXljYRfJRJoJj";
+const GS_DEFAULT="วาง_WEB_APP_URL_ใหม่_ตรงนี้", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
   return {url:(c.url||GS_DEFAULT).trim(),auto:c.auto!==false,last:c.last||"",token:(c.token||GS_TOKEN_DEFAULT),by:c.by||"",plansTs:c.plansTs||0,inited:!!c.inited};}
 function gsSaveCfg(p){try{localStorage.setItem(GS_KEY,JSON.stringify(Object.assign(gsCfg(),p)));}catch(e){console.error(e);}}
 function gsStat(msg,cls){const s=$("#gsStat");s.textContent=msg;s.className="stat"+(cls?" "+cls:"");}
-const metaDefaults=()=>({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{}});
+const metaDefaults=()=>({cuf:{},cloud:{},inc:{},area:{},remark:{},dstrip:{},mp:{},safe:{},igs:{}});
 /* in-app snapshots (manual data only; up to 5 versions, newest kept current, new version at most every 30 min) */
 function bakList(){try{const L=JSON.parse(localStorage.getItem(BAK_KEY)||"[]");return Array.isArray(L)?L:[];}catch(e){return [];}}
 function bakSnap(force){
@@ -3686,6 +1716,7 @@ function queueDiff(){
 function schedBackup(plans){
   if(!BOOTED)return;
   if(plans===true)planDirty=true;
+  tblDirty=true;
   queueDiff();
   if(!gsCfg().auto)return;
   clearTimeout(bakTimer);bakTimer=setTimeout(()=>syncNow(false),1500);
@@ -3725,7 +1756,7 @@ async function syncPull(c){
     else if(JSON.stringify(META[it.k][it.i])!==it.v){try{META[it.k][it.i]=JSON.parse(it.v);changed=true;}catch(e){}}
   });
   SH=cp(META);since=Math.max(since,+j.ts||0);
-  if(changed){try{localStorage.setItem(META_KEY,JSON.stringify(META));}catch(e){}renderLater();}
+  if(changed){try{localStorage.setItem(META_KEY,JSON.stringify(META));}catch(e){}tblDirty=true;renderLater();}
   if(j.plansTs){if(+j.plansTs!==+gsCfg().plansTs&&!planDirty)await pullPlans(c);}
   else if(PLANS.length)planDirty=true;           /* ส่วนกลางยังไม่มีไฟล์แผน → ส่งของเครื่องนี้ขึ้นไป */
 }
@@ -3745,13 +1776,39 @@ async function syncPush(c){
     planDirty=false;gsSaveCfg({plansTs:j.ts});
   }
 }
+/* ===== ส่งตาราง Downlink / Acquisitions / Production / No Downlink / Waiting / Remark ขึ้นแท็บใน Google Sheet ===== */
+var ALLMODE=false, tblDirty=true;
+const TBL_HASH_KEY="theos2_tracker_tblhash_v1";
+function snapshotTables(){
+  const keepRows=ROWS;
+  MPC={};ALLMODE=true;
+  try{
+    ROWS=buildRows();
+    const byEmp=(a,b)=>a.emp<b.emp?-1:a.emp>b.emp?1:0;
+    const src={dwl:[...ROWS.dwl,...ROWS.dwlNone].sort(byEmp),acq:[...ROWS.acq,...ROWS.acqNone].sort(byEmp),
+      prod:prodRows(),nodl:nodlRows(),wait:waitRows(),rmk:rmkRows()};
+    return ["dwl","acq","prod","nodl","wait","rmk"].map(k=>{const cfg=VIEWS[k];
+      return {name:cfg.label,cols:cfg.cols.map(c=>c.replace(/\n/g," ")),
+              rows:src[k].map(r=>cfg.arr(r).map(c=>String(c==null?"":c)))};});
+  }finally{ALLMODE=false;ROWS=keepRows;MPC={};}
+}
+const strHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h);};
+async function syncTables(c,force){
+  if(!tblDirty&&!force)return;
+  const tables=snapshotTables(),sig=strHash(JSON.stringify(tables));
+  let prev="";try{prev=localStorage.getItem(TBL_HASH_KEY)||"";}catch(e){}
+  if(!force&&sig===prev){tblDirty=false;return;}         /* ไม่มีอะไรเปลี่ยนจากครั้งที่ส่งล่าสุด */
+  for(const t of tables)await gsPost(c,{op:"tables",tables:[t]});   /* ส่งทีละแท็บ กันข้อมูลก้อนใหญ่เกินไป */
+  try{localStorage.setItem(TBL_HASH_KEY,sig);}catch(e){}
+  tblDirty=false;
+}
 async function syncNow(manual){
   const c=gsCfg();
   if(!urlOk(c.url)){gsStat("ยังไม่ได้ตั้ง Web App URL ที่ถูกต้อง","err");if(manual)toast("URL ไม่ถูกต้อง");return;}
   if(syncBusy){syncAgain=true;return;}
   syncBusy=true;gsStat("กำลังซิงก์…");
   try{
-    await syncPull(c);await syncPush(c);
+    await syncPull(c);await syncPush(c);await syncTables(c,manual===true);
     gsSaveCfg({last:new Date().toISOString()});
     const left=Object.keys(outLoad()).length;
     gsStat("ซิงก์แล้ว ✓ "+dtTH(new Date())+(left?" (ค้างส่ง "+left+")":""),"ok");renderBak();
@@ -3816,7 +1873,6 @@ if(kept){
 refresh();
 BOOTED=true;
 syncStart();
-
 /* ============ Dashboard (Request Name / Cloud Cover / Area) ============ */
 /* Dashboard follows the search box (#q): same match rule as the table (searches every column of the tab) */
 function dashQuery(){const el=document.querySelector("#q");return el?el.value.trim().toLowerCase():"";}
@@ -3842,9 +1898,9 @@ function renderDash(){
     rows.forEach(r=>{
       const c=reqCategory(r.req)||"อื่น ๆ";
       cnt[c]=(cnt[c]||0)+1;
-      const a=parseFloat(META.area[r.dk]);
+      const a=parseFloat(META.area[r.id]);
       if(isFinite(a)){areaAll+=a;areaN++;areaSum[c]=(areaSum[c]||0)+a;areaFill[c]=(areaFill[c]||0)+1;}
-      const cc=parseFloat(META.cloud[r.dk]);
+      const cc=parseFloat(META.cloud[r.id]);
       if(isFinite(cc)){ccN++;ccSum+=cc;}
     });
     const cats=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
@@ -3868,7 +1924,7 @@ function renderDash(){
     /* ---- Cloud cover bands ---- */
     const bands=[["0–10",-1,10,"#12A874"],["10–20",10,20,"#2BC4A0"],["20–30",20,30,"#5B8DEF"],["30–40",30,40,"#1A63D6"],["40–50",40,50,"#F2A65A"],[">50",50,Infinity,"#F58220"]];
     const bc=bands.map(()=>0);
-    rows.forEach(r=>{const v=parseFloat(META.cloud[r.dk]);if(!isFinite(v))return;for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){bc[i]++;break;}}});
+    rows.forEach(r=>{const v=parseFloat(META.cloud[r.id]);if(!isFinite(v))return;for(let i=0;i<bands.length;i++){if(v>bands[i][1]&&v<=bands[i][2]){bc[i]++;break;}}});
     const mx=Math.max(1,...bc);
     $("#dashCloud").innerHTML=`<div class="cols">${bands.map((b,i)=>`<div class="col"><div class="val">${bc[i]}</div><div class="bar" style="--c:${b[3]};height:${bc[i]?Math.max(bc[i]/mx*100*0.82,3):0}%"></div></div>`).join("")}</div>
       <div class="collbl">${bands.map(b=>`<div>${b[0]} %</div>`).join("")}</div>
@@ -3918,5 +1974,26 @@ function renderDashAcq(){
 })();
 </script>
 
+<script>
+/* ธีม: ต้นแบบ / อวกาศ — จำค่าที่เลือกไว้ในเครื่อง */
+(function(){
+  const KEY="theos2_theme_v1",root=document.documentElement;
+  function setTheme(t,save){
+    if(t==="space")root.setAttribute("data-theme","space");else root.removeAttribute("data-theme");
+    document.querySelectorAll("[data-theme-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeBtn===(t==="space"?"space":"classic"))));
+    if(save){try{localStorage.setItem(KEY,t==="space"?"space":"classic");}catch(e){}}
+  }
+  document.querySelectorAll("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeBtn,true)));
+  /* คลิกรูปดาวเทียมมุมขวาบน = สลับธีม */
+  const sat=document.querySelector("header .sat");
+  if(sat){
+    const flip=()=>setTheme(root.getAttribute("data-theme")==="space"?"classic":"space",true);
+    sat.setAttribute("role","button");sat.setAttribute("tabindex","0");sat.setAttribute("title","คลิกเพื่อสลับธีม ต้นแบบ / อวกาศ");
+    sat.addEventListener("click",flip);
+    sat.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+  }
+  setTheme(root.getAttribute("data-theme")==="space"?"space":"classic",false);
+})();
+</script>
 </body>
 </html>
