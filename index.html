@@ -1874,7 +1874,7 @@ safeSync();$("#safeNote").blur();
 /* ============ Backup: in-app snapshots + Google Sheet (Apps Script web app) ============ */
 var BAK_KEY="theos2_tracker_backup_v1", GS_KEY="theos2_tracker_gs_v2", BOOTED=false, bakTimer=null, bakBusy=false;
 /* ตั้งค่าครั้งเดียวก่อนแจกไฟล์: วาง Web app URL (ลงท้าย /exec) และรหัสผ่านกลาง ให้เพื่อนไม่ต้องกรอกเอง (เว้นว่างได้) */
-const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxIqtB9amwOt0Fo2o91j9fj8QDE5BzlrN0MCXV1GNgyDl4veDmlX2HNcSo-KDtcahA/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
+const GS_DEFAULT="https://script.google.com/macros/s/AKfycbxX9RV5IXP9mXFWEnclV7RA64XHVtyUL-qO1EgdSv9z6_BrPHX74fqTaoc_SmhvnDE/exec", GS_TOKEN_DEFAULT="kzVpMbiYZXFSeRPvVhQC";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const dtTH=ts=>{try{return new Date(ts).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"medium"});}catch(e){return ts;}};
 function gsCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GS_KEY)||"{}")||{};}catch(e){}
